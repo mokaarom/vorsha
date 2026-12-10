@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import AuthShaderBackground from '@/components/auth/AuthShaderBackground';
 
 export const metadata: Metadata = {
   title: 'Auth — Vorsha Citizen Assistant',
@@ -6,6 +7,10 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  // Renders over the root BackgroundGrainient WebGL backdrop
-  return <div className="relative z-10 w-full min-h-[100dvh]">{children}</div>;
+  return (
+    <div className="relative w-full min-h-[100dvh]">
+      <AuthShaderBackground />
+      <div className="relative z-10 w-full min-h-[100dvh]">{children}</div>
+    </div>
+  );
 }

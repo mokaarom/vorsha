@@ -36,7 +36,7 @@ export default function SignupPage() {
           placeholder="Enter full name"
           aria-label="Full name"
           required
-          className="w-full rounded-xl bg-[#ff5e00]/[0.07] dark:bg-white/[0.1] px-4 py-3 text-sm text-[#1c0702] dark:text-white placeholder:text-[#1c0702]/45 dark:placeholder:text-white/45 outline-none focus:bg-[#ff5e00]/[0.12] dark:focus:bg-white/[0.15] transition-colors"
+          className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />
 
         <input
@@ -46,7 +46,7 @@ export default function SignupPage() {
           placeholder="Enter email or phone (+880)"
           aria-label="Email or phone number"
           required
-          className="w-full rounded-xl bg-[#ff5e00]/[0.07] dark:bg-white/[0.1] px-4 py-3 text-sm text-[#1c0702] dark:text-white placeholder:text-[#1c0702]/45 dark:placeholder:text-white/45 outline-none focus:bg-[#ff5e00]/[0.12] dark:focus:bg-white/[0.15] transition-colors"
+          className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />
 
         <input
@@ -56,7 +56,7 @@ export default function SignupPage() {
           placeholder="Create password"
           aria-label="Create password"
           required
-          className="w-full rounded-xl bg-[#ff5e00]/[0.07] dark:bg-white/[0.1] px-4 py-3 text-sm text-[#1c0702] dark:text-white placeholder:text-[#1c0702]/45 dark:placeholder:text-white/45 outline-none focus:bg-[#ff5e00]/[0.12] dark:focus:bg-white/[0.15] transition-colors"
+          className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />
 
         <button
@@ -68,11 +68,11 @@ export default function SignupPage() {
           {!isSubmitting && <MaterialIcon name="arrow_upward" size={16} className="rotate-90" />}
         </button>
 
-        <p className="mt-2 text-xs text-[#1c0702]/60 dark:text-white/55">
+        <p className="mt-2 text-center md:text-left text-xs text-white/65">
           Already have an account?{' '}
           <Link
             href="/auth/login"
-            className="font-medium text-[#ff5e00] hover:text-[#ea5300] dark:text-orange-400 dark:hover:text-orange-300 transition-colors"
+            className="font-medium text-orange-400 hover:text-orange-300 transition-colors"
           >
             Log in
           </Link>
