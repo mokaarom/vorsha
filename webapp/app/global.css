@@ -44,6 +44,31 @@
    1. Typography / Font Faces (public/assets/font)
    ========================================================================== */
 
+/* TBJ Frigtal Sans - Display Font */
+@font-face {
+  font-family: 'TBJ Frigtal Sans';
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TBJ Frigtal Sans';
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TBJ Frigtal Sans';
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Google Sans - Variable Font */
 @font-face {
   font-family: 'Google Sans';
@@ -159,7 +184,8 @@
   --font-google-sans: 'Google Sans', system-ui, sans-serif;
   --font-anek-bangla: 'Anek Bangla', 'Google Sans', sans-serif;
   --font-bangla: 'Anek Bangla', sans-serif;
-  --font-heading: 'Google Sans', 'Anek Bangla', sans-serif;
+  --font-heading: 'TBJ Frigtal Sans', 'Google Sans', 'Anek Bangla', sans-serif;
+  --font-display: 'TBJ Frigtal Sans', 'Google Sans', 'Anek Bangla', sans-serif;
 
   /* --- Orange Primary (#ff5e00) & Accents --- */
   --orange-primary: #ff5e00;
@@ -293,7 +319,8 @@
   --font-google-sans: 'Google Sans', system-ui, sans-serif;
   --font-bangla: 'Anek Bangla', 'Google Sans', sans-serif;
   --font-anek-bangla: 'Anek Bangla', 'Google Sans', sans-serif;
-  --font-heading: 'Google Sans', 'Anek Bangla', sans-serif;
+  --font-heading: 'TBJ Frigtal Sans', 'Google Sans', 'Anek Bangla', sans-serif;
+  --font-display: 'TBJ Frigtal Sans', 'Google Sans', 'Anek Bangla', sans-serif;
 
   /* Orange Primary Color & Scale */
   --color-orange-primary: #ff5e00;
@@ -552,4 +579,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-heading);
 }

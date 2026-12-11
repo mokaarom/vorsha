@@ -7,8 +7,8 @@ import Grainient from './Grainient';
 export default function BackgroundGrainient() {
   const pathname = usePathname();
 
-  // Disable Grainient background on settings and auth pages
-  if (pathname === '/settings' || pathname?.startsWith('/auth')) {
+  // Disable Grainient background on settings, auth, root, home, and voice pages
+  if (pathname === '/settings' || pathname?.startsWith('/auth') || pathname === '/' || pathname === '/home' || pathname === '/voice') {
     return null;
   }
 

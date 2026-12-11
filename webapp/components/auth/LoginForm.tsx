@@ -17,7 +17,7 @@ export default function LoginForm() {
     if (!identifier.trim() || !password.trim()) return;
     setIsSubmitting(true);
     setTimeout(() => {
-      router.push('/home');
+      router.push('/');
     }, 500);
   };
 
@@ -25,7 +25,7 @@ export default function LoginForm() {
     <AuthSplitCard
       eyebrow="Login to"
       headline="Where Citizen Services Come Alive"
-      backHref="/home"
+      backHref="/"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <input

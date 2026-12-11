@@ -18,7 +18,7 @@ export default function SignupPage() {
     if (!fullName.trim() || !phoneOrEmail.trim() || !password.trim()) return;
     setIsSubmitting(true);
     setTimeout(() => {
-      router.push('/home');
+      router.push('/');
     }, 500);
   };
 
@@ -62,7 +62,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff5e00] hover:bg-[#ea5300] disabled:opacity-60 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(255,94,0,0.35)] hover:shadow-[0_6px_24px_rgba(255,94,0,0.48)] transition-all active:scale-[0.99] cursor-pointer"
+          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-900 disabled:opacity-60 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all active:scale-[0.99] cursor-pointer"
         >
           <span>{isSubmitting ? 'Creating account...' : 'Create account'}</span>
           {!isSubmitting && <MaterialIcon name="arrow_upward" size={16} className="rotate-90" />}

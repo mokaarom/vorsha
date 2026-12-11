@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
 
           <button
             type="submit"
-            className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff5e00] hover:bg-[#ea5300] py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(255,94,0,0.35)] hover:shadow-[0_6px_24px_rgba(255,94,0,0.48)] transition-all active:scale-[0.99] cursor-pointer"
+            className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-black hover:bg-neutral-900 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all active:scale-[0.99] cursor-pointer"
           >
             <span>Send reset code</span>
             <MaterialIcon name="arrow_upward" size={16} className="rotate-90" />
