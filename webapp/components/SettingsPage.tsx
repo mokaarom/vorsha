@@ -5,18 +5,23 @@ import { useRouter } from 'next/navigation';
 import MaterialIcon from './MaterialIcon';
 
 type LanguageOption = 'bilingual' | 'bn' | 'en';
+type ViewDensity = 'default' | 'compact' | 'spacious';
 
 export default function SettingsPage() {
   const router = useRouter();
 
-  // Settings State
-  const [languageMode, setLanguageMode] = useState<LanguageOption>('bilingual');
-  const [micPermission, setMicPermission] = useState<'granted' | 'prompt' | 'denied'>('granted');
-  const [phoneNumber, setPhoneNumber] = useState('01712-345678');
-  const [tempPhone, setTempPhone] = useState('01712-345678');
+  // Saved state
+  const [savedName, setSavedName] = useState('Vorsha Citizen');
+  const [savedPhone, setSavedPhone] = useState('01712-345678');
+  const [savedLanguage, setSavedLanguage] = useState<LanguageOption>('bilingual');
+  const [savedDensity, setSavedDensity] = useState<ViewDensity>('compact');
 
-  // Inline expanded row: null | 'language' | 'phone'
-  const [expandedRow, setExpandedRow] = useState<string | null>(null);
+  // Draft / editable state
+  const [displayName, setDisplayName] = useState(savedName);
+  const [phoneNumber, setPhoneNumber] = useState(savedPhone);
+  const [languageMode, setLanguageMode] = useState<LanguageOption>(savedLanguage);
+  const [viewDensity, setViewDensity] = useState<ViewDensity>(savedDensity);
+  const [micPermission, setMicPermission] = useState<'granted' | 'prompt' | 'denied'>('granted');
 
   // Subtle notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -66,246 +71,312 @@ export default function SettingsPage() {
     }
   };
 
-  const handleSavePhone = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const cleaned = tempPhone.trim().replace(/\s+/g, '');
-    if (cleaned.length < 10) {
+  const handleCancel = () => {
+    setDisplayName(savedName);
+    setPhoneNumber(savedPhone);
+    setLanguageMode(savedLanguage);
+    setViewDensity(savedDensity);
+    router.back();
+  };
+
+  const handleSaveChanges = () => {
+    const cleanedPhone = phoneNumber.trim().replace(/\s+/g, '');
+    if (cleanedPhone.length < 10) {
       showToast('Please enter a valid mobile number');
       return;
     }
-    setPhoneNumber(cleaned);
-    setExpandedRow(null);
-    showToast('Phone number updated');
+    setSavedName(displayName.trim() || 'Vorsha Citizen');
+    setSavedPhone(cleanedPhone);
+    setSavedLanguage(languageMode);
+    setSavedDensity(viewDensity);
+    showToast('Settings saved');
   };
 
-  const languageLabels: Record<LanguageOption, { short: string; full: string }> = {
-    bilingual: { short: 'Bilingual', full: 'Bilingual (বাংলা + English)' },
-    bn: { short: 'বাংলা', full: 'বাংলা (Standard Bengali)' },
-    en: { short: 'English', full: 'English (Official)' },
-  };
+  const languageOptions: {
+    id: LanguageOption;
+    label: string;
+    sampleTitle: string;
+    sampleLines: string[];
+    isLightPreview?: boolean;
+  }[] = [
+    {
+      id: 'bilingual',
+      label: 'Bilingual (বাংলা + EN)',
+      sampleTitle: 'স্বাগতম · Welcome',
+      sampleLines: ['Smart NID', 'e-Passport', 'e-TIN'],
+    },
+    {
+      id: 'bn',
+      label: 'বাংলা (Bengali)',
+      sampleTitle: 'ভরসা সহকারী',
+      sampleLines: ['স্মার্ট এনআইডি', 'ই-পাসপোর্ট', 'ভূমি সেবা'],
+    },
+    {
+      id: 'en',
+      label: 'English (Official)',
+      sampleTitle: 'Vorsha Assistant',
+      sampleLines: ['Smart NID', 'e-Passport', 'Land Portal'],
+      isLightPreview: true,
+    },
+  ];
+
+  const densityOptions: {
+    id: ViewDensity;
+    label: string;
+    rowGap: string;
+    barHeight: string;
+    rows: number;
+  }[] = [
+    { id: 'default', label: 'Default', rowGap: 'gap-2', barHeight: 'h-2', rows: 4 },
+    { id: 'compact', label: 'Compact', rowGap: 'gap-1.5', barHeight: 'h-1.5', rows: 5 },
+    { id: 'spacious', label: 'Spacious', rowGap: 'gap-2.5', barHeight: 'h-2.5', rows: 3 },
+  ];
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0c0604] text-white font-sans select-none flex flex-col justify-between">
+    <div className="min-h-screen w-full bg-[#0c0604] text-white font-sans">
       {/* Subtle Toast Feedback */}
       {toastMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-[#1f0b04]/90 px-4 py-2 text-xs font-medium text-orange-200 shadow-xl backdrop-blur-md transition-all">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-[#1f0b04]/95 px-4 py-2 text-xs font-medium text-orange-200 shadow-xl backdrop-blur-md">
           <MaterialIcon name="check_circle" size={16} className="text-orange-400" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Centered Mobile-Style Frame (Matching Reference) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col min-h-screen">
-        
+      <div className="mx-auto w-full max-w-5xl px-6 py-8 sm:px-10 sm:py-10">
         {/* Top Header */}
-        <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3.5 bg-[#0c0604]/90 backdrop-blur-md border-b border-white/[0.06]">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-            aria-label="Back"
-          >
-            <MaterialIcon name="chevron_left" size={24} />
-          </button>
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => router.back()}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-white/70 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+              aria-label="Back"
+            >
+              <MaterialIcon name="chevron_left" size={20} />
+            </button>
+            <h1 className="text-2xl font-semibold tracking-tight text-white">
+              Settings
+            </h1>
+          </div>
 
-          <h1 className="text-base font-semibold tracking-tight text-white">
-            Settings
-          </h1>
-
-          {/* Balanced spacer */}
-          <div className="w-9" />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/80 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveChanges}
+              className="rounded-lg bg-[#ff5e00] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#ea5300] transition-colors active:scale-[0.99] cursor-pointer"
+            >
+              Save changes
+            </button>
+          </div>
         </header>
 
-        {/* Grouped Settings List */}
-        <div className="flex flex-col">
-          
-          {/* ================================================================
-              SECTION 1: VOICE & LANGUAGE
-              ================================================================ */}
-          <div className="mt-2 flex flex-col">
-            {/* Category Header Strip (Matching Reference) */}
-            <div className="bg-white/[0.03] border-b border-white/[0.06] px-5 py-2 text-[11px] font-semibold tracking-wider text-white/40 uppercase">
-              Voice &amp; Language
+        {/* Settings Sections */}
+        <div className="divide-y divide-white/[0.08]">
+          {/* Row 1: Citizen Profile */}
+          <section className="flex flex-col gap-5 py-7 md:flex-row md:gap-10">
+            <div className="md:w-72 shrink-0">
+              <h2 className="text-sm font-medium text-white">Citizen profile</h2>
+              <p className="mt-1 text-xs leading-relaxed text-white/50">
+                This will be used to personalize your citizen assistant.
+              </p>
             </div>
 
-            <div className="flex flex-col divide-y divide-white/[0.06]">
-              {/* Row 1: Language Selection */}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setExpandedRow(expandedRow === 'language' ? null : 'language')}
-                  className="group flex w-full items-center justify-between px-5 py-3.5 hover:bg-white/[0.02] transition-colors cursor-pointer text-left"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <MaterialIcon
-                      name="translate"
-                      size={20}
-                      className="text-white/60 group-hover:text-orange-400 transition-colors"
-                    />
-                    <span className="text-sm font-medium text-white/90">
-                      Language
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-orange-400 font-medium">
-                      {languageLabels[languageMode].short}
-                    </span>
-                    <MaterialIcon
-                      name="expand_more"
-                      size={18}
-                      className={`text-white/30 transition-transform duration-200 ${
-                        expandedRow === 'language' ? 'rotate-180 text-orange-400' : ''
-                      }`}
-                    />
-                  </div>
-                </button>
+            <div className="flex-1 max-w-xl space-y-3.5">
+              <input
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Full name"
+                aria-label="Citizen display name"
+                className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#ff5e00]/60 focus:bg-white/[0.06] transition-colors"
+              />
 
-                {/* Inline Language Picker */}
-                {expandedRow === 'language' && (
-                  <div className="bg-black/30 px-5 py-1.5 flex flex-col divide-y divide-white/[0.04] border-t border-white/[0.04]">
-                    {(['bilingual', 'bn', 'en'] as LanguageOption[]).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => {
-                          setLanguageMode(mode);
-                          setExpandedRow(null);
-                          showToast(`Language set to ${languageLabels[mode].short}`);
-                        }}
-                        className="flex items-center justify-between py-2.5 text-xs hover:text-white transition-colors cursor-pointer"
-                      >
-                        <span className={languageMode === mode ? 'text-orange-400 font-medium' : 'text-white/70'}>
-                          {languageLabels[mode].full}
-                        </span>
-                        {languageMode === mode && (
-                          <MaterialIcon name="check" size={16} className="text-orange-400" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
+              <div className="flex w-full overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] focus-within:border-[#ff5e00]/60 transition-colors">
+                <span className="flex items-center border-r border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white/45 select-none">
+                  +880
+                </span>
+                <input
+                  type="tel"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder="01712-345678"
+                  aria-label="Registered phone number"
+                  className="w-full bg-transparent px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 outline-none"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Row 2: Voice & Microphone */}
+          <section className="flex flex-col gap-5 py-7 md:flex-row md:items-center md:gap-10">
+            <div className="md:w-72 shrink-0">
+              <h2 className="text-sm font-medium text-white">Voice &amp; microphone</h2>
+              <p className="mt-1 text-xs leading-relaxed text-white/50">
+                Manage microphone access for live voice queries.
+              </p>
+            </div>
+
+            <div className="flex-1 max-w-xl flex items-center gap-4">
+              <div
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border transition-all ${
+                  micPermission === 'granted'
+                    ? 'border-orange-400/40 bg-gradient-to-br from-[#ff4d00] to-[#ffa000] text-white shadow-[0_0_24px_rgba(255,94,0,0.3)]'
+                    : 'border-white/10 bg-white/[0.04] text-white/45'
+                }`}
+              >
+                <MaterialIcon name="mic" size={24} />
               </div>
 
-              {/* Row 2: Voice Permission */}
-              <div className="flex w-full items-center justify-between px-5 py-3.5 hover:bg-white/[0.02] transition-colors">
-                <div className="flex items-center gap-3.5">
-                  <MaterialIcon
-                    name="mic"
-                    size={20}
-                    className="text-white/60"
-                  />
-                  <span className="text-sm font-medium text-white/90">
-                    Voice Permission
-                  </span>
-                </div>
+              <button
+                type="button"
+                onClick={handleToggleMic}
+                className="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-white/90 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+              >
+                {micPermission === 'granted' ? 'Pause microphone' : 'Enable microphone'}
+              </button>
 
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      micPermission === 'granted' ? 'text-emerald-400' : 'text-amber-400'
-                    }`}
-                  >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        micPermission === 'granted' ? 'bg-emerald-400' : 'bg-amber-400'
-                      }`}
-                    />
-                    <span>{micPermission === 'granted' ? 'Allowed' : 'Off'}</span>
-                  </span>
+              <span className="text-xs text-white/50">
+                {micPermission === 'granted' ? 'Active' : 'Paused'}
+              </span>
+            </div>
+          </section>
 
-                  {/* iOS-Style Toggle Switch */}
+          {/* Row 3: Language Preference (3-card visual selector) */}
+          <section className="flex flex-col gap-5 py-7 md:flex-row md:gap-10">
+            <div className="md:w-72 shrink-0">
+              <h2 className="text-sm font-medium text-white">Language preference</h2>
+              <p className="mt-1 text-xs leading-relaxed text-white/50">
+                Select your preferred assistant and UI language.
+              </p>
+            </div>
+
+            <div className="flex-1 max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {languageOptions.map((option) => {
+                const isSelected = languageMode === option.id;
+                return (
                   <button
+                    key={option.id}
                     type="button"
-                    onClick={handleToggleMic}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      micPermission === 'granted' ? 'bg-[#ff5e00]' : 'bg-white/20'
-                    }`}
-                    role="switch"
-                    aria-checked={micPermission === 'granted'}
-                    aria-label="Toggle microphone permission"
+                    onClick={() => setLanguageMode(option.id)}
+                    className="group text-left cursor-pointer focus:outline-none"
                   >
-                    <span
-                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        micPermission === 'granted' ? 'translate-x-5' : 'translate-x-0'
+                    <div
+                      className={`relative overflow-hidden rounded-xl border p-2.5 transition-all ${
+                        isSelected
+                          ? 'border-white ring-1 ring-white/40 bg-white/[0.06]'
+                          : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                       }`}
-                    />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ================================================================
-              SECTION 2: ACCOUNT
-              ================================================================ */}
-          <div className="mt-4 flex flex-col">
-            {/* Category Header Strip (Matching Reference) */}
-            <div className="bg-white/[0.03] border-y border-white/[0.06] px-5 py-2 text-[11px] font-semibold tracking-wider text-white/40 uppercase">
-              Account
-            </div>
-
-            <div className="flex flex-col divide-y divide-white/[0.06]">
-              {/* Row: Phone Registration */}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setExpandedRow(expandedRow === 'phone' ? null : 'phone')}
-                  className="group flex w-full items-center justify-between px-5 py-3.5 hover:bg-white/[0.02] transition-colors cursor-pointer text-left"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <MaterialIcon
-                      name="phone_iphone"
-                      size={20}
-                      className="text-white/60 group-hover:text-orange-400 transition-colors"
-                    />
-                    <span className="text-sm font-medium text-white/90">
-                      Phone Registration
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-white/70">
-                      +880 {phoneNumber}
-                    </span>
-                    <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.2 text-[10px] font-medium text-emerald-400">
-                      Verified
-                    </span>
-                    <MaterialIcon
-                      name="expand_more"
-                      size={18}
-                      className={`text-white/30 transition-transform duration-200 ${
-                        expandedRow === 'phone' ? 'rotate-180 text-orange-400' : ''
-                      }`}
-                    />
-                  </div>
-                </button>
-
-                {/* Inline Phone Edit Input */}
-                {expandedRow === 'phone' && (
-                  <form
-                    onSubmit={handleSavePhone}
-                    className="bg-black/30 px-5 py-3 border-t border-white/[0.04] flex items-center gap-2"
-                  >
-                    <span className="text-xs text-white/40 font-mono">+880</span>
-                    <input
-                      type="tel"
-                      value={tempPhone}
-                      onChange={(e) => setTempPhone(e.target.value)}
-                      placeholder="01712-345678"
-                      className="flex-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-mono text-white placeholder:text-white/30 outline-none focus:border-orange-500"
-                      autoFocus
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-md bg-[#ff5e00] px-3 py-1 text-xs font-medium text-white hover:bg-[#e05300] transition-colors cursor-pointer"
                     >
-                      Save
-                    </button>
-                  </form>
-                )}
-              </div>
+                      {/* Miniature UI Window Preview */}
+                      <div
+                        className={`rounded-lg p-2.5 ${
+                          option.isLightPreview
+                            ? 'bg-neutral-100 text-neutral-900'
+                            : 'bg-[#160c08] text-white border border-white/[0.06]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1 mb-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-red-400/80" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-amber-400/80" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+                        </div>
+                        <div className="text-[10px] font-semibold truncate mb-1.5">
+                          {option.sampleTitle}
+                        </div>
+                        <div className="space-y-1">
+                          {option.sampleLines.map((line) => (
+                            <div
+                              key={line}
+                              className={`rounded px-1.5 py-0.5 text-[9px] truncate ${
+                                option.isLightPreview
+                                  ? 'bg-neutral-200/80 text-neutral-700'
+                                  : 'bg-white/[0.06] text-white/65'
+                              }`}
+                            >
+                              {line}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className={`mt-2 text-xs font-medium ${
+                        isSelected ? 'text-white' : 'text-white/65 group-hover:text-white/90'
+                      }`}
+                    >
+                      {option.label}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </section>
 
+          {/* Row 4: Interface View Density (3-card visual selector) */}
+          <section className="flex flex-col gap-5 py-7 md:flex-row md:gap-10">
+            <div className="md:w-72 shrink-0">
+              <h2 className="text-sm font-medium text-white">Interface view</h2>
+              <p className="mt-1 text-xs leading-relaxed text-white/50">
+                How service lists and results are displayed in the app.
+              </p>
+            </div>
+
+            <div className="flex-1 max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {densityOptions.map((option) => {
+                const isSelected = viewDensity === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setViewDensity(option.id)}
+                    className="group text-left cursor-pointer focus:outline-none"
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-xl border p-2.5 transition-all ${
+                        isSelected
+                          ? 'border-white ring-1 ring-white/40 bg-white/[0.06]'
+                          : 'border-white/10 bg-white/[0.02] hover:border-white/25'
+                      }`}
+                    >
+                      {/* Miniature List/Table Preview */}
+                      <div className="rounded-lg bg-[#160c08] border border-white/[0.06] p-2.5">
+                        <div className="text-[10px] font-medium text-white/80 mb-2">
+                          Services
+                        </div>
+                        <div className={`flex flex-col ${option.rowGap}`}>
+                          {Array.from({ length: option.rows }).map((_, idx) => (
+                            <div key={idx} className="flex items-center gap-2">
+                              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff5e00]/70" />
+                              <span
+                                className={`${option.barHeight} flex-1 rounded bg-white/15`}
+                              />
+                              <span
+                                className={`${option.barHeight} w-6 rounded bg-white/10`}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className={`mt-2 text-xs font-medium ${
+                        isSelected ? 'text-white' : 'text-white/65 group-hover:text-white/90'
+                      }`}
+                    >
+                      {option.label}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </div>
     </div>
