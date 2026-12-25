@@ -171,9 +171,8 @@ export default function HomePage() {
 
   return (
     <div
-      className={`flex h-screen h-[100dvh] w-full overflow-hidden bg-black text-white ${
-        isBn ? 'font-[family-name:var(--font-bangla)]' : 'font-sans'
-      }`}
+      className={`flex h-screen h-[100dvh] w-full overflow-hidden bg-black text-white ${isBn ? 'font-[family-name:var(--font-bangla)]' : 'font-sans'
+        }`}
     >
       {/* Global Floating Toast */}
       {settingsToast && (
@@ -658,14 +657,14 @@ export default function HomePage() {
                         >
                           <div
                             className={`rounded-xl border p-2 transition-all ${isSelected
-                                ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
-                                : 'border-neutral-200 bg-white hover:border-neutral-300'
+                              ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
+                              : 'border-neutral-200 bg-white hover:border-neutral-300'
                               }`}
                           >
                             <div
                               className={`rounded-lg p-2 ${opt.light
-                                  ? 'bg-neutral-100 text-neutral-900 border border-neutral-200'
-                                  : 'bg-neutral-900 text-white'
+                                ? 'bg-neutral-100 text-neutral-900 border border-neutral-200'
+                                : 'bg-neutral-900 text-white'
                                 }`}
                             >
                               <div className="flex items-center gap-1 mb-1.5">
@@ -681,8 +680,8 @@ export default function HomePage() {
                                   <div
                                     key={line}
                                     className={`rounded px-1.5 py-0.5 text-[8px] truncate ${opt.light
-                                        ? 'bg-white text-neutral-700'
-                                        : 'bg-white/10 text-white/75'
+                                      ? 'bg-white text-neutral-700'
+                                      : 'bg-white/10 text-white/75'
                                       }`}
                                   >
                                     {line}
@@ -730,8 +729,8 @@ export default function HomePage() {
                         >
                           <div
                             className={`rounded-xl border p-2 transition-all ${isSelected
-                                ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
-                                : 'border-neutral-200 bg-white hover:border-neutral-300'
+                              ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
+                              : 'border-neutral-200 bg-white hover:border-neutral-300'
                               }`}
                           >
                             <div className="rounded-lg bg-neutral-900 p-2">
