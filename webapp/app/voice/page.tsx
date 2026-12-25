@@ -10,6 +10,11 @@ import MaterialIcon from '@/components/MaterialIcon';
 
 const RECENT_CHATS = [
   {
+    id: '0',
+    title: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স...',
+    prompt: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?',
+  },
+  {
     id: '1',
     title: 'Smart NID card correction...',
     prompt: 'How do I check the status of my Smart NID card correction?',
@@ -34,6 +39,27 @@ const VORSHA_STRANDS_COLORS = [
 export default function VoicePage() {
   const router = useRouter();
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
+  const avatarMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (avatarMenuRef.current && !avatarMenuRef.current.contains(event.target as Node)) {
+        setIsAvatarMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsAvatarMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const [isListening, setIsListening] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
@@ -322,7 +348,7 @@ export default function VoicePage() {
 
               <button
                 type="button"
-                onClick={() => router.push('/settings')}
+                onClick={() => router.push('/upgrade')}
                 className="mt-3 flex w-full items-center justify-center rounded-xl bg-white py-2 text-xs font-semibold text-black hover:bg-neutral-100 transition-colors cursor-pointer"
               >
                 Upgrade
@@ -330,15 +356,115 @@ export default function VoicePage() {
             </div>
           </div>
 
-          {/* Footer Links */}
-          <div className="flex flex-col gap-0.5 border-t border-white/[0.08] pt-2">
+          {/* Footer Links & User Avatar */}
+          <div className="flex flex-col gap-1 border-t border-white/[0.08] pt-2">
             <Link
-              href="/chat"
+              href="/chats"
               className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               <MaterialIcon name="help_outline" size={16} className="text-neutral-400" />
               <span>Help Center</span>
             </Link>
+
+            <div className="relative" ref={avatarMenuRef}>
+              <button
+                type="button"
+                onClick={() => setIsAvatarMenuOpen((prev) => !prev)}
+                aria-expanded={isAvatarMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Account menu"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-white/[0.06] transition-colors cursor-pointer"
+              >
+                <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15">
+                  <Image
+                    src="/assets/avatar/sajid.jpg"
+                    alt="Sajid"
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-medium text-white">Sajid</p>
+                  <p className="truncate text-[10px] text-neutral-400">Plus plan</p>
+                </div>
+                <MaterialIcon name="expand_more" size={16} className="text-neutral-400" />
+              </button>
+
+              {isAvatarMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute bottom-full left-0 mb-2 w-full rounded-xl border border-white/10 bg-[#161616] p-1.5 text-white shadow-xl z-50"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      router.push('/settings');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <MaterialIcon name="person" size={16} className="text-neutral-400" />
+                    <span>Profile</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      router.push('/settings');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <MaterialIcon name="auto_awesome" size={16} className="text-neutral-400" />
+                    <span>Personalization</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      router.push('/upgrade');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-orange-400 hover:bg-orange-500/10 transition-colors cursor-pointer"
+                  >
+                    <MaterialIcon name="credit_card" size={16} className="text-orange-400" />
+                    <span>Upgrade</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      router.push('/settings');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+                  >
+                    <MaterialIcon name="settings" size={16} className="text-neutral-400" />
+                    <span>Settings</span>
+                  </button>
+
+                  <div className="my-1 border-t border-white/[0.08]" />
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      router.push('/auth/login');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                  >
+                    <MaterialIcon name="arrow_back" size={16} className="text-red-400" />
+                    <span>Log out</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </aside>
@@ -347,7 +473,7 @@ export default function VoicePage() {
           RIGHT MAIN WHITE PANEL
          ===================================================================== */}
       <div className="flex flex-1 flex-col p-0 md:p-2.5 md:pl-0 min-w-0">
-        <div className="flex flex-1 flex-col justify-between overflow-hidden bg-white text-black md:rounded-2xl shadow-sm">
+        <div className="flex flex-1 flex-col justify-between overflow-hidden bg-white text-black border-8 border-black md:border-0 rounded-2xl shadow-sm">
           {/* Top Bar */}
           <header className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6 shrink-0">
             <div className="flex items-center gap-2">
@@ -357,8 +483,11 @@ export default function VoicePage() {
                 className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 md:hidden cursor-pointer"
                 aria-label="Open menu"
               >
-                <MaterialIcon name="menu" size={20} />
+                <MaterialIcon name="apps" size={20} />
               </button>
+            </div>
+
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-neutral-800 hover:bg-neutral-100 transition-colors cursor-pointer"
@@ -366,28 +495,6 @@ export default function VoicePage() {
                 <span>Vorsha 1.0</span>
                 <MaterialIcon name="expand_more" size={18} className="text-neutral-500" />
               </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
-                aria-label="Notifications"
-              >
-                <MaterialIcon name="notifications" size={18} />
-              </button>
-              <Link
-                href="/settings"
-                className="relative h-9 w-9 overflow-hidden rounded-full border border-neutral-200 shadow-xs"
-              >
-                <Image
-                  src="/assets/avatar/sajid.jpg"
-                  alt="Sajid"
-                  width={36}
-                  height={36}
-                  className="h-full w-full object-cover"
-                />
-              </Link>
             </div>
           </header>
 

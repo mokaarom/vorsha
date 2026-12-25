@@ -10,6 +10,11 @@ import PixelCard from '@/components/PixelCard';
 
 const RECENT_CHATS = [
   {
+    id: '0',
+    title: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স...',
+    prompt: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?',
+  },
+  {
     id: '1',
     title: 'Smart NID card correction...',
     prompt: 'How do I check the status of my Smart NID card correction?',
@@ -50,7 +55,7 @@ export default function HomePage() {
   const [query, setQuery] = useState('');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
-  const [activeView, setActiveView] = useState<'home' | 'settings' | 'upgrade'>('home');
+  const [activeView, setActiveView] = useState<'home' | 'settings' | 'upgrade' | 'chat'>('home');
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState('Sajid');
@@ -109,9 +114,8 @@ export default function HomePage() {
           LEFT DARK SIDEBAR
          ===================================================================== */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col justify-between bg-black px-3.5 py-4 transition-transform duration-200 md:static md:translate-x-0 ${
-          isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col justify-between bg-black px-3.5 py-4 transition-transform duration-200 md:static md:translate-x-0 ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Top Section */}
         <div className="flex flex-col gap-4">
@@ -179,7 +183,14 @@ export default function HomePage() {
               <button
                 key={chat.id}
                 type="button"
-                onClick={() => handleSubmit(chat.prompt)}
+                onClick={() => {
+                  if (chat.id === '0') {
+                    setActiveView('chat');
+                    setIsMobileSidebarOpen(false);
+                  } else {
+                    handleSubmit(chat.prompt);
+                  }
+                }}
                 className="w-full truncate rounded-lg px-3 py-2 text-left text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
               >
                 {chat.title}
@@ -382,7 +393,7 @@ export default function HomePage() {
           RIGHT MAIN WHITE PANEL
          ===================================================================== */}
       <div className="flex flex-1 flex-col p-0 md:p-2.5 md:pl-0 min-w-0">
-        <div className="flex flex-1 flex-col justify-between overflow-y-auto bg-white text-black md:rounded-2xl shadow-sm">
+        <div className="flex flex-1 flex-col justify-between overflow-y-auto bg-white text-black border-8 border-black md:border-0 rounded-2xl shadow-sm">
           {/* Top Bar */}
           <header className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-2">
@@ -392,9 +403,12 @@ export default function HomePage() {
                 className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-200/70 md:hidden cursor-pointer"
                 aria-label="Open menu"
               >
-                <MaterialIcon name="menu" size={20} />
+                <MaterialIcon name="apps" size={20} />
               </button>
-              {activeView === 'home' && (
+            </div>
+
+            <div className="flex items-center gap-2">
+              {(activeView === 'home' || activeView === 'chat') && (
                 <button
                   type="button"
                   className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-neutral-800 hover:bg-neutral-200/60 transition-colors cursor-pointer"
@@ -404,8 +418,6 @@ export default function HomePage() {
                 </button>
               )}
             </div>
-
-            <div className="flex items-center gap-2" />
           </header>
 
           {/* Center Hero Content / Embedded Views */}
@@ -517,18 +529,16 @@ export default function HomePage() {
                           className="group text-left cursor-pointer focus:outline-none"
                         >
                           <div
-                            className={`rounded-xl border p-2 transition-all ${
-                              isSelected
+                            className={`rounded-xl border p-2 transition-all ${isSelected
                                 ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
                                 : 'border-neutral-200 bg-white hover:border-neutral-300'
-                            }`}
+                              }`}
                           >
                             <div
-                              className={`rounded-lg p-2 ${
-                                opt.light
+                              className={`rounded-lg p-2 ${opt.light
                                   ? 'bg-neutral-100 text-neutral-900 border border-neutral-200'
                                   : 'bg-neutral-900 text-white'
-                              }`}
+                                }`}
                             >
                               <div className="flex items-center gap-1 mb-1.5">
                                 <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
@@ -542,11 +552,10 @@ export default function HomePage() {
                                 {opt.lines.map((line) => (
                                   <div
                                     key={line}
-                                    className={`rounded px-1.5 py-0.5 text-[8px] truncate ${
-                                      opt.light
+                                    className={`rounded px-1.5 py-0.5 text-[8px] truncate ${opt.light
                                         ? 'bg-white text-neutral-700'
                                         : 'bg-white/10 text-white/75'
-                                    }`}
+                                      }`}
                                   >
                                     {line}
                                   </div>
@@ -555,9 +564,8 @@ export default function HomePage() {
                             </div>
                           </div>
                           <div
-                            className={`mt-1.5 text-[11px] font-medium ${
-                              isSelected ? 'text-neutral-900' : 'text-neutral-500 group-hover:text-neutral-800'
-                            }`}
+                            className={`mt-1.5 text-[11px] font-medium ${isSelected ? 'text-neutral-900' : 'text-neutral-500 group-hover:text-neutral-800'
+                              }`}
                           >
                             {opt.label}
                           </div>
@@ -591,11 +599,10 @@ export default function HomePage() {
                           className="group text-left cursor-pointer focus:outline-none"
                         >
                           <div
-                            className={`rounded-xl border p-2 transition-all ${
-                              isSelected
+                            className={`rounded-xl border p-2 transition-all ${isSelected
                                 ? 'border-neutral-900 ring-1 ring-neutral-900/20 bg-neutral-50'
                                 : 'border-neutral-200 bg-white hover:border-neutral-300'
-                            }`}
+                              }`}
                           >
                             <div className="rounded-lg bg-neutral-900 p-2">
                               <div className="text-[9px] font-medium text-white/80 mb-1.5">
@@ -613,9 +620,8 @@ export default function HomePage() {
                             </div>
                           </div>
                           <div
-                            className={`mt-1.5 text-[11px] font-medium ${
-                              isSelected ? 'text-neutral-900' : 'text-neutral-500 group-hover:text-neutral-800'
-                            }`}
+                            className={`mt-1.5 text-[11px] font-medium ${isSelected ? 'text-neutral-900' : 'text-neutral-500 group-hover:text-neutral-800'
+                              }`}
                           >
                             {opt.label}
                           </div>
@@ -643,18 +649,16 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setBilling('monthly')}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                        billing === 'monthly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${billing === 'monthly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
+                        }`}
                     >
                       Monthly
                     </button>
                     <button
                       type="button"
                       onClick={() => setBilling('yearly')}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                        billing === 'yearly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${billing === 'yearly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
+                        }`}
                     >
                       Yearly <span className="text-orange-600">-17%</span>
                     </button>
@@ -723,9 +727,8 @@ export default function HomePage() {
                     clickPulse
                     intro
                     theme="light"
-                    className={`w-full max-w-[300px] h-[320px] border ${
-                      plan.highlighted ? 'border-[#ff5e00]/50' : 'border-neutral-200'
-                    }`}
+                    className={`w-full max-w-[300px] h-[320px] border ${plan.highlighted ? 'border-[#ff5e00]/50' : 'border-neutral-200'
+                      }`}
                   >
                     <div className="flex h-full w-full flex-col justify-between p-5 text-left">
                       <div>
@@ -758,13 +761,12 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={() => setSelectedPlan(plan.id)}
-                        className={`w-full rounded-xl py-2 text-xs font-semibold transition-all cursor-pointer ${
-                          plan.id === 'free'
+                        className={`w-full rounded-xl py-2 text-xs font-semibold transition-all cursor-pointer ${plan.id === 'free'
                             ? 'border border-neutral-200 bg-neutral-100 text-neutral-600'
                             : plan.highlighted
                               ? 'bg-[#ff5e00] text-white hover:bg-[#ea5300]'
                               : 'bg-neutral-900 text-white hover:bg-neutral-800'
-                        }`}
+                          }`}
                       >
                         {selectedPlan === plan.id ? 'Selected' : plan.cta}
                       </button>
@@ -773,85 +775,175 @@ export default function HomePage() {
                 ))}
               </div>
             </main>
-          ) : (
-            <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
-            <div className="text-center">
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
-                Hello, <span className="text-[#ff5e00]">Sajid</span>
-              </h1>
-              <p className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-neutral-400">
-                Let&apos;s make your citizen services easier.
-              </p>
-              <p className="mt-2.5 text-xs sm:text-sm text-neutral-500">
-                Your personal AI assistant for government services, forms, and knowledge.
-              </p>
-            </div>
+          ) : activeView === 'chat' ? (
+            <main className="flex w-full flex-1 flex-col justify-between px-4 py-4 sm:px-6 overflow-y-auto">
+              <div className="space-y-5 pb-6">
+                {/* User Voice Bubble */}
+                <div className="flex justify-end">
+                  <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-[#ff5e00] px-4 py-3 text-white shadow-xs">
+                    <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-white/85">
+                      <MaterialIcon name="mic" size={13} />
+                      <span>Voice</span>
+                    </div>
+                    <p className="text-sm leading-relaxed font-medium">
+                      ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?
+                    </p>
+                  </div>
+                </div>
 
-            {/* Ask Anything Input Card */}
-            <div className="mt-8 w-full rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] focus-within:border-neutral-300 focus-within:shadow-[0_6px_24px_rgba(0,0,0,0.07)] transition-all">
-              <textarea
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
-                rows={2}
-                placeholder="Ask Anything..."
-                className="w-full resize-none bg-transparent text-sm sm:text-base text-neutral-900 placeholder:text-neutral-400 outline-none"
-              />
+                {/* AI Response Bubble */}
+                <div className="flex justify-start gap-3">
+                  <Image
+                    src="/assets/logo/black-icon.svg"
+                    alt="Vorsha"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0 mt-0.5"
+                  />
+                  <div className="max-w-[90%] rounded-2xl rounded-tl-sm border border-neutral-200 bg-neutral-50/70 px-4 py-3.5 text-neutral-800">
+                    <p className="text-sm font-semibold text-neutral-900 mb-2">
+                      ঢাকায় (DNCC / DSCC) রেস্টুরেন্টের ট্রেড লাইসেন্স করতে প্রয়োজনীয় কাগজপত্র:
+                    </p>
+                    <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700 list-disc pl-4">
+                      <li><span className="font-medium text-neutral-900">আবেদন ফরম:</span> সিটি কর্পোরেশনের নির্ধারিত পূরণকৃত ফরম।</li>
+                      <li><span className="font-medium text-neutral-900">জাতীয় পরিচয়পত্র (NID):</span> আবেদনকারীর NID-এর সত্যায়িত ফটোকপি।</li>
+                      <li><span className="font-medium text-neutral-900">ছবি:</span> পাসপোর্ট সাইজের ২–৩ কপি রঙিন ছবি।</li>
+                      <li><span className="font-medium text-neutral-900">দোকান/জায়গার কাগজ:</span> ভাড়ার চুক্তিপত্র (Rental Agreement) অথবা নিজস্ব মালিকানার দলিল ও সর্বশেষ হোল্ডিং ট্যাক্স পরিশোধের রসিদ।</li>
+                      <li><span className="font-medium text-neutral-900">e-TIN সার্টিফিকেট:</span> হালনাগাদ আয়কর নিবন্ধন সনদ।</li>
+                      <li><span className="font-medium text-neutral-900">ফায়ার লাইসেন্স:</span> ফায়ার সার্ভিস ও সিভিল ডিফেন্সের ছাড়পত্র।</li>
+                      <li><span className="font-medium text-neutral-900">নিরাপদ খাদ্য ও স্বাস্থ্য সনদ:</span> বাংলাদেশ নিরাপদ খাদ্য কর্তৃপক্ষ (BFSA) ও স্বাস্থ্য বিভাগের অনুমোদন।</li>
+                      <li><span className="font-medium text-neutral-900">পরিবেশ ছাড়পত্র:</span> বড় রেস্টুরেন্ট বা কিচেনের ক্ষেত্রে পরিবেশ অধিদপ্তরের ছাড়পত্র (প্রযোজ্য ক্ষেত্রে)।</li>
+                      <li><span className="font-medium text-neutral-900">কোম্পানি/পার্টনারশিপ হলে:</span> পার্টনারশিপ ডিড বা মেমোরেন্ডাম অব অ্যাসোসিয়েশন ও সার্টিফিকেট অব ইনকরপোরেশন।</li>
+                    </ul>
+                    <p className="mt-3 text-xs text-neutral-500">
+                      টিপস: আপনি ঢাকা উত্তর (DNCC) বা ঢাকা দক্ষিণ (DSCC)-এর অনলাইন পোর্টাল থেকেও ই-ট্রেড লাইসেন্সের জন্য আবেদন করতে পারবেন।
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-              <div className="mt-3 flex items-center justify-between">
-                <button
-                  type="button"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
-                  title="Attach document"
-                  aria-label="Attach document"
-                >
-                  <MaterialIcon name="add" size={18} />
-                </button>
-
+              {/* Bottom Ask Anything Input */}
+              <div className="w-full rounded-2xl border border-neutral-200/90 bg-white p-3.5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
+                    title="Attach document"
+                    aria-label="Attach document"
+                  >
+                    <MaterialIcon name="add" size={18} />
+                  </button>
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Ask a follow-up..."
+                    className="w-full bg-transparent text-sm text-neutral-900 placeholder:text-neutral-400 outline-none"
+                  />
+                  <button
+                    type="button"
                     onClick={() => router.push('/voice')}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
-                    title="Voice mode"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
                     aria-label="Voice mode"
                   >
-                    <MaterialIcon name="mic" size={17} />
+                    <MaterialIcon name="mic" size={18} />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSubmit()}
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-800 cursor-pointer"
                     aria-label="Send"
                   >
                     <MaterialIcon name="arrow_upward" size={17} />
                   </button>
                 </div>
               </div>
-            </div>
+            </main>
+          ) : (
+            <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between sm:justify-center px-4 py-6 sm:px-6">
+              <div className="my-auto sm:my-0 text-center">
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
+                  Hello, <span className="text-[#ff5e00]">Sajid</span>
+                </h1>
+                <p className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-neutral-400">
+                  Let&apos;s make your citizen services easier.
+                </p>
+                <p className="mt-2.5 text-xs sm:text-sm text-neutral-500">
+                  Your personal AI assistant for government services, forms, and knowledge.
+                </p>
+              </div>
 
-            {/* 3 Feature Cards */}
-            <div className="mt-5 grid w-full grid-cols-1 gap-3.5 sm:grid-cols-3">
-              {FEATURE_CARDS.map((card) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => handleSubmit(card.prompt)}
-                  className="group flex flex-col items-start rounded-2xl border border-neutral-200/80 bg-white p-4 text-left shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all cursor-pointer"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ff5e00] text-white shadow-xs">
-                    <MaterialIcon name={card.icon} size={18} />
+              <div className="mt-6 sm:mt-8 flex w-full flex-col gap-3 sm:gap-5">
+                {/* 3 Feature / Suggestion Cards (Horizontal scrollable capsules with side fades on Mobile) */}
+                <div className="relative w-full">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white via-white/85 to-transparent sm:hidden" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white via-white/85 to-transparent sm:hidden" />
+                  <div className="flex flex-nowrap overflow-x-auto no-scrollbar px-2 sm:px-0 sm:grid w-full grid-cols-1 gap-2 sm:gap-3.5 sm:grid-cols-3">
+                    {FEATURE_CARDS.map((card) => (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => handleSubmit(card.prompt)}
+                        className="group flex shrink-0 whitespace-nowrap sm:whitespace-normal flex-row items-center gap-2.5 rounded-3xl border border-neutral-200/80 bg-white px-3.5 py-2 text-left shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all cursor-pointer sm:flex-col sm:items-start sm:gap-0 sm:rounded-2xl sm:p-4"
+                      >
+                        <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full sm:rounded-lg bg-[#ff5e00] text-white shadow-xs">
+                          <MaterialIcon name={card.icon} size={16} />
+                        </div>
+                        <h2 className="text-xs sm:mt-3.5 sm:text-sm font-semibold text-neutral-900">
+                          {card.title}
+                        </h2>
+                        <p className="hidden sm:block mt-1 text-xs leading-relaxed text-neutral-500 line-clamp-2">
+                          {card.description}
+                        </p>
+                      </button>
+                    ))}
                   </div>
-                  <h2 className="mt-3.5 text-sm font-semibold text-neutral-900">
-                    {card.title}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-500 line-clamp-2">
-                    {card.description}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </main>
+                </div>
+
+                {/* Ask Anything Input Card (Bottom) */}
+                <div className="w-full rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] focus-within:border-neutral-300 focus-within:shadow-[0_6px_24px_rgba(0,0,0,0.07)] transition-all">
+                  <textarea
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    rows={2}
+                    placeholder="Ask Anything..."
+                    className="w-full resize-none bg-transparent text-sm sm:text-base text-neutral-900 placeholder:text-neutral-400 outline-none"
+                  />
+
+                  <div className="mt-3 flex items-center justify-between">
+                    <button
+                      type="button"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
+                      title="Attach document"
+                      aria-label="Attach document"
+                    >
+                      <MaterialIcon name="add" size={18} />
+                    </button>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => router.push('/voice')}
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
+                        title="Voice mode"
+                        aria-label="Voice mode"
+                      >
+                        <MaterialIcon name="mic" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSubmit()}
+                        className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+                        aria-label="Send"
+                      >
+                        <MaterialIcon name="arrow_upward" size={17} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
           )}
 
           <div className="h-4" />
