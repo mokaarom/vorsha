@@ -15,6 +15,16 @@ const RECENT_CHATS = [
     prompt: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?',
   },
   {
+    id: 'report',
+    title: 'ছবি দেখে কর্তৃপক্ষকে অভিযোগ প্রেরণ...',
+    prompt: 'এই ছবিটি দেখে সংশ্লিষ্ট কর্তৃপক্ষের কাছে তথ্য পাঠিয়ে দিন।',
+  },
+  {
+    id: 'mutation',
+    title: 'জমির নামজারি দলিল বিশ্লেষণ...',
+    prompt: 'এই জমির নামজারি সংক্রান্ত আইনি চুক্তিপত্রটি সহজ ভাষায় বুঝিয়ে দিন।',
+  },
+  {
     id: '1',
     title: 'Smart NID card correction...',
     prompt: 'How do I check the status of my Smart NID card correction?',
@@ -231,7 +241,7 @@ export default function VoicePage() {
           {/* New Chat Button */}
           <button
             type="button"
-            onClick={() => router.push('/home')}
+            onClick={() => router.push('/chats')}
             className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2.5">

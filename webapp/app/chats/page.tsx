@@ -7,12 +7,24 @@ import { useRouter } from 'next/navigation';
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react';
 import MaterialIcon from '@/components/MaterialIcon';
 import PixelCard from '@/components/PixelCard';
+import ChatThread from '@/components/chats/ChatThread';
+import ChatComposer from '@/components/chats/ChatComposer';
 
 const RECENT_CHATS = [
   {
     id: '0',
     title: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স...',
     prompt: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?',
+  },
+  {
+    id: 'report',
+    title: 'ছবি দেখে কর্তৃপক্ষকে অভিযোগ প্রেরণ...',
+    prompt: 'এই ছবিটি দেখে সংশ্লিষ্ট কর্তৃপক্ষের কাছে তথ্য পাঠিয়ে দিন।',
+  },
+  {
+    id: 'mutation',
+    title: 'জমির নামজারি দলিল বিশ্লেষণ...',
+    prompt: 'এই জমির নামজারি সংক্রান্ত আইনি চুক্তিপত্রটি সহজ ভাষায় বুঝিয়ে দিন।',
   },
   {
     id: '1',
@@ -56,6 +68,7 @@ export default function HomePage() {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
   const [activeView, setActiveView] = useState<'home' | 'settings' | 'upgrade' | 'chat'>('home');
+  const [activeChatId, setActiveChatId] = useState<string>('0');
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState('Sajid');
@@ -184,7 +197,8 @@ export default function HomePage() {
                 key={chat.id}
                 type="button"
                 onClick={() => {
-                  if (chat.id === '0') {
+                  if (chat.id === '0' || chat.id === 'report' || chat.id === 'mutation') {
+                    setActiveChatId(chat.id);
                     setActiveView('chat');
                     setIsMobileSidebarOpen(false);
                   } else {
@@ -776,88 +790,14 @@ export default function HomePage() {
               </div>
             </main>
           ) : activeView === 'chat' ? (
-            <main className="flex w-full flex-1 flex-col justify-between px-4 py-4 sm:px-6 overflow-y-auto">
-              <div className="space-y-5 pb-6">
-                {/* User Voice Bubble */}
-                <div className="flex justify-end">
-                  <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-[#ff5e00] px-4 py-3 text-white shadow-xs">
-                    <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-white/85">
-                      <MaterialIcon name="mic" size={13} />
-                      <span>Voice</span>
-                    </div>
-                    <p className="text-sm leading-relaxed font-medium">
-                      ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?
-                    </p>
-                  </div>
-                </div>
-
-                {/* AI Response Bubble */}
-                <div className="flex justify-start gap-3">
-                  <Image
-                    src="/assets/logo/black-icon.svg"
-                    alt="Vorsha"
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 shrink-0 mt-0.5"
-                  />
-                  <div className="max-w-[90%] rounded-2xl rounded-tl-sm border border-neutral-200 bg-neutral-50/70 px-4 py-3.5 text-neutral-800">
-                    <p className="text-sm font-semibold text-neutral-900 mb-2">
-                      ঢাকায় (DNCC / DSCC) রেস্টুরেন্টের ট্রেড লাইসেন্স করতে প্রয়োজনীয় কাগজপত্র:
-                    </p>
-                    <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700 list-disc pl-4">
-                      <li><span className="font-medium text-neutral-900">আবেদন ফরম:</span> সিটি কর্পোরেশনের নির্ধারিত পূরণকৃত ফরম।</li>
-                      <li><span className="font-medium text-neutral-900">জাতীয় পরিচয়পত্র (NID):</span> আবেদনকারীর NID-এর সত্যায়িত ফটোকপি।</li>
-                      <li><span className="font-medium text-neutral-900">ছবি:</span> পাসপোর্ট সাইজের ২–৩ কপি রঙিন ছবি।</li>
-                      <li><span className="font-medium text-neutral-900">দোকান/জায়গার কাগজ:</span> ভাড়ার চুক্তিপত্র (Rental Agreement) অথবা নিজস্ব মালিকানার দলিল ও সর্বশেষ হোল্ডিং ট্যাক্স পরিশোধের রসিদ।</li>
-                      <li><span className="font-medium text-neutral-900">e-TIN সার্টিফিকেট:</span> হালনাগাদ আয়কর নিবন্ধন সনদ।</li>
-                      <li><span className="font-medium text-neutral-900">ফায়ার লাইসেন্স:</span> ফায়ার সার্ভিস ও সিভিল ডিফেন্সের ছাড়পত্র।</li>
-                      <li><span className="font-medium text-neutral-900">নিরাপদ খাদ্য ও স্বাস্থ্য সনদ:</span> বাংলাদেশ নিরাপদ খাদ্য কর্তৃপক্ষ (BFSA) ও স্বাস্থ্য বিভাগের অনুমোদন।</li>
-                      <li><span className="font-medium text-neutral-900">পরিবেশ ছাড়পত্র:</span> বড় রেস্টুরেন্ট বা কিচেনের ক্ষেত্রে পরিবেশ অধিদপ্তরের ছাড়পত্র (প্রযোজ্য ক্ষেত্রে)।</li>
-                      <li><span className="font-medium text-neutral-900">কোম্পানি/পার্টনারশিপ হলে:</span> পার্টনারশিপ ডিড বা মেমোরেন্ডাম অব অ্যাসোসিয়েশন ও সার্টিফিকেট অব ইনকরপোরেশন।</li>
-                    </ul>
-                    <p className="mt-3 text-xs text-neutral-500">
-                      টিপস: আপনি ঢাকা উত্তর (DNCC) বা ঢাকা দক্ষিণ (DSCC)-এর অনলাইন পোর্টাল থেকেও ই-ট্রেড লাইসেন্সের জন্য আবেদন করতে পারবেন।
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Ask Anything Input */}
-              <div className="w-full rounded-2xl border border-neutral-200/90 bg-white p-3.5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
-                    title="Attach document"
-                    aria-label="Attach document"
-                  >
-                    <MaterialIcon name="add" size={18} />
-                  </button>
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Ask a follow-up..."
-                    className="w-full bg-transparent text-sm text-neutral-900 placeholder:text-neutral-400 outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => router.push('/voice')}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
-                    aria-label="Voice mode"
-                  >
-                    <MaterialIcon name="mic" size={18} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSubmit()}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-800 cursor-pointer"
-                    aria-label="Send"
-                  >
-                    <MaterialIcon name="arrow_upward" size={17} />
-                  </button>
-                </div>
-              </div>
+            <main className="flex w-full flex-1 flex-col justify-between overflow-hidden px-4 py-4 sm:px-6 min-h-0">
+              <ChatThread chatId={activeChatId} />
+              <ChatComposer
+                value={query}
+                onChange={setQuery}
+                onSubmit={() => handleSubmit()}
+                onVoiceClick={() => router.push('/voice')}
+              />
             </main>
           ) : (
             <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between sm:justify-center px-4 py-6 sm:px-6">

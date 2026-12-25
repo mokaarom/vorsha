@@ -27,9 +27,11 @@ export default function VoiceBars({
   levels,
 }: VoiceBarsProps) {
   const [tick, setTick] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const smoothedRef = useRef<number[]>(BAR_CONFIG.map(() => 0.15));
 
   useEffect(() => {
+    setMounted(true);
     let raf = 0;
     const start = performance.now();
     const loop = (now: number) => {
@@ -57,8 +59,10 @@ export default function VoiceBars({
             : 0.25 + 0.35 * Math.abs(Math.sin(tick * bar.speed * 1.8 + bar.phase));
 
     const prev = smoothedRef.current[idx] ?? 0.15;
-    const next = prev + (target - prev) * 0.16;
-    smoothedRef.current[idx] = next;
+    const next = mounted ? prev + (target - prev) * 0.16 : 0.15;
+    if (mounted) {
+      smoothedRef.current[idx] = next;
+    }
 
     const outerHeight = bar.base + (bar.max - bar.base) * next;
     const innerHeight = Math.max(18, outerHeight * 0.65);
