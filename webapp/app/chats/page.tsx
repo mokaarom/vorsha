@@ -68,6 +68,14 @@ export default function HomePage() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      try {
+        const savedRecent = localStorage.getItem('vorsha_recent_chats');
+        const savedCustom = localStorage.getItem('vorsha_custom_chats');
+        if (savedRecent) setRecentChats(JSON.parse(savedRecent));
+        if (savedCustom) setCustomChats(JSON.parse(savedCustom));
+      } catch {
+        // ignore parse errors
+      }
       const params = new URLSearchParams(window.location.search);
       const viewParam = params.get('view');
       if (viewParam === 'settings') {
@@ -93,6 +101,31 @@ export default function HomePage() {
         if (data.view_density) setViewDensity(data.view_density as 'default' | 'compact' | 'spacious');
       } else if (user.user_metadata?.full_name) {
         setDisplayName(user.user_metadata.full_name);
+      }
+
+      const { data: chatRows } = await supabase
+        .from('chats')
+        .select('id, title')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (chatRows && chatRows.length > 0) {
+        setRecentChats(chatRows.map((c) => ({ id: c.id, title: c.title, prompt: c.title })));
+        const { data: msgRows } = await supabase
+          .from('messages')
+          .select('chat_id, role, content')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: true });
+
+        if (msgRows) {
+          const grouped: Record<string, { prompt: string; reply: string }> = {};
+          for (const m of msgRows) {
+            if (!grouped[m.chat_id]) grouped[m.chat_id] = { prompt: '', reply: '' };
+            if (m.role === 'user') grouped[m.chat_id].prompt = m.content;
+            else grouped[m.chat_id].reply = m.content;
+          }
+          setCustomChats(grouped);
+        }
       }
     };
     loadProfile();
@@ -140,26 +173,58 @@ export default function HomePage() {
     }
     const newId = `chat-${Date.now()}`;
     const shortTitle = prompt.length > 34 ? `${prompt.slice(0, 34)}...` : prompt;
-    setRecentChats((prev) => [{ id: newId, title: shortTitle, prompt }, ...prev]);
-    setCustomChats((prev) => ({
-      ...prev,
-      [newId]: {
-        prompt,
-        reply: 'উত্তর তৈরি হচ্ছে...',
-      },
-    }));
+    setRecentChats((prev) => {
+      const next = [{ id: newId, title: shortTitle, prompt }, ...prev];
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vorsha_recent_chats', JSON.stringify(next));
+      }
+      return next;
+    });
+    setCustomChats((prev) => {
+      const next = { ...prev, [newId]: { prompt, reply: 'উত্তর তৈরি হচ্ছে...' } };
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vorsha_custom_chats', JSON.stringify(next));
+      }
+      return next;
+    });
     setActiveChatId(newId);
     setActiveView('chat');
     setQuery('');
 
     const reply = await askVorshaRag(prompt);
-    setCustomChats((prev) => ({
-      ...prev,
-      [newId]: {
-        prompt,
-        reply,
-      },
-    }));
+    setCustomChats((prev) => {
+      const next = { ...prev, [newId]: { prompt, reply } };
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vorsha_custom_chats', JSON.stringify(next));
+      }
+      return next;
+    });
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      const { data: insertedChat } = await supabase
+        .from('chats')
+        .insert({ user_id: user.id, title: shortTitle })
+        .select('id')
+        .single();
+
+      if (insertedChat) {
+        const dbChatId = insertedChat.id;
+        await supabase.from('messages').insert([
+          { chat_id: dbChatId, user_id: user.id, role: 'user', content: prompt },
+          { chat_id: dbChatId, user_id: user.id, role: 'assistant', content: reply },
+        ]);
+        setRecentChats((prev) =>
+          prev.map((c) => (c.id === newId ? { ...c, id: dbChatId } : c))
+        );
+        setCustomChats((prev) => {
+          const next = { ...prev, [dbChatId]: { prompt, reply } };
+          delete next[newId];
+          return next;
+        });
+        setActiveChatId(dbChatId);
+      }
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {

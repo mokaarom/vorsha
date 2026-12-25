@@ -14,12 +14,15 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Users can view own profile" on public.profiles;
 create policy "Users can view own profile"
   on public.profiles for select using (auth.uid() = id);
 
+drop policy if exists "Users can insert own profile" on public.profiles;
 create policy "Users can insert own profile"
   on public.profiles for insert with check (auth.uid() = id);
 
+drop policy if exists "Users can update own profile" on public.profiles;
 create policy "Users can update own profile"
   on public.profiles for update using (auth.uid() = id);
 
@@ -35,12 +38,15 @@ create table if not exists public.chats (
 
 alter table public.chats enable row level security;
 
+drop policy if exists "Users can view own chats" on public.chats;
 create policy "Users can view own chats"
   on public.chats for select using (auth.uid() = user_id);
 
+drop policy if exists "Users can insert own chats" on public.chats;
 create policy "Users can insert own chats"
   on public.chats for insert with check (auth.uid() = user_id);
 
+drop policy if exists "Users can delete own chats" on public.chats;
 create policy "Users can delete own chats"
   on public.chats for delete using (auth.uid() = user_id);
 
@@ -55,9 +61,11 @@ create table if not exists public.messages (
 
 alter table public.messages enable row level security;
 
+drop policy if exists "Users can view own messages" on public.messages;
 create policy "Users can view own messages"
   on public.messages for select using (auth.uid() = user_id);
 
+drop policy if exists "Users can insert own messages" on public.messages;
 create policy "Users can insert own messages"
   on public.messages for insert with check (auth.uid() = user_id);
 

@@ -38,46 +38,46 @@ export async function askVorshaRag(query: string): Promise<string> {
       contextText = data.map((d) => `[${d.title}]\n${d.content}`).join('\n\n');
     }
   } catch {
-    // Fallback to built-in guide index if documents table is not yet populated
+    // Fallback to built-in guide index
   }
 
-  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-  if (!apiKey) {
+  const naraKey = process.env.NEXT_PUBLIC_NARAROUTER_API_KEY;
+  if (!naraKey) {
     return `আপনার প্রশ্ন ("${query}") গ্রহণ করা হয়েছে।`;
   }
 
-  const prompt = contextText
-    ? `You are Vorsha, a helpful Bangladesh government citizen services assistant. Answer in the same language as the user (Bangla or English) using the official guide context below.\n\nContext:\n${contextText}\n\nUser Question: ${query}`
-    : `You are Vorsha, a helpful Bangladesh government citizen services assistant with knowledge of these official guides: ${KNOWLEDGE_BASE_TITLES.join(', ')}. Answer clearly and concisely in the same language as the user (Bangla or English).\n\nUser Question: ${query}`;
+  const systemPrompt = contextText
+    ? `You are Vorsha, a helpful Bangladesh government citizen services assistant. Answer in the same language as the user (Bangla or English) using the official guide context below.\n\nContext:\n${contextText}`
+    : `You are Vorsha, a helpful Bangladesh government citizen services assistant with knowledge of these official guides: ${KNOWLEDGE_BASE_TITLES.join(', ')}. Answer clearly and concisely in the same language as the user (Bangla or English).`;
 
   try {
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    const res = await fetch('https://router.bynara.id/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
+        Authorization: `Bearer ${naraKey}`,
       },
       body: JSON.stringify({
-        model: 'gemini-4-hydrogen',
-        input: prompt,
+        model: 'glm-5.3-flash-free',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: query },
+        ],
       }),
     });
 
     if (!res.ok) {
-      return `আপনার প্রশ্ন ("${query}") গ্রহণ করা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।`;
+      const errText = await res.text().catch(() => res.statusText);
+      return `API Error (${res.status}): ${errText}`;
     }
 
     const json = await res.json();
-    const text =
-      json?.outputs?.[0]?.text ??
-      json?.candidates?.[0]?.content?.parts?.[0]?.text ??
-      json?.text ??
-      json?.output;
+    const text = json?.choices?.[0]?.message?.content;
 
     return typeof text === 'string' && text.trim()
       ? text.trim()
       : `আপনার প্রশ্ন ("${query}") গ্রহণ করা হয়েছে।`;
-  } catch {
-    return `আপনার প্রশ্ন ("${query}") গ্রহণ করা হয়েছে।`;
+  } catch (err) {
+    return `Fetch error: ${err instanceof Error ? err.message : String(err)}`;
   }
 }
