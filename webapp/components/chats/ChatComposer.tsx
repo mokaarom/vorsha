@@ -26,7 +26,7 @@ export default function ChatComposer({
   };
 
   return (
-    <div className="mt-2 shrink-0 w-full rounded-3xl border border-neutral-200/90 bg-white px-3.5 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] focus-within:border-neutral-300 transition-all">
+    <div className="mt-2 shrink-0 w-full rounded-full border border-neutral-200/90 bg-white px-3.5 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] focus-within:border-neutral-300 transition-all duration-300 animate-[morphComposer_0.38s_cubic-bezier(0.22,1,0.36,1)]">
       <div className="flex items-center gap-2">
         <button
           type="button"

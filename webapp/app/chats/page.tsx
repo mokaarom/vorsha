@@ -9,6 +9,7 @@ import MaterialIcon from '@/components/MaterialIcon';
 import PixelCard from '@/components/PixelCard';
 import ChatThread from '@/components/chats/ChatThread';
 import ChatComposer from '@/components/chats/ChatComposer';
+import VoicePanel from '@/components/chats/VoicePanel';
 
 const RECENT_CHATS = [
   {
@@ -67,11 +68,13 @@ export default function HomePage() {
   const [query, setQuery] = useState('');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
-  const [activeView, setActiveView] = useState<'home' | 'settings' | 'upgrade' | 'chat'>('home');
+  const [activeView, setActiveView] = useState<'home' | 'settings' | 'upgrade' | 'chat' | 'voice'>('home');
   const [activeChatId, setActiveChatId] = useState<string>('0');
+  const [recentChats, setRecentChats] = useState(RECENT_CHATS);
+  const [customChats, setCustomChats] = useState<Record<string, { prompt: string; reply: string }>>({});
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
-  const [displayName, setDisplayName] = useState('Sajid');
+  const [displayName, setDisplayName] = useState('Muntasir');
   const [phoneNumber, setPhoneNumber] = useState('01712-345678');
   const [languageMode, setLanguageMode] = useState<'bilingual' | 'bn' | 'en'>('bilingual');
   const [viewDensity, setViewDensity] = useState<'default' | 'compact' | 'spacious'>('compact');
@@ -99,11 +102,23 @@ export default function HomePage() {
 
   const handleSubmit = (text?: string) => {
     const prompt = (text ?? query).trim();
-    if (prompt) {
-      router.push(`/voice?prompt=${encodeURIComponent(prompt)}`);
-    } else {
-      router.push('/voice');
+    if (!prompt) {
+      setActiveView('voice');
+      return;
     }
+    const newId = `chat-${Date.now()}`;
+    const shortTitle = prompt.length > 34 ? `${prompt.slice(0, 34)}...` : prompt;
+    setRecentChats((prev) => [{ id: newId, title: shortTitle, prompt }, ...prev]);
+    setCustomChats((prev) => ({
+      ...prev,
+      [newId]: {
+        prompt,
+        reply: `আপনার প্রশ্ন ("${prompt}") গ্রহণ করা হয়েছে। সরকারি সেবা ও বিধিমালা অনুযায়ী প্রয়োজনীয় ধাপ ও কাগজপত্রের তথ্য এখানে দেখানো হচ্ছে।`,
+      },
+    }));
+    setActiveChatId(newId);
+    setActiveView('chat');
+    setQuery('');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -192,18 +207,14 @@ export default function HomePage() {
             <span className="px-3 text-[11px] font-medium text-neutral-500">
               Recent
             </span>
-            {RECENT_CHATS.map((chat) => (
+            {recentChats.map((chat) => (
               <button
                 key={chat.id}
                 type="button"
                 onClick={() => {
-                  if (chat.id === '0' || chat.id === 'report' || chat.id === 'mutation') {
-                    setActiveChatId(chat.id);
-                    setActiveView('chat');
-                    setIsMobileSidebarOpen(false);
-                  } else {
-                    handleSubmit(chat.prompt);
-                  }
+                  setActiveChatId(chat.id);
+                  setActiveView('chat');
+                  setIsMobileSidebarOpen(false);
                 }}
                 className="w-full truncate rounded-lg px-3 py-2 text-left text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
               >
@@ -311,15 +322,15 @@ export default function HomePage() {
               >
                 <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15">
                   <Image
-                    src="/assets/avatar/sajid.jpg"
-                    alt="Sajid"
+                    src="/assets/avatar/muntasir.png"
+                    alt="Muntasir"
                     width={32}
                     height={32}
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-white">Sajid</p>
+                  <p className="truncate text-xs font-medium text-white">Muntasir</p>
                   <p className="truncate text-[10px] text-neutral-400">Plus plan</p>
                 </div>
                 <MaterialIcon name="expand_more" size={16} className="text-neutral-400" />
@@ -422,7 +433,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-center gap-2">
-              {(activeView === 'home' || activeView === 'chat') && (
+              {(activeView === 'home' || activeView === 'chat' || activeView === 'voice') && (
                 <button
                   type="button"
                   className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-neutral-800 hover:bg-neutral-200/60 transition-colors cursor-pointer"
@@ -789,21 +800,23 @@ export default function HomePage() {
                 ))}
               </div>
             </main>
+          ) : activeView === 'voice' ? (
+            <VoicePanel onClose={() => setActiveView('home')} />
           ) : activeView === 'chat' ? (
             <main className="flex w-full flex-1 flex-col justify-between overflow-hidden px-4 py-4 sm:px-6 min-h-0">
-              <ChatThread chatId={activeChatId} />
+              <ChatThread chatId={activeChatId} customChat={customChats[activeChatId]} />
               <ChatComposer
                 value={query}
                 onChange={setQuery}
                 onSubmit={() => handleSubmit()}
-                onVoiceClick={() => router.push('/voice')}
+                onVoiceClick={() => setActiveView('voice')}
               />
             </main>
           ) : (
             <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between sm:justify-center px-4 py-6 sm:px-6">
               <div className="my-auto sm:my-0 text-center">
                 <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
-                  Hello, <span className="text-[#ff5e00]">Sajid</span>
+                  Hello, <span className="text-[#ff5e00]">Muntasir</span>
                 </h1>
                 <p className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-neutral-400">
                   Let&apos;s make your citizen services easier.
@@ -864,7 +877,7 @@ export default function HomePage() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => router.push('/voice')}
+                        onClick={() => setActiveView('voice')}
                         className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
                         title="Voice mode"
                         aria-label="Voice mode"
