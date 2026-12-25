@@ -5,20 +5,33 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import AuthSplitCard from './AuthSplitCard';
 import MaterialIcon from '@/components/MaterialIcon';
+import { supabase } from '@/lib/supabase';
 
 export default function LoginForm() {
   const router = useRouter();
-  const [identifier, setIdentifier] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!identifier.trim() || !password.trim()) return;
+    if (!email.trim() || !password.trim()) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      router.push('/');
-    }, 500);
+    setErrorMsg('');
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+
+    if (error) {
+      setErrorMsg(error.message);
+      setIsSubmitting(false);
+      return;
+    }
+
+    router.push('/chats');
   };
 
   return (
@@ -28,12 +41,18 @@ export default function LoginForm() {
       backHref="/"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        {errorMsg && (
+          <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3.5 py-2 text-xs text-red-200">
+            {errorMsg}
+          </div>
+        )}
+
         <input
-          type="text"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          placeholder="Enter email or phone (+880)"
-          aria-label="Email or phone number"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          aria-label="Email address"
           required
           className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />

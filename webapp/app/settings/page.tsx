@@ -1,11 +1,14 @@
-import type { Metadata } from 'next';
-import SettingsPage from '@/components/SettingsPage';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'Settings — Vorosha Citizen Assistant',
-  description: 'Manage language selection, voice permissions, and phone registration.',
-};
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function Page() {
-  return <SettingsPage />;
+export default function SettingsRedirectPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/chats?view=settings');
+  }, [router]);
+
+  return null;
 }

@@ -5,21 +5,45 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import AuthSplitCard from '@/components/auth/AuthSplitCard';
 import MaterialIcon from '@/components/MaterialIcon';
+import { supabase } from '@/lib/supabase';
 
 export default function SignupPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState('');
-  const [phoneOrEmail, setPhoneOrEmail] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [infoMsg, setInfoMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !phoneOrEmail.trim() || !password.trim()) return;
+    if (!fullName.trim() || !email.trim() || !password.trim()) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      router.push('/');
-    }, 500);
+    setErrorMsg('');
+    setInfoMsg('');
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: { full_name: fullName.trim() },
+        emailRedirectTo: `${window.location.origin}/auth/login`,
+      },
+    });
+
+    if (error) {
+      setErrorMsg(error.message);
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (data.session) {
+      router.push('/chats');
+    } else {
+      setInfoMsg('Check your email to confirm your account before logging in.');
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -29,6 +53,17 @@ export default function SignupPage() {
       backHref="/auth/login"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        {errorMsg && (
+          <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3.5 py-2 text-xs text-red-200">
+            {errorMsg}
+          </div>
+        )}
+        {infoMsg && (
+          <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-2 text-xs text-emerald-200">
+            {infoMsg}
+          </div>
+        )}
+
         <input
           type="text"
           value={fullName}
@@ -40,11 +75,11 @@ export default function SignupPage() {
         />
 
         <input
-          type="text"
-          value={phoneOrEmail}
-          onChange={(e) => setPhoneOrEmail(e.target.value)}
-          placeholder="Enter email or phone (+880)"
-          aria-label="Email or phone number"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          aria-label="Email address"
           required
           className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />
@@ -53,8 +88,9 @@ export default function SignupPage() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Create password"
+          placeholder="Create password (min 6 chars)"
           aria-label="Create password"
+          minLength={6}
           required
           className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />

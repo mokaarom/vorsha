@@ -10,34 +10,13 @@ import PixelCard from '@/components/PixelCard';
 import ChatThread from '@/components/chats/ChatThread';
 import ChatComposer from '@/components/chats/ChatComposer';
 import VoicePanel from '@/components/chats/VoicePanel';
+import UpgradePanel from '@/components/chats/UpgradePanel';
+import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
+import { supabase } from '@/lib/supabase';
+import { askVorshaRag } from '@/lib/rag';
 
-const RECENT_CHATS = [
-  {
-    id: '0',
-    title: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স...',
-    prompt: 'ঢাকায় রেস্টুরেন্টের ট্রেড লাইসেন্স করতে কী কী কাগজ লাগবে?',
-  },
-  {
-    id: 'report',
-    title: 'ছবি দেখে কর্তৃপক্ষকে অভিযোগ প্রেরণ...',
-    prompt: 'এই ছবিটি দেখে সংশ্লিষ্ট কর্তৃপক্ষের কাছে তথ্য পাঠিয়ে দিন।',
-  },
-  {
-    id: 'mutation',
-    title: 'জমির নামজারি দলিল বিশ্লেষণ...',
-    prompt: 'এই জমির নামজারি সংক্রান্ত আইনি চুক্তিপত্রটি সহজ ভাষায় বুঝিয়ে দিন।',
-  },
-  {
-    id: '1',
-    title: 'Smart NID card correction...',
-    prompt: 'How do I check the status of my Smart NID card correction?',
-  },
-  {
-    id: '2',
-    title: 'e-Passport police verification...',
-    prompt: 'Track my e-Passport application status and police verification online.',
-  },
-];
+const RECENT_CHATS: { id: string; title: string; prompt: string }[] = [];
 
 const FEATURE_CARDS = [
   {
@@ -74,12 +53,65 @@ export default function HomePage() {
   const [customChats, setCustomChats] = useState<Record<string, { prompt: string; reply: string }>>({});
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [displayName, setDisplayName] = useState('Muntasir');
   const [phoneNumber, setPhoneNumber] = useState('01712-345678');
+  const [nidNumber, setNidNumber] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
   const [languageMode, setLanguageMode] = useState<'bilingual' | 'bn' | 'en'>('bilingual');
+  const isBn = languageMode === 'bn';
   const [viewDensity, setViewDensity] = useState<'default' | 'compact' | 'spacious'>('compact');
   const [settingsToast, setSettingsToast] = useState<string | null>(null);
+  const [isSavingSettings, setIsSavingSettings] = useState(false);
   const avatarMenuRef = useRef<HTMLDivElement>(null);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const viewParam = params.get('view');
+      if (viewParam === 'settings') {
+        setActiveView('settings');
+      } else if (viewParam === 'upgrade' || viewParam === 'upgrades') {
+        setActiveView('upgrade');
+      }
+    }
+    const loadProfile = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data } = await supabase
+        .from('profiles')
+        .select('full_name, phone, nid_number, avatar_url, language_mode, view_density')
+        .eq('id', user.id)
+        .single();
+      if (data) {
+        if (data.full_name) setDisplayName(data.full_name);
+        if (data.phone) setPhoneNumber(data.phone);
+        if (data.nid_number) setNidNumber(data.nid_number);
+        if (data.avatar_url) setAvatarUrl(data.avatar_url);
+        if (data.language_mode) setLanguageMode(data.language_mode as 'bilingual' | 'bn' | 'en');
+        if (data.view_density) setViewDensity(data.view_density as 'default' | 'compact' | 'spacious');
+      } else if (user.user_metadata?.full_name) {
+        setDisplayName(user.user_metadata.full_name);
+      }
+    };
+    loadProfile();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const targetUrl =
+      activeView === 'settings'
+        ? '/chats?view=settings'
+        : activeView === 'upgrade'
+          ? '/chats?view=upgrade'
+          : activeView === 'voice'
+            ? '/chats?view=voice'
+            : '/chats';
+    if (window.location.pathname + window.location.search !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
+    }
+  }, [activeView]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -100,7 +132,7 @@ export default function HomePage() {
     };
   }, []);
 
-  const handleSubmit = (text?: string) => {
+  const handleSubmit = async (text?: string) => {
     const prompt = (text ?? query).trim();
     if (!prompt) {
       setActiveView('voice');
@@ -113,12 +145,21 @@ export default function HomePage() {
       ...prev,
       [newId]: {
         prompt,
-        reply: `আপনার প্রশ্ন ("${prompt}") গ্রহণ করা হয়েছে। সরকারি সেবা ও বিধিমালা অনুযায়ী প্রয়োজনীয় ধাপ ও কাগজপত্রের তথ্য এখানে দেখানো হচ্ছে।`,
+        reply: 'উত্তর তৈরি হচ্ছে...',
       },
     }));
     setActiveChatId(newId);
     setActiveView('chat');
     setQuery('');
+
+    const reply = await askVorshaRag(prompt);
+    setCustomChats((prev) => ({
+      ...prev,
+      [newId]: {
+        prompt,
+        reply,
+      },
+    }));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -129,7 +170,18 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-black text-white font-sans">
+    <div
+      className={`flex h-screen h-[100dvh] w-full overflow-hidden bg-black text-white ${
+        isBn ? 'font-[family-name:var(--font-bangla)]' : 'font-sans'
+      }`}
+    >
+      {/* Global Floating Toast */}
+      {settingsToast && (
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-orange-200 bg-white/95 px-4 py-2 text-xs font-medium text-orange-800 shadow-lg backdrop-blur-md animate-[fadeSlideUp_0.25s_ease-out]">
+          <MaterialIcon name="check_circle" size={16} className="text-[#ff5e00]" />
+          <span>{settingsToast}</span>
+        </div>
+      )}
       {/* Mobile Sidebar Backdrop */}
       {isMobileSidebarOpen && (
         <div
@@ -173,11 +225,11 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => handleSubmit('')}
-            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm font-normal text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2.5">
               <MaterialIcon name="add" size={18} className="text-neutral-300" />
-              <span>New chat</span>
+              <span>{isBn ? 'নতুন চ্যাট' : 'New chat'}</span>
             </span>
             <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-neutral-400">
               ⌘ N
@@ -191,36 +243,42 @@ export default function HomePage() {
               className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               <MaterialIcon name="search" size={18} className="text-neutral-400" />
-              <span>Search chat</span>
+              <span>{isBn ? 'চ্যাট খুঁজুন' : 'Search chat'}</span>
             </Link>
             <Link
               href="/chat"
               className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               <MaterialIcon name="groups" size={18} className="text-neutral-400" />
-              <span>Services</span>
+              <span>{isBn ? 'সেবা সমূহ' : 'Services'}</span>
             </Link>
           </nav>
 
           {/* Recent Chats */}
           <div className="mt-2 flex flex-col gap-1.5">
             <span className="px-3 text-[11px] font-medium text-neutral-500">
-              Recent
+              {isBn ? 'সাম্প্রতিক' : 'Recent'}
             </span>
-            {recentChats.map((chat) => (
-              <button
-                key={chat.id}
-                type="button"
-                onClick={() => {
-                  setActiveChatId(chat.id);
-                  setActiveView('chat');
-                  setIsMobileSidebarOpen(false);
-                }}
-                className="w-full truncate rounded-lg px-3 py-2 text-left text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
-              >
-                {chat.title}
-              </button>
-            ))}
+            {recentChats.length === 0 ? (
+              <p className="px-3 py-2 text-xs text-neutral-500">
+                {isBn ? 'এখনো কোনো চ্যাট নেই' : 'No recent chats yet'}
+              </p>
+            ) : (
+              recentChats.map((chat) => (
+                <button
+                  key={chat.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveChatId(chat.id);
+                    setActiveView('chat');
+                    setIsMobileSidebarOpen(false);
+                  }}
+                  className="w-full truncate rounded-lg px-3 py-2 text-left text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
+                >
+                  {chat.title}
+                </button>
+              ))
+            )}
           </div>
         </div>
 
@@ -308,7 +366,7 @@ export default function HomePage() {
               className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               <MaterialIcon name="help_outline" size={16} className="text-neutral-400" />
-              <span>Help Center</span>
+              <span>{isBn ? 'সাহায্য কেন্দ্র' : 'Help Center'}</span>
             </Link>
 
             <div className="relative" ref={avatarMenuRef}>
@@ -320,14 +378,18 @@ export default function HomePage() {
                 aria-label="Account menu"
                 className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-white/[0.06] transition-colors cursor-pointer"
               >
-                <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15">
-                  <Image
-                    src="/assets/avatar/muntasir.png"
-                    alt="Muntasir"
-                    width={32}
-                    height={32}
-                    className="h-full w-full object-cover"
-                  />
+                <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/10 text-xs font-semibold text-white">
+                  {avatarUrl ? (
+                    <Image
+                      src={avatarUrl}
+                      alt={displayName || 'User'}
+                      width={32}
+                      height={32}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span>{(displayName || 'U').charAt(0).toUpperCase()}</span>
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-white">Muntasir</p>
@@ -398,8 +460,9 @@ export default function HomePage() {
                   <button
                     type="button"
                     role="menuitem"
-                    onClick={() => {
+                    onClick={async () => {
                       setIsAvatarMenuOpen(false);
+                      await supabase.auth.signOut();
                       router.push('/auth/login');
                     }}
                     className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
@@ -418,7 +481,7 @@ export default function HomePage() {
           RIGHT MAIN WHITE PANEL
          ===================================================================== */}
       <div className="flex flex-1 flex-col p-0 md:p-2.5 md:pl-0 min-w-0">
-        <div className="flex flex-1 flex-col justify-between overflow-y-auto bg-white text-black border-8 border-black md:border-0 rounded-2xl shadow-sm">
+        <div className="flex flex-1 flex-col justify-between overflow-y-auto no-scrollbar bg-white text-black border-8 border-black md:border-0 rounded-2xl shadow-sm">
           {/* Top Bar */}
           <header className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-2">
@@ -447,76 +510,116 @@ export default function HomePage() {
 
           {/* Center Hero Content / Embedded Views */}
           {activeView === 'settings' ? (
-            <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-4 sm:px-8 overflow-y-auto">
-              {settingsToast && (
-                <div className="mb-4 flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3.5 py-2 text-xs font-medium text-orange-800">
-                  <MaterialIcon name="check_circle" size={16} className="text-orange-500" />
-                  <span>{settingsToast}</span>
-                </div>
-              )}
+            <main className="w-full flex-1 px-4 py-4 sm:px-8 overflow-y-auto no-scrollbar">
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-4">
                 <div>
-                  <h1 className="text-xl font-semibold text-neutral-900">Settings</h1>
-                  <p className="text-xs text-neutral-500 mt-0.5">
-                    Manage your citizen profile, language, and interface preferences.
+                  <h1 className="font-[family-name:var(--font-bangla)] text-xl font-bold text-neutral-900">
+                    {isBn ? 'সেটিংস' : 'Settings'}
+                  </h1>
+                  <p className="font-[family-name:var(--font-bangla)] text-xs font-normal text-neutral-500 mt-0.5">
+                    {isBn
+                      ? 'আপনার নাগরিক প্রোফাইল, ভাষা এবং ইন্টারফেস পছন্দসমূহ পরিচালনা করুন।'
+                      : 'Manage your citizen profile, language, and interface preferences.'}
                   </p>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveView('home')}
-                    className="rounded-lg border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSettingsToast('Settings saved');
-                      setTimeout(() => setSettingsToast(null), 2500);
-                    }}
-                    className="rounded-lg bg-[#ff5e00] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#ea5300] transition-colors cursor-pointer"
-                  >
-                    Save changes
-                  </button>
                 </div>
               </div>
 
               <div className="divide-y divide-neutral-200">
-                <section className="flex flex-col gap-4 py-5 md:flex-row md:gap-8">
+                <section className="flex flex-col gap-4 py-5 md:flex-row md:items-center md:gap-8">
                   <div className="md:w-56 shrink-0">
-                    <h2 className="text-xs font-semibold text-neutral-900">Citizen profile</h2>
+                    <h2 className="text-xs font-semibold text-neutral-900">
+                      {isBn ? 'প্রোফাইল ছবি' : 'Profile photo'}
+                    </h2>
                     <p className="mt-0.5 text-[11px] text-neutral-500">
-                      Personalize your citizen assistant.
+                      {isBn ? 'আপনার নাগরিক অ্যাভাটার আপডেট করুন।' : 'Update your citizen avatar.'}
                     </p>
                   </div>
-                  <div className="flex-1 max-w-md space-y-2.5">
-                    <input
-                      type="text"
-                      value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
-                      className="w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs text-neutral-900 outline-none focus:border-[#ff5e00]"
-                    />
-                    <div className="flex overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 focus-within:border-[#ff5e00]">
-                      <span className="border-r border-neutral-200 bg-neutral-100 px-3 py-2 text-xs text-neutral-500">
-                        +880
-                      </span>
-                      <input
-                        type="tel"
-                        value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
-                        className="w-full bg-transparent px-3 py-2 text-xs text-neutral-900 outline-none"
-                      />
+                  <div className="flex-1 flex items-center gap-4">
+                    <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-neutral-100 text-lg font-semibold text-neutral-500">
+                      {avatarUrl ? (
+                        <Image
+                          src={avatarUrl}
+                          alt={displayName || 'Profile'}
+                          width={56}
+                          height={56}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span>{(displayName || 'U').charAt(0).toUpperCase()}</span>
+                      )}
                     </div>
+                    <input
+                      ref={avatarInputRef}
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          if (typeof reader.result === 'string') {
+                            setAvatarUrl(reader.result);
+                          }
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      rounded="full"
+                      size="md"
+                      onClick={() => avatarInputRef.current?.click()}
+                    >
+                      Replace photo
+                    </Button>
                   </div>
                 </section>
 
                 <section className="flex flex-col gap-4 py-5 md:flex-row md:gap-8">
                   <div className="md:w-56 shrink-0">
-                    <h2 className="text-xs font-semibold text-neutral-900">Language preference</h2>
+                    <h2 className="text-xs font-semibold text-neutral-900">
+                      {isBn ? 'নাগরিক প্রোফাইল' : 'Citizen profile'}
+                    </h2>
                     <p className="mt-0.5 text-[11px] text-neutral-500">
-                      Preferred assistant and UI language.
+                      {isBn ? 'আপনার নাগরিক সহকারীকে ব্যক্তিগতকৃত করুন।' : 'Personalize your citizen assistant.'}
+                    </p>
+                  </div>
+                  <div className="flex-1 max-w-md space-y-2.5">
+                    <Input
+                      type="text"
+                      rounded="full"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Full name"
+                    />
+                    <Input
+                      type="tel"
+                      prefix="+880"
+                      rounded="full"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder="01712-345678"
+                    />
+                    <Input
+                      type="text"
+                      rounded="full"
+                      value={nidNumber}
+                      onChange={(e) => setNidNumber(e.target.value)}
+                      placeholder="NID / Birth Registration No. (Optional)"
+                    />
+                  </div>
+                </section>
+
+                <section className="flex flex-col gap-4 py-5 md:flex-row md:gap-8">
+                  <div className="md:w-56 shrink-0">
+                    <h2 className="text-xs font-semibold text-neutral-900">
+                      {isBn ? 'ভাষার পছন্দ' : 'Language preference'}
+                    </h2>
+                    <p className="mt-0.5 text-[11px] text-neutral-500">
+                      {isBn ? 'সহকারী ও ইন্টারফেসের ভাষা নির্বাচন করুন।' : 'Preferred assistant and UI language.'}
                     </p>
                   </div>
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-xl">
@@ -602,9 +705,11 @@ export default function HomePage() {
 
                 <section className="flex flex-col gap-4 py-5 md:flex-row md:gap-8">
                   <div className="md:w-56 shrink-0">
-                    <h2 className="text-xs font-semibold text-neutral-900">Interface view</h2>
+                    <h2 className="text-xs font-semibold text-neutral-900">
+                      {isBn ? 'ইন্টারফেস ভিউ' : 'Interface view'}
+                    </h2>
                     <p className="mt-0.5 text-[11px] text-neutral-500">
-                      How service lists are displayed.
+                      {isBn ? 'সেবার তালিকা কীভাবে প্রদর্শিত হবে।' : 'How service lists are displayed.'}
                     </p>
                   </div>
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-xl">
@@ -656,150 +761,58 @@ export default function HomePage() {
                   </div>
                 </section>
               </div>
+
+              {/* Floating Fixed Orange Capsule (Bottom Middle on Mobile, Bottom Right on Desktop) */}
+              <div className="fixed bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-8 md:bottom-6 md:translate-x-0 z-30 flex items-center gap-2 rounded-full bg-[#ff5e00] p-1.5 shadow-[0_8px_24px_rgba(255,94,0,0.35)]">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  rounded="full"
+                  onClick={() => setActiveView('home')}
+                  className="text-white hover:bg-white/15 hover:text-white"
+                >
+                  {isBn ? 'বাতিল' : 'Cancel'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  rounded="full"
+                  disabled={isSavingSettings}
+                  onClick={async () => {
+                    setIsSavingSettings(true);
+                    const { data: { user } } = await supabase.auth.getUser();
+                    if (user) {
+                      const { error } = await supabase.from('profiles').upsert({
+                        id: user.id,
+                        full_name: displayName,
+                        phone: phoneNumber,
+                        nid_number: nidNumber,
+                        avatar_url: avatarUrl,
+                        language_mode: languageMode,
+                        view_density: viewDensity,
+                        updated_at: new Date().toISOString(),
+                      });
+                      setSettingsToast(error ? error.message : 'Settings saved');
+                    } else {
+                      setSettingsToast('Please log in to save settings');
+                    }
+                    setIsSavingSettings(false);
+                    setTimeout(() => setSettingsToast(null), 2500);
+                  }}
+                  className="border-0 bg-white text-[#ff5e00] hover:bg-neutral-100"
+                >
+                  {isSavingSettings
+                    ? isBn
+                      ? 'সংরক্ষণ হচ্ছে...'
+                      : 'Saving...'
+                    : isBn
+                      ? 'সংরক্ষণ করুন'
+                      : 'Save changes'}
+                </Button>
+              </div>
             </main>
           ) : activeView === 'upgrade' ? (
-            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-8 flex flex-col justify-center overflow-y-auto">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <div>
-                  <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900">
-                    Upgrade your Vorsha plan
-                  </h1>
-                  <p className="text-xs text-neutral-500 mt-0.5">
-                    Unlock unlimited voice guidance and priority government service tracking.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div className="inline-flex items-center rounded-full border border-neutral-200 bg-neutral-100 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setBilling('monthly')}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${billing === 'monthly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
-                        }`}
-                    >
-                      Monthly
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBilling('yearly')}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${billing === 'yearly' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-600'
-                        }`}
-                    >
-                      Yearly <span className="text-orange-600">-17%</span>
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveView('home')}
-                    className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
-                  >
-                    Back
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 place-items-center">
-                {[
-                  {
-                    id: 'free',
-                    name: 'Citizen',
-                    price: '৳0',
-                    desc: 'Essential government service guidance.',
-                    features: ['Smart NID & e-Passport guides', '10 voice queries / day', 'Bilingual support'],
-                    cta: 'Current plan',
-                    glowColor: '#71717a',
-                    colors: ['#18181b', '#52525b', '#a1a1aa'],
-                  },
-                  {
-                    id: 'plus',
-                    name: 'Vorsha Plus',
-                    badge: 'Popular',
-                    price: billing === 'monthly' ? '৳299' : '৳249',
-                    desc: 'Unlimited voice & document assistance.',
-                    features: ['Unlimited voice & chat', 'Form pre-fill checklist', 'Priority e-TIN tracking'],
-                    cta: 'Upgrade to Plus',
-                    highlighted: true,
-                    glowColor: '#ff6900',
-                    colors: ['#ff5e00', '#fb923c', '#ea580c'],
-                  },
-                  {
-                    id: 'pro',
-                    name: 'Civic Pro',
-                    price: billing === 'monthly' ? '৳799' : '৳649',
-                    desc: 'For legal advisors & citizen desks.',
-                    features: ['Everything in Plus', 'Multi-citizen workspace', 'Priority support'],
-                    cta: 'Upgrade to Pro',
-                    glowColor: '#ffa000',
-                    colors: ['#ea580c', '#f59e0b', '#d97706'],
-                  },
-                ].map((plan) => (
-                  <PixelCard
-                    key={plan.id}
-                    colors={plan.colors}
-                    glowColor={plan.glowColor}
-                    shape="square"
-                    origin="center"
-                    gap={5}
-                    pixelSize={2.9}
-                    speed={35}
-                    revealDuration={600}
-                    spotlight={0.5}
-                    glow={0.4}
-                    opacity={0.25}
-                    fade={0.7}
-                    trigger="hover"
-                    radius={20}
-                    clickPulse
-                    intro
-                    theme="light"
-                    className={`w-full max-w-[300px] h-[320px] border ${plan.highlighted ? 'border-[#ff5e00]/50' : 'border-neutral-200'
-                      }`}
-                  >
-                    <div className="flex h-full w-full flex-col justify-between p-5 text-left">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <h2 className="text-sm font-semibold text-neutral-900">{plan.name}</h2>
-                          {plan.badge && (
-                            <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-semibold text-orange-700">
-                              {plan.badge}
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-2.5 flex items-baseline gap-1">
-                          <span className="text-2xl font-bold text-neutral-900">{plan.price}</span>
-                          <span className="text-[11px] text-neutral-500">/ month</span>
-                        </div>
-                        <p className="mt-1.5 text-[11px] text-neutral-600">{plan.desc}</p>
-                        <ul className="mt-3.5 space-y-1.5">
-                          {plan.features.map((f) => (
-                            <li key={f} className="flex items-center gap-1.5 text-[11px] text-neutral-700">
-                              <MaterialIcon
-                                name="check_circle"
-                                size={14}
-                                className={plan.highlighted ? 'text-[#ff5e00]' : 'text-neutral-400'}
-                              />
-                              <span>{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedPlan(plan.id)}
-                        className={`w-full rounded-xl py-2 text-xs font-semibold transition-all cursor-pointer ${plan.id === 'free'
-                            ? 'border border-neutral-200 bg-neutral-100 text-neutral-600'
-                            : plan.highlighted
-                              ? 'bg-[#ff5e00] text-white hover:bg-[#ea5300]'
-                              : 'bg-neutral-900 text-white hover:bg-neutral-800'
-                          }`}
-                      >
-                        {selectedPlan === plan.id ? 'Selected' : plan.cta}
-                      </button>
-                    </div>
-                  </PixelCard>
-                ))}
-              </div>
-            </main>
+            <UpgradePanel onBack={() => setActiveView('home')} isBn={isBn} />
           ) : activeView === 'voice' ? (
             <VoicePanel onClose={() => setActiveView('home')} />
           ) : activeView === 'chat' ? (
@@ -816,13 +829,18 @@ export default function HomePage() {
             <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between sm:justify-center px-4 py-6 sm:px-6">
               <div className="my-auto sm:my-0 text-center">
                 <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
-                  Hello, <span className="text-[#ff5e00]">Muntasir</span>
+                  {isBn ? 'হ্যালো,' : 'Hello,'}{' '}
+                  <span className="text-[#ff5e00]">{displayName || 'Muntasir'}</span>
                 </h1>
                 <p className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-neutral-400">
-                  Let&apos;s make your citizen services easier.
+                  {isBn
+                    ? 'আপনার নাগরিক সেবাগুলো আরও সহজ করি।'
+                    : "Let's make your citizen services easier."}
                 </p>
                 <p className="mt-2.5 text-xs sm:text-sm text-neutral-500">
-                  Your personal AI assistant for government services, forms, and knowledge.
+                  {isBn
+                    ? 'সরকারি সেবা, ফরম এবং তথ্যের জন্য আপনার ব্যক্তিগত এআই সহকারী।'
+                    : 'Your personal AI assistant for government services, forms, and knowledge.'}
                 </p>
               </div>
 
@@ -860,7 +878,7 @@ export default function HomePage() {
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={handleKeyDown}
                     rows={2}
-                    placeholder="Ask Anything..."
+                    placeholder={isBn ? 'যেকোনো কিছু জিজ্ঞাসা করুন...' : 'Ask Anything...'}
                     className="w-full resize-none bg-transparent text-sm sm:text-base text-neutral-900 placeholder:text-neutral-400 outline-none"
                   />
 
@@ -902,6 +920,39 @@ export default function HomePage() {
           <div className="h-4" />
         </div>
       </div>
+
+      {/* Premium Not Launched Yet Modal */}
+      {showPremiumModal && (
+        <div
+          onClick={() => setShowPremiumModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-3xl border border-neutral-200 bg-white p-6 text-center text-neutral-900 shadow-2xl animate-[fadeSlideUp_0.2s_ease-out]"
+          >
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange-100 text-[#ff5e00]">
+              <MaterialIcon name="auto_awesome" size={22} />
+            </div>
+            <h3 className="mt-3 text-base font-semibold text-neutral-950">
+              Coming Soon
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">
+              We have not launched our premium products yet. Stay tuned!
+            </p>
+            <Button
+              type="button"
+              variant="primary"
+              rounded="full"
+              size="md"
+              onClick={() => setShowPremiumModal(false)}
+              className="mt-5 w-full"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
