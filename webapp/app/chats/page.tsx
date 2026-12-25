@@ -218,7 +218,10 @@ export default function HomePage() {
           prev.map((c) => (c.id === newId ? { ...c, id: dbChatId } : c))
         );
         setCustomChats((prev) => {
-          const next = { ...prev, [dbChatId]: { prompt, reply } };
+          const next: Record<string, { prompt: string; reply: string }> = {
+            ...prev,
+            [dbChatId]: { prompt, reply },
+          };
           delete next[newId];
           return next;
         });
