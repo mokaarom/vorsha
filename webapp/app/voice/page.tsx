@@ -387,15 +387,15 @@ export default function VoicePage() {
               >
                 <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15">
                   <Image
-                    src="/assets/avatar/sajid.jpg"
-                    alt="Sajid"
+                    src="/assets/avatar/muntasir.png"
+                    alt="Muntasir"
                     width={32}
                     height={32}
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-white">Sajid</p>
+                  <p className="truncate text-xs font-medium text-white">Muntasir</p>
                   <p className="truncate text-[10px] text-neutral-400">Plus plan</p>
                 </div>
                 <MaterialIcon name="expand_more" size={16} className="text-neutral-400" />
