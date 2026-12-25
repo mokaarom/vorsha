@@ -42,6 +42,14 @@ const TRADE_LICENSE_SOURCES = [
   { label: 'ফায়ার লাইসেন্স (আইন, ২০০৩)', domain: 'fireservice.gov.bd', href: 'https://fireservice.gov.bd/' },
 ];
 
+const NID_GUIDE_SOURCES = [
+  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
+  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
+  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
+  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
+  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
+];
+
 export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
   const [isPrintMenuOpen, setIsPrintMenuOpen] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
@@ -50,235 +58,11 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
     if (!customChat) return;
     setIsThinking(true);
     const timer = setTimeout(() => setIsThinking(false), 650);
-    if (chatId === '1') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              How do I check the status of my Smart NID card correction?
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              How to check your Smart NID correction status:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Visit the official Bangladesh Election Commission portal (<span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Log in with your NID number, date of birth, and mobile OTP verification.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Open <span className="font-medium text-neutral-900">Application Status</span> to see whether your correction is Pending, Approved, or Ready for Smart Card printing.</span>
-              </li>
-            </ul>
-
-            {/* Horizontal Minimal Capsule Sources */}
-            <div className="pt-1">
-              <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
-                {[
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
-                ].map((label, idx) => (
-                  <a
-                    key={idx}
-                    href="https://services.nidw.gov.bd/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ff5e00]/30 bg-orange-50/70 px-3 py-1 text-[11px] font-medium text-neutral-800 whitespace-nowrap hover:border-[#ff5e00]/60 hover:bg-orange-100/70 transition-colors"
-                  >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ff5e00] text-[9px] font-semibold text-white">
-                      {idx + 1}
-                    </span>
-                    <span className="max-w-[240px] truncate">{label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (chatId === '2') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              Track my e-Passport application status and police verification online.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              e-Passport &amp; Police Verification Tracking:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Go to <span className="font-medium text-neutral-900">epassport.gov.bd/authorization/application-status</span>.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span> or Application ID along with your Date of Birth.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>If the status shows <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return () => clearTimeout(timer);
+    return () => clearTimeout(timer);
   }, [chatId, customChat]);
 
   if (customChat) {
-    if (chatId === '1') {
     return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              How do I check the status of my Smart NID card correction?
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              How to check your Smart NID correction status:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Visit the official Bangladesh Election Commission portal (<span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Log in with your NID number, date of birth, and mobile OTP verification.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Open <span className="font-medium text-neutral-900">Application Status</span> to see whether your correction is Pending, Approved, or Ready for Smart Card printing.</span>
-              </li>
-            </ul>
-
-            {/* Horizontal Minimal Capsule Sources */}
-            <div className="pt-1">
-              <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
-                {[
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
-                ].map((label, idx) => (
-                  <a
-                    key={idx}
-                    href="https://services.nidw.gov.bd/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ff5e00]/30 bg-orange-50/70 px-3 py-1 text-[11px] font-medium text-neutral-800 whitespace-nowrap hover:border-[#ff5e00]/60 hover:bg-orange-100/70 transition-colors"
-                  >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ff5e00] text-[9px] font-semibold text-white">
-                      {idx + 1}
-                    </span>
-                    <span className="max-w-[240px] truncate">{label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (chatId === '2') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              Track my e-Passport application status and police verification online.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              e-Passport &amp; Police Verification Tracking:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Go to <span className="font-medium text-neutral-900">epassport.gov.bd/authorization/application-status</span>.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span> or Application ID along with your Date of Birth.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>If the status shows <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
         <div className="flex justify-end animate-[fadeSlideUp_0.25s_ease-out]">
           <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
@@ -312,8 +96,7 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
     );
   }
 
-  if (chatId === 'report') {
-    if (chatId === '1') {
+  if (chatId === '1') {
     return (
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
         <div className="flex justify-end">
@@ -339,7 +122,10 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
             <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Visit the official Bangladesh Election Commission portal (<span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).</span>
+                <span>
+                  Visit the official Bangladesh Election Commission portal (
+                  <span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
@@ -347,20 +133,16 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Open <span className="font-medium text-neutral-900">Application Status</span> to see whether your correction is Pending, Approved, or Ready for Smart Card printing.</span>
+                <span>
+                  Open <span className="font-medium text-neutral-900">Application Status</span> to see
+                  whether your correction is Pending, Approved, or Ready for Smart Card printing.
+                </span>
               </li>
             </ul>
 
-            {/* Horizontal Minimal Capsule Sources */}
             <div className="pt-1">
               <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
-                {[
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
-                ].map((label, idx) => (
+                {NID_GUIDE_SOURCES.map((label, idx) => (
                   <a
                     key={idx}
                     href="https://services.nidw.gov.bd/"
@@ -408,15 +190,28 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
             <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Go to <span className="font-medium text-neutral-900">epassport.gov.bd/authorization/application-status</span>.</span>
+                <span>
+                  Go to{' '}
+                  <span className="font-medium text-neutral-900">
+                    epassport.gov.bd/authorization/application-status
+                  </span>
+                  .
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span> or Application ID along with your Date of Birth.</span>
+                <span>
+                  Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span>{' '}
+                  or Application ID along with your Date of Birth.
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>If the status shows <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.</span>
+                <span>
+                  If the status shows{' '}
+                  <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep
+                  your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.
+                </span>
               </li>
             </ul>
           </div>
@@ -425,7 +220,8 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
     );
   }
 
-  return (
+  if (chatId === 'report') {
+    return (
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
         <div className="flex justify-end">
           <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] p-3 text-white shadow-sm">
@@ -477,119 +273,7 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
   }
 
   if (chatId === 'mutation') {
-    if (chatId === '1') {
     return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              How do I check the status of my Smart NID card correction?
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              How to check your Smart NID correction status:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Visit the official Bangladesh Election Commission portal (<span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Log in with your NID number, date of birth, and mobile OTP verification.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Open <span className="font-medium text-neutral-900">Application Status</span> to see whether your correction is Pending, Approved, or Ready for Smart Card printing.</span>
-              </li>
-            </ul>
-
-            {/* Horizontal Minimal Capsule Sources */}
-            <div className="pt-1">
-              <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
-                {[
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
-                ].map((label, idx) => (
-                  <a
-                    key={idx}
-                    href="https://services.nidw.gov.bd/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ff5e00]/30 bg-orange-50/70 px-3 py-1 text-[11px] font-medium text-neutral-800 whitespace-nowrap hover:border-[#ff5e00]/60 hover:bg-orange-100/70 transition-colors"
-                  >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ff5e00] text-[9px] font-semibold text-white">
-                      {idx + 1}
-                    </span>
-                    <span className="max-w-[240px] truncate">{label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (chatId === '2') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              Track my e-Passport application status and police verification online.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              e-Passport &amp; Police Verification Tracking:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Go to <span className="font-medium text-neutral-900">epassport.gov.bd/authorization/application-status</span>.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span> or Application ID along with your Date of Birth.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>If the status shows <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
         <div className="flex justify-end">
           <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
@@ -619,118 +303,6 @@ export default function ChatThread({ chatId, customChat }: ChatThreadProps) {
               দলিলটি অনুযায়ী, বিক্রেতা ও ক্রেতার মধ্যে জমির মালিকানা হস্তান্তর সম্পন্ন হয়েছে এবং খতিয়ান হালনাগাদের জন্য সহকারী কমিশনার (ভূমি) বরাবর নামজারির আবেদন করার শর্ত উল্লেখ রয়েছে। নিচের অডিওটি শুনে পুরো বিষয়টি সহজে বুঝে নিতে পারেন:
             </p>
             <AudioMessagePlayer />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (chatId === '1') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              How do I check the status of my Smart NID card correction?
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              How to check your Smart NID correction status:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Visit the official Bangladesh Election Commission portal (<span className="font-medium text-neutral-900">services.nidw.gov.bd</span>).</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Log in with your NID number, date of birth, and mobile OTP verification.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Open <span className="font-medium text-neutral-900">Application Status</span> to see whether your correction is Pending, Approved, or Ready for Smart Card printing.</span>
-              </li>
-            </ul>
-
-            {/* Horizontal Minimal Capsule Sources */}
-            <div className="pt-1">
-              <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
-                {[
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ১: অনলাইনে আবেদন ও ফরম প্রস্তুত',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ৩. ধাপে ধাপে আবেদন ও প্রাপ্তি প্রক্রিয়া। ধাপ ৩: উপজেলা/থানা নির্বাচন অফিসে উপস্থিতি ও বায়োমেট্রিক প্রদান',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গাইড — ২. প্রয়োজনীয় কাগজপত্র (Documents Required)',
-                  'নতুন জাতীয় পরিচয়পত্র (NID) আবেদন গ',
-                ].map((label, idx) => (
-                  <a
-                    key={idx}
-                    href="https://services.nidw.gov.bd/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ff5e00]/30 bg-orange-50/70 px-3 py-1 text-[11px] font-medium text-neutral-800 whitespace-nowrap hover:border-[#ff5e00]/60 hover:bg-orange-100/70 transition-colors"
-                  >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ff5e00] text-[9px] font-semibold text-white">
-                      {idx + 1}
-                    </span>
-                    <span className="max-w-[240px] truncate">{label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (chatId === '2') {
-    return (
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-4">
-        <div className="flex justify-end">
-          <div className="max-w-[85%] sm:max-w-[70%] rounded-3xl rounded-br-md bg-gradient-to-br from-[#ff5e00] to-[#ea5300] px-4 py-3 text-white shadow-sm">
-            <p className="text-sm leading-relaxed font-medium">
-              Track my e-Passport application status and police verification online.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <Image
-            src="/assets/logo/black-icon.svg"
-            alt="Vorsha"
-            width={26}
-            height={26}
-            className="h-6.5 w-6.5 shrink-0 mt-1"
-          />
-          <div className="min-w-0 flex-1 space-y-3 text-neutral-800">
-            <p className="text-sm font-semibold text-neutral-950">
-              e-Passport &amp; Police Verification Tracking:
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-neutral-700">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Go to <span className="font-medium text-neutral-900">epassport.gov.bd/authorization/application-status</span>.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>Enter your <span className="font-medium text-neutral-900">Online Registration ID (OID)</span> or Application ID along with your Date of Birth.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5e00]" />
-                <span>If the status shows <span className="font-medium text-neutral-900">Police Verification Pending</span>, keep your NID, utility bill, and birth certificate ready for the Special Branch (SB) officer.</span>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
