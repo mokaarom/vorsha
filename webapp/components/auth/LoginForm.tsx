@@ -11,6 +11,7 @@ export default function LoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -57,15 +58,24 @@ export default function LoginForm() {
           className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
         />
 
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter password"
-          aria-label="Password"
-          required
-          className="w-full rounded-xl bg-white/[0.12] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? 'text' : 'password'}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter password"
+            aria-label="Password"
+            required
+            className="w-full rounded-xl bg-white/[0.12] px-4 py-3 pr-14 text-sm text-white placeholder:text-white/50 outline-none focus:bg-white/[0.18] transition-colors"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-white/60 hover:text-white transition-colors cursor-pointer"
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
 
         <div className="flex items-center justify-end">
           <Link

@@ -41,28 +41,25 @@ export async function askVorshaRag(query: string): Promise<string> {
     // Fallback to built-in guide index
   }
 
-  const naraKey = process.env.NEXT_PUBLIC_NARAROUTER_API_KEY;
-  if (!naraKey) {
+  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  if (!apiKey) {
     return `আপনার প্রশ্ন ("${query}") গ্রহণ করা হয়েছে।`;
   }
 
-  const systemPrompt = contextText
-    ? `You are Vorsha, a helpful Bangladesh government citizen services assistant. Answer in the same language as the user (Bangla or English) using the official guide context below.\n\nContext:\n${contextText}`
-    : `You are Vorsha, a helpful Bangladesh government citizen services assistant with knowledge of these official guides: ${KNOWLEDGE_BASE_TITLES.join(', ')}. Answer clearly and concisely in the same language as the user (Bangla or English).`;
+  const prompt = contextText
+    ? `You are Vorsha, a helpful Bangladesh government citizen services assistant. Answer in the same language as the user (Bangla or English) using the official guide context below.\n\nContext:\n${contextText}\n\nUser Question: ${query}`
+    : `You are Vorsha, a helpful Bangladesh government citizen services assistant with knowledge of these official guides: ${KNOWLEDGE_BASE_TITLES.join(', ')}. Answer clearly and concisely in the same language as the user (Bangla or English).\n\nUser Question: ${query}`;
 
   try {
-    const res = await fetch('https://router.bynara.id/v1/chat/completions', {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${naraKey}`,
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
-        model: 'glm-5.3-flash-free',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: query },
-        ],
+        model: 'gemini-4-hydrogen',
+        input: prompt,
       }),
     });
 
@@ -72,7 +69,11 @@ export async function askVorshaRag(query: string): Promise<string> {
     }
 
     const json = await res.json();
-    const text = json?.choices?.[0]?.message?.content;
+    const text =
+      json?.outputs?.[0]?.text ??
+      json?.candidates?.[0]?.content?.parts?.[0]?.text ??
+      json?.text ??
+      json?.output;
 
     return typeof text === 'string' && text.trim()
       ? text.trim()
