@@ -1,19 +1,49 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import AuthSplitCard from '@/components/auth/AuthSplitCard';
 import MaterialIcon from '@/components/MaterialIcon';
+import { supabase } from '@/lib/supabase';
 
 export default function ForgotPasswordPage() {
+  const router = useRouter();
   const [identifier, setIdentifier] = useState('');
   const [sent, setSent] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!mounted) return;
+      if (session) {
+        router.replace('/chats');
+      } else {
+        setCheckingAuth(false);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!identifier.trim()) return;
     setSent(true);
   };
+
+  if (checkingAuth) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-black text-white font-sans">
+        <div className="flex items-center gap-2 text-xs text-white/60">
+          <span className="h-2 w-2 rounded-full bg-[#ff5e00] animate-ping" />
+          <span>Verifying session...</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <AuthSplitCard

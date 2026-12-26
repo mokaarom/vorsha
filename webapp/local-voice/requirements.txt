@@ -1,0 +1,21 @@
+# Vorsha Local Offline Voice & RAG Sidecar (Python 3.11 or 3.12 recommended)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+requests>=2.32.0
+
+# Offline document ingestion (others/rag)
+python-docx>=1.1.2
+pymupdf>=1.24.0
+numpy>=1.26.0
+sentence-transformers>=3.0.0
+
+# Real-time CPU Speech-to-Text (Bangla + English)
+faster-whisper>=1.0.3
+
+# Real-time CPU Text-to-Speech (Bangla via facebook/mms-tts-ben + English via Piper)
+torch>=2.3.0
+transformers>=4.44.0
+scipy>=1.13.0
+soundfile>=0.12.1
+piper-tts>=1.2.0

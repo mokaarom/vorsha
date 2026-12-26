@@ -44,7 +44,7 @@
    1. Typography / Font Faces (public/assets/font)
    ========================================================================== */
 
-/* TBJ Frigtal Sans - Display Font */
+/* TBJ Frigtal Sans - Primary English Font */
 @font-face {
   font-family: 'TBJ Frigtal Sans';
   src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Light.ttf') format('truetype');
@@ -63,73 +63,54 @@
 
 @font-face {
   font-family: 'TBJ Frigtal Sans';
-  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Google Sans - Variable Font */
-@font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype-variations'),
-       url('/assets/font/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Google Sans - Variable Italic Font */
-@font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf') format('truetype-variations'),
-       url('/assets/font/Google_Sans/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* Google Sans - Static Fallbacks */
-@font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/static/GoogleSans-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/static/GoogleSans-Medium.ttf') format('truetype');
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Regular.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/static/GoogleSans-SemiBold.ttf') format('truetype');
+  font-family: 'TBJ Frigtal Sans';
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Bold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Google Sans';
-  src: url('/assets/font/Google_Sans/static/GoogleSans-Bold.ttf') format('truetype');
+  font-family: 'TBJ Frigtal Sans';
+  src: url('/assets/font/TBJFrigtalSans/TBJFrigtalSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* Shadhinata220 (Li Shadhinata2 2.0 Unicode) - Bangla Font */
+/* Shadhinata220 (Li Shadhinata2 2.0 Unicode) - Primary Bangla Font */
 @font-face {
   font-family: 'Shadhinata220';
   src: url('/assets/font/Shadhinata220/Unicode/Li%20Shadhinata2%202.0%20Unicode.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0980-09FF;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
+}
+
+@font-face {
+  font-family: 'Shadhinata220';
+  src: url('/assets/font/Shadhinata220/Unicode/Li%20Shadhinata2%202.0%20Unicode.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
+}
+
+@font-face {
+  font-family: 'Shadhinata220';
+  src: url('/assets/font/Shadhinata220/Unicode/Li%20Shadhinata2%202.0%20Unicode.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
 }
 
 @font-face {
@@ -138,7 +119,7 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0980-09FF;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
 }
 
 @font-face {
@@ -147,59 +128,7 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+0980-09FF;
-}
-
-/* Anek Bangla - Variable Font */
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/AnekBangla-VariableFont_wdth,wght.ttf') format('truetype-variations'),
-       url('/assets/font/Anek_Bangla/AnekBangla-VariableFont_wdth,wght.ttf') format('truetype');
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Anek Bangla - Static Fallbacks */
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/static/AnekBangla-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/static/AnekBangla-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/static/AnekBangla-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/static/AnekBangla-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anek Bangla';
-  src: url('/assets/font/Anek_Bangla/static/AnekBangla-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
 }
 
 
@@ -207,13 +136,13 @@
    2. Design Tokens & Theme Variables
    ========================================================================== */
 :root {
-  /* Typography Variables */
-  --font-sans: 'Google Sans', 'Shadhinata220', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-google-sans: 'Google Sans', system-ui, sans-serif;
-  --font-anek-bangla: 'Shadhinata220', 'Google Sans', sans-serif;
-  --font-bangla: 'Shadhinata220', sans-serif;
-  --font-heading: 'TBJ Frigtal Sans', 'Google Sans', 'Shadhinata220', sans-serif;
-  --font-display: 'TBJ Frigtal Sans', 'Google Sans', 'Shadhinata220', sans-serif;
+  /* Typography Variables: Shadhinata220 (Bangla U+0980-09FF) + TBJ Frigtal Sans (English/Latin) */
+  --font-sans: 'Shadhinata220', 'TBJ Frigtal Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-google-sans: 'TBJ Frigtal Sans', system-ui, sans-serif;
+  --font-anek-bangla: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-bangla: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-heading: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-display: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
 
   /* --- Orange Primary (#ff5e00) & Accents --- */
   --orange-primary: #ff5e00;
@@ -342,13 +271,13 @@
    3. Tailwind CSS v4 Theme Registration
    ========================================================================== */
 @theme {
-  --font-sans: 'Google Sans', 'Shadhinata220', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-google: 'Google Sans', system-ui, sans-serif;
-  --font-google-sans: 'Google Sans', system-ui, sans-serif;
-  --font-bangla: 'Shadhinata220', 'Google Sans', sans-serif;
-  --font-anek-bangla: 'Shadhinata220', 'Google Sans', sans-serif;
-  --font-heading: 'TBJ Frigtal Sans', 'Google Sans', 'Shadhinata220', sans-serif;
-  --font-display: 'TBJ Frigtal Sans', 'Google Sans', 'Shadhinata220', sans-serif;
+  --font-sans: 'Shadhinata220', 'TBJ Frigtal Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-google: 'TBJ Frigtal Sans', system-ui, sans-serif;
+  --font-google-sans: 'TBJ Frigtal Sans', system-ui, sans-serif;
+  --font-bangla: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-anek-bangla: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-heading: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
+  --font-display: 'Shadhinata220', 'TBJ Frigtal Sans', sans-serif;
 
   /* Orange Primary Color & Scale */
   --color-orange-primary: #ff5e00;

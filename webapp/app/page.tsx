@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import AuthShaderBackground from '@/components/auth/AuthShaderBackground';
 import MaterialIcon from '@/components/MaterialIcon';
+import { supabase } from '@/lib/supabase';
 
 const SUGGESTIONS = [
   'Apply for Smart NID card',
@@ -16,17 +17,55 @@ const SUGGESTIONS = [
 export default function Page() {
   const [query, setQuery] = useState('');
   const [showCookies, setShowCookies] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(true);
   const router = useRouter();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!mounted) return;
+      if (session) {
+        router.replace('/chats');
+      } else {
+        setCheckingAuth(false);
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      if (session) {
+        router.replace('/chats');
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [router]);
 
   const handleSubmit = (text?: string) => {
     const prompt = (text ?? query).trim();
     if (prompt) {
-      router.push(`/voice?prompt=${encodeURIComponent(prompt)}`);
+      router.push(`/chats?prompt=${encodeURIComponent(prompt)}`);
     } else {
-      router.push('/voice');
+      router.push('/chats');
     }
   };
+
+  if (checkingAuth) {
+    return (
+      <div className="flex min-h-screen w-full items-center justify-center bg-black text-white font-sans">
+        <div className="flex items-center gap-2 text-xs text-white/60">
+          <span className="h-2 w-2 rounded-full bg-[#ff5e00] animate-ping" />
+          <span>Loading Vorsha...</span>
+        </div>
+      </div>
+    );
+  }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {

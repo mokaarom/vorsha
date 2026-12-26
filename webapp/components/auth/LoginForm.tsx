@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import AuthSplitCard from './AuthSplitCard';
@@ -14,6 +14,33 @@ export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!mounted) return;
+      if (session) {
+        router.replace('/chats');
+      } else {
+        setCheckingAuth(false);
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      if (session) {
+        router.replace('/chats');
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,8 +59,19 @@ export default function LoginForm() {
       return;
     }
 
-    router.push('/chats');
+    router.replace('/chats');
   };
+
+  if (checkingAuth) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-black text-white font-sans">
+        <div className="flex items-center gap-2 text-xs text-white/60">
+          <span className="h-2 w-2 rounded-full bg-[#ff5e00] animate-ping" />
+          <span>Verifying session...</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <AuthSplitCard

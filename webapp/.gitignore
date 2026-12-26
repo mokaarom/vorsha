@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,32 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local offline rag & voice runtime
+/data/rag/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+/local-voice/.venv/
+/local-voice/models/
+/local-voice/outputs/
+/local-voice/tmp/
+*.onnx
+*.onnx.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# os, editor & temp files
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
