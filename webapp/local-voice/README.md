@@ -25,7 +25,7 @@ Runs locally on `http://127.0.0.1:8001` with **all audio & embedding models on C
    - `en_US-lessac-medium.onnx`
    - `en_US-lessac-medium.onnx.json`
    From Hugging Face `rhasspy/piper-voices` (`en/en_US/lessac/medium/`).
-   *(Bangla `facebook/mms-tts-ben` and `faster-whisper` `small` download automatically on first use.)*
+   *(Bangla `facebook/mms-tts-ben` and `faster-whisper` `turbo` download automatically on first use. For macOS/Linux instructions, see [../SETUP.md](../SETUP.md).)*
 5. **Index `others/rag` documents** (run from `webapp/`):
    ```powershell
    local-voice\.venv\Scripts\python.exe scripts\ingest_rag.py
