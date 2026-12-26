@@ -1,0 +1,32 @@
+TITLE: RTI Act 2009, ACC Act 2004, Money Laundering & Anti-Corruption Laws (তথ্য অধিকার আইন, দুদক আইন, মানিলন্ডারিং ও দুর্নীতিবিরোধী আইন)
+CATEGORY: Tier 2 - Transparency & Governance Laws
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://acc.org.bd | https://infocom.gov.bd
+KEYWORDS: RTI Act 2009, তথ্য অধিকার আইন, Information Commission, 20 working days, 24 hours, ACC, দুদক, 106, corruption, দুর্নীতি, bribery, ঘুষ, Money Laundering Prevention Act 2012, মানিলন্ডারিং, hundi, হুন্ডি, Anti-Terrorism Act, Whistleblower Protection
+
+## Right to Information (RTI) Act, 2009 (তথ্য অধিকার আইন, ২০০৯)
+Gives every Bangladeshi citizen the legal right to request public information held by government ministries, offices, courts (administrative records), local governments, and publicly/foreign-funded NGOs.
+- **How to Request:** Submit a written or online application (prescribed RTI Form-A) to the office's **Designated Officer (দায়িত্বপ্রাপ্ত কর্মকর্তা)**.
+- **Response Timelines (Section 9):**
+  - Standard request: **20 working days**.
+  - Request involving **multiple authorities**: **30 working days**.
+  - Information concerning **life or personal liberty**: **24 hours**.
+  - Notice of fee/cost estimate: within **5 working days** (fees must not exceed actual photocopy/printing/electronic media costs).
+- **Refusal & Appeal:** If refused or unanswered, appeal first to the **Appellate Authority** (head of that office) within 30 days, and then file a complaint with the **Information Commission (তথ্য কমিশন)** (`https://infocom.gov.bd`).
+- **Exemptions:** Strictly limited items such as state security, ongoing criminal investigation, trade secrets, cabinet papers before decision, or private personal data.
+
+## Anti-Corruption Commission (ACC) Act, 2004 (দুর্নীতি দমন কমিশন আইন, ২০০৪)
+- Independent statutory body investigating bribery, embezzlement of public funds, abuse of official power, money laundering linked to corruption, and disproportionate wealth by public servants.
+- **How to Report:** Call the **ACC toll-free hotline `106`** (anonymous complaints accepted), submit via the official website (`https://acc.org.bd`), or write to the ACC Head Office / Integrated District Office with specific names, office, dates, and supporting evidence.
+
+## Money Laundering Prevention Act, 2012 (মানিলন্ডারিং প্রতিরোধ আইন, ২০১২)
+- Criminalizes illegally moving money/property across borders, disguising proceeds of crime (corruption, fraud, drug trafficking, tax evasion, **illegal hundi/hawala**), and trade-based over/under-invoicing.
+- **Penalties:** Rigorous imprisonment of **4 to 12 years**, plus fine of **at least twice the value of the property involved** (or Tk 10 lakh, whichever is higher), and **forfeiture** of assets.
+- Enforced jointly by **BFIU (Bangladesh Financial Intelligence Unit)**, ACC, CID, NBR, and Bangladesh Bank.
+
+## Public Interest Information Disclosure (Whistleblower Protection) Act, 2011
+*(জনস্বার্থ-সংশ্লিষ্ট তথ্য প্রকাশ — সুরক্ষা প্রদান আইন, ২০১১)*
+Protects citizens and government employees who report corruption, fund misuse, or illegal acts in good faith — prohibiting retaliation, harassment, demotion, or disclosure of the whistleblower's identity without consent.
+
+## Anti-Terrorism Act, 2009 Overview (সন্ত্রাসবিরোধী আইন, ২০০৯)
+Criminalizes terrorist acts, financing of terrorism, harbouring terrorists, and membership in banned organizations, with strict asset-freeze and trial powers before Anti-Terrorism Special Tribunals.

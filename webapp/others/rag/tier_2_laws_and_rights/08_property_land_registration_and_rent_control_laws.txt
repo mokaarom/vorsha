@@ -1,0 +1,38 @@
+TITLE: Property, Land, Registration, Rent Control & Real Estate Laws (সম্পত্তি হস্তান্তর, রেজিস্ট্রেশন, বাড়িভাড়া নিয়ন্ত্রণ ও রিয়েল এস্টেট আইন)
+CATEGORY: Tier 2 - Land & Property Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://land.gov.bd
+KEYWORDS: Transfer of Property Act 1882, সম্পত্তি হস্তান্তর আইন, Registration Act 1908, রেজিস্ট্রেশন আইন, SAT Act 1950, Premises Rent Control Act 1991, বাড়ি ভাড়া নিয়ন্ত্রণ আইন, tenant rights, ভাড়াটিয়ার অধিকার, landlord, advance rent, eviction, উচ্ছেদ, Real Estate Act 2010, flat developer, Waqf Ordinance, land acquisition
+
+## Transfer of Property Act, 1882 (সম্পত্তি হস্তান্তর আইন, ১৮৮২)
+Foundational law governing transfer of immovable property (land, houses, flats) between living persons:
+- **Types of Transfer:** Sale (*সাব-কবলা*), Mortgage (*বন্ধক*), Lease (*ইজারা*), Gift (*দান/হেবা*), and Exchange (*বিনিময়*).
+- **Key Rule:** Sale of tangible immovable property valued at Tk 100 or above **must** be executed by a **registered deed** — an unregistered sale agreement alone does not transfer legal ownership.
+- **Buyer Protections:** Right to inspect original chain of title deeds (at least 25+ years back), CS/SA/RS/BS khatians, mutation (*নামজারি*), DCR, and up-to-date Khajna receipts before payment.
+
+## Registration Act, 1908 (রেজিস্ট্রেশন আইন, ১৯০৮)
+- Mandates registration of sale deeds, gift deeds (*হেবা*), leases exceeding 1 year, mortgages, and certain powers of attorney at the local **Sub-Registrar's Office** (generally within **3 months** of execution).
+- **Mandatory Checks:** Parties' NID/TIN, photos, thumbprints, seller's mutation khatian in own name, latest Khajna receipt, and statutory stamp/registration/gain-tax pay orders.
+- Unregistered deeds requiring compulsory registration are inadmissible as proof of title in court (except limited collateral use).
+
+## State Acquisition & Tenancy Act, 1950 (রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০)
+- Abolished the zamindari system and made citizens direct tenants (*raiyats*) under the State.
+- Governs **agricultural land ceiling**, **record-of-rights (Khatian/Porcha)** preparation and correction, **land development tax (Khajna)**, **alluvion/diluvion (char land)** rules, and **pre-emption (অগ্রক্রয় — Section 96)** rights of co-sharers/adjacent landowners on sale of agricultural holdings (application deadline: **2 months** from notice/knowledge under amended rules).
+
+## Premises Rent Control Act, 1991 (বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১)
+Balances urban landlord and tenant rights:
+- **Written Agreement & Receipts:** Tenants are entitled to a written rental agreement and **signed monthly rent receipts** (landlord may not refuse to issue receipts).
+- **Advance Payment Limit:** Law prohibits demanding **excessive advance/pugree/salami** — standard statutory cap is **no more than 1 month's rent** as advance without Rent Controller permission.
+- **Fair Rent & Increases:** Fair rent is linked to annual valuation (cannot arbitrarily spike mid-lease; generally fixed for 2 years once determined).
+- **Eviction Protection:** Landlords cannot forcibly cut electricity/water/gas or lock tenants out to force eviction. Lawful eviction requires proper written notice (e.g., 15 days / lease terms) and valid grounds (non-payment, unauthorized subletting, owner's genuine personal need, or court decree).
+- **Rent Deposit:** If a landlord refuses rent to create default, the tenant may lawfully deposit rent with the **Rent Controller** (typically the Assistant Judge Court) to stay protected.
+
+## Real Estate Development & Management Act, 2010 (রিয়েল এস্টেট আইন, ২০১০)
+Protects apartment/plot buyers from fraudulent developers:
+- Developer must hold valid **RAJUK/CDA/KDA/RDA plan approval** and registered power/ownership before advertising or taking booking money.
+- Must disclose flat area, specifications, handover deadline, and penalty clauses in the written agreement.
+- Charging undisclosed extra fees, altering approved layout without consent, or delaying handover unreasonably entitles the buyer to compensation/refund or criminal action under the Act.
+
+## Acquisition & Requisition of Immovable Property Act, 2017 & Waqf Ordinance, 1962
+- **2017 Acquisition Act:** Government may acquire private land for public purpose only with prior notice, objection hearing, and **statutory compensation** (higher multiplier for private/public acquisition).
+- **Waqf Ordinance, 1962:** Governs properties dedicated perpetually for religious/charitable purposes (*Waqf*), supervised by the Office of the **Waqf Administrator** — Waqf property generally cannot be sold or transferred as ordinary private land.

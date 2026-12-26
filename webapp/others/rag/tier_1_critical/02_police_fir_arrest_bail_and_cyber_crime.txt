@@ -1,0 +1,34 @@
+TITLE: Police Procedures, GD vs FIR, Arrest Rights, Bail & Cyber Crime Reporting (পুলিশ, জিডি, এজাহার, গ্রেফতার, জামিন ও সাইবার অপরাধ)
+CATEGORY: Tier 1 - Critical Safety & Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://gd.police.gov.bd | https://bdlaws.minlaw.gov.bd
+KEYWORDS: GD, FIR, ejahar, পুলিশ, জিডি, এজাহার, মামলা, গ্রেফতার, arrest, warrant, bail, জামিন, remand, রিমান্ড, cyber crime, সাইবার অপরাধ, lost phone, হারানো মোবাইল
+
+## Difference Between GD and FIR (জিডি ও এজাহার/এফআইআর এর পার্থক্য)
+- **General Diary (GD / জিডি):** Filed for non-cognizable matters, lost documents/NID/phone, threats, missing persons, or precautionary records. Can be filed online at `https://gd.police.gov.bd` or at the local Police Station (Thana).
+- **First Information Report (FIR / এজাহার):** Filed for **cognizable criminal offences** (murder, robbery, rape, theft, grievous hurt, kidnapping, extortion). Triggers formal police investigation under Section 154 of the Code of Criminal Procedure (CrPC) 1898.
+- **Zero / Refusal Rule:** Police cannot arbitrarily refuse to record a cognizable FIR. If a Thana refuses, the citizen may send the complaint to the **Superintendent of Police (SP)** / Deputy Commissioner of Police (CrPC §154/§157) or file a **CR Case** directly before the Magistrate Court.
+
+## Steps to File an FIR (এজাহার দায়েরের নিয়ম)
+1. Write or narrate the facts clearly: date, time, location, suspect names/descriptions, witnesses, stolen/damaged items, and injuries.
+2. Submit at the police station having jurisdiction over the crime scene (or call `999` in urgent cases).
+3. Request the officer to read back the recorded FIR and provide a **free signed copy** with the FIR/Case number.
+4. Keep medical certificates (for assaults), photographs, CCTV backups, or call logs as evidence.
+
+## Rights Upon Arrest (গ্রেফতারকৃত ব্যক্তির সাংবিধানিক ও আইনি অধিকার)
+Under **Article 33 of the Bangladesh Constitution** and **CrPC 1898**:
+- **Right to Know Grounds:** Police must inform the arrested person of the grounds for arrest as soon as possible.
+- **24-Hour Magistrate Rule:** Any arrested person must be produced before the nearest Magistrate within **24 hours** (excluding journey time). No police officer may detain a person longer without a Magistrate's order.
+- **Right to a Lawyer:** Right to consult and be defended by a legal practitioner of choice (free lawyer via NLASO helpline `16699` if unable to afford one).
+- **Arrest Without Warrant (CrPC §54):** Strictly regulated by law and Supreme Court guidelines (proper identification, arrest memo, informing family within hours, medical check on request).
+
+## Bail Basics (জামিন সংক্রান্ত মৌলিক নিয়ম)
+- **Bailable Offences (CrPC §496):** Bail is generally granted as a right by the police or court upon furnishing a bond/surety.
+- **Non-Bailable Offences (CrPC §497):** Bail is at the court's discretion (considered based on gravity, evidence, flight risk, health, age, or gender).
+- **Anticipatory Bail (CrPC §498):** Granted by the High Court Division or Court of Session when a person apprehends arrest in a false or disputed case.
+
+## Cyber Crime & Lost Phone Reporting (সাইবার অপরাধ ও হারানো মোবাইল)
+- **Online Harassment, Hacking, Fraud, Deepfake/Blackmail:** Preserve screenshots with URLs, timestamps, transaction IDs (bKash/Nagad/bank), and chat logs. Do **not** delete original messages.
+- **Where to Report:** Local Police Station (online GD at `https://gd.police.gov.bd` or FIR), **CID Cyber Police Centre**, Metropolitan Police Cyber Crime Unit (CTTC in Dhaka), or **999** / **109** (for women & children cyber harassment).
+- **Financial/MFS Fraud:** Immediately contact the bank/MFS hotline (Nagad `16167`, bKash `16247`, Rocket `16216`) and Bangladesh Bank `16236`, and file a GD/FIR with transaction proof.
+- **Lost Phone:** File an online GD with the phone's **IMEI number** (found on box or `*#06#`), SIM number, and purchase receipt so police can track or block it.

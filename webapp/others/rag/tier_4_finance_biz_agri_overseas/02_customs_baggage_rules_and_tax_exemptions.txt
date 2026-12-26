@@ -1,0 +1,30 @@
+TITLE: Income Tax Act 2023 Thresholds (FY 2025-26), Tax Rebates & Airport Baggage Rules (আয়কর সীমা, কর রেয়াত ও ব্যাগেজ রুলস)
+CATEGORY: Tier 4 - Tax & Customs
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://nbr.gov.bd | https://etaxnbr.gov.bd | https://bdlaws.minlaw.gov.bd
+KEYWORDS: income tax, আয়কর, tax free limit, FY 2025-26, 375000, 400000, 475000, 500000, e-Return, PSR, tax rebate, কর রেয়াত, baggage rules, ব্যাগেজ রুলস, airport customs, mobile phone duty free, gold jewelry 100g, NBR, freelancer tax, remittance tax
+
+## Individual Tax-Free Income Thresholds (FY 2025–26)
+*(Source: National Board of Revenue — verify current Finance Act updates on `https://nbr.gov.bd`)*
+- **General Male Taxpayers:** **BDT 3,75,000**
+- **Women Taxpayers & Senior Citizens (65+):** **BDT 4,00,000**
+- **Persons with Disabilities:** **BDT 4,75,000**
+- **Gazetted War-Wounded Freedom Fighters:** **BDT 5,00,000**
+*(Note: Thresholds are reviewed annually in the national budget/Finance Act.)*
+
+## Common Tax Filing & PSR Requirements (`etaxnbr.gov.bd`)
+- File annual **e-Return** online at `https://etaxnbr.gov.bd` (even if income is below threshold, filing a **zero return** keeps your **Proof of Submission of Return / PSR** active).
+- **PSR is commonly required** for: trade license renewal, car registration/fitness, land deed registration above thresholds, opening bank loans/credit cards above thresholds, gas/commercial utility connections, and lower AIT/source tax on savings/DPS/FDR interest.
+- **Investment Rebate:** Approved investments such as **Sanchaypatra, DPS, listed shares, mutual funds, government treasury bonds, provident fund, and life insurance premiums** may qualify for tax rebate subject to statutory annual caps.
+- **Remittance:** Legal inward wage earners' remittance is **exempt from income tax** (and eligible for the **2.5% cash incentive**).
+
+## Airport Baggage Rules — Duty-Free Allowances (NBR)
+For non-tourist passengers arriving by air or water (`https://nbr.gov.bd`):
+- **Personal Effects:** Reasonable personal clothing, books, and travel necessities up to prescribed weight limits (up to ~65 kg checked/cabin for standard rules) enter duty-free.
+- **Mobile Phones:**
+  - **General travelers:** **1 mobile phone** duty-free once per year.
+  - **BMET-registered expatriate workers** staying abroad at least 6 months: up to **2 mobile phones** duty-free.
+  - Extra phones beyond allowance require customs declaration and applicable duty/tax.
+- **Gold Jewelry:** Generally up to **100 grams of gold ornaments** per year duty-free (check latest NBR declaration limits for gold bars/bullion — stricter limits and taxes apply!).
+- **Prohibited / Restricted Items:** Narcotics, illegal firearms, explosives, banned publications, counterfeit currency, and undeclared commercial quantities require strict clearance or are forbidden.
+- **Red vs. Green Channel:** Use the **Green Channel** only if carrying nothing exceeding duty-free limits; otherwise declare items at the **Red Channel** to avoid seizure and fines.

@@ -1,0 +1,23 @@
+TITLE: BTRC SIM Biometric Limit, Lost Phone IMEI, MNP & Holding Tax (বিটিআরসি সিম, আইএমইআই, এমএনপি ও হোল্ডিং ট্যাক্স)
+CATEGORY: Tier 3 - Telecom & Municipal Services
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://btrc.gov.bd | https://dncc.gov.bd | https://dscc.gov.bd
+KEYWORDS: BTRC, SIM limit, সিম নিবন্ধন, *16001#, biometric SIM, NID SIM check, IMEI, lost phone, হারানো মোবাইল, MNP, number portability, City Corporation, holding tax, হোল্ডিং ট্যাক্স, DNCC, DSCC, mosquito, মশা, waste, বর্জ্য
+
+## Check How Many SIMs Are Registered Under Your NID (`*16001#`)
+- Dial **`*16001#`** from any Bangladeshi mobile number and enter the **last 4 digits of your NID**. You will receive an SMS showing all Grameenphone, Robi/Airtel, Banglalink, and Teletalk SIMs registered under your NID.
+- **Security Tip:** If you see unknown SIM numbers you do not use, visit the operator's customer care center with your original NID immediately to **deregister/cancel** them.
+- **Ownership Transfer:** Both the current owner and new buyer must visit the operator's care center together with original NIDs for biometric transfer.
+
+## Mobile Number Portability (MNP)
+- Switch mobile operators (e.g., GP ↔ Robi ↔ Banglalink ↔ Teletalk) while **keeping the same mobile number**.
+- Visit the target operator's care center with original NID and pay the prescribed MNP fee (active number must have completed minimum stay/no unpaid postpaid dues; SIM swaps typically within ~72 hours).
+
+## Lost / Stolen Mobile Phone & IMEI Check (`BTRC`)
+- Record your phone's **15-digit IMEI** (`*#06#`) and keep the purchase box/invoice.
+- If stolen/lost: file an online **GD** (`https://gd.police.gov.bd`) listing the IMEI, phone model, and SIM number, and contact your operator to lock/replace the SIM immediately.
+- For telecom complaints (dropped calls, overcharging, spam, fraud SMS), dial **BTRC complaint hotline `100`** or submit via `https://btrc.gov.bd`.
+
+## City Corporation / Pourashava / Union Holding Tax & Civic Services
+- **Holding Tax (হোল্ডিং ট্যাক্স):** Paid online or at zone offices of **DNCC** (`https://dncc.gov.bd`), **DSCC** (`https://dscc.gov.bd`), regional City Corporations, Pourashavas, and Union Parishads. Needed for **new NID address proof**, **mutation**, **WASA/electricity/gas connections**, and **building approvals**.
+- **Civic Issues (Waste, Drainage, Streetlights, Mosquito Control):** Report via **`333`**, respective City Corp zone office/hotline (e.g., DNCC `16106`, DSCC `09611000999` where active), or `https://grs.gov.bd`.

@@ -1,0 +1,31 @@
+TITLE: Social Safety Net Allowances — Old Age, Widow, Disability, Mother & Child, Freedom Fighter & TCB (সামাজিক নিরাপত্তা ভাতা — বয়স্ক, বিধবা, প্রতিবন্ধী, মাতৃত্বকালীন ও টিসিবি)
+CATEGORY: Tier 3 - Social Safety Net
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dss.gov.bd | https://mowca.gov.bd | https://tcb.gov.bd | https://mis.bhata.gov.bd
+KEYWORDS: old age allowance, বয়স্ক ভাতা, widow allowance, বিধবা ভাতা, disability allowance, প্রতিবন্ধী ভাতা, সুবর্ণ নাগরিক কার্ড, maternity allowance, মাতৃত্বকালীন ভাতা, freedom fighter, মুক্তিযোদ্ধা ভাতা, TCB family card, টিসিবি ফ্যামিলি কার্ড, VGD, VGF, OMS, DSS, সমাজসেবা অধিদপ্তর
+
+## Where to Apply (কোথায় আবেদন করবেন)
+Administered primarily by the **Department of Social Services (DSS)** (`https://dss.gov.bd`, online portal `https://mis.bhata.gov.bd`), Ministry of Women and Children Affairs (`https://mowca.gov.bd`), and local Union Parishad / Pourashava / City Corporation committees.
+
+## Old Age Allowance (বয়স্ক ভাতা)
+- **Eligibility:** Bangladeshi citizens aged **65+ years (men)** and **62+ years (women)** with low annual income (below prescribed threshold), no government pension, and not receiving another duplicate allowance.
+- **Documents:** NID card copy, 2 passport photos, active mobile number linked to **own bKash/Nagad/bank G2P account**, and local Chairman/Councilor recommendation.
+
+## Widow & Deserted/Destitute Women Allowance (বিধবা ও স্বামী নিগৃহীতা ভাতা)
+- **Eligibility:** Widowed, divorced, or deserted women in financial hardship with no regular pension/duplicate allowance.
+- **Documents:** NID, husband's Death Certificate (for widows) or divorce/desertion proof, photo, and own MFS/bank account registered with NID.
+
+## Disability Allowance & Suborna Nagorik Card (প্রতিবন্ধী ভাতা ও সুবর্ণ নাগরিক কার্ড)
+- First register on the **Disability Information System (DIS)** (`https://dis.gov.bd`) and complete Upazila Social Services Office + medical officer assessment to receive the **Suborna Nagorik Card (Golden Citizen Card)**.
+- Eligible cardholders apply for monthly **Disability Allowance** (or Disability Education Stipend for students) via `https://mis.bhata.gov.bd`.
+
+## Mother & Child Benefit Programme (মা ও শিশু সহায়তা কর্মসূচি)
+- Combines Maternity Allowance (rural) & Lactating Mother Allowance (urban) for low-income pregnant women / mothers (aged 20+, generally first/second child).
+- Apply at the local Union/Ward Digital Center (`UDC`) or Upazila Women Affairs Office with NID, ANC/pregnancy health card from a govt clinic, and own MFS/bank account.
+
+## Freedom Fighter Honorarium (বীর মুক্তিযোদ্ধা সম্মানী ভাতা)
+- Gazetted freedom fighters (and eligible heirs/war-wounded recipients) listed in the Ministry of Liberation War Affairs **MIS portal** receive monthly honorarium via G2P bank transfer, plus festival bonus and priority healthcare support.
+
+## TCB Family Card, VWB/VGD, VGF & OMS (টিসিবি ফ্যামিলি কার্ড ও খাদ্য সহায়তা)
+- **TCB Family Card:** Provides subsidized essential commodities (oil, lentils, sugar, rice) to low-income households listed by local Ward/Union committees (`https://tcb.gov.bd`).
+- **VWB (Vulnerable Women Benefit / formerly VGD), VGF & OMS:** Monthly food grain/nutrition or subsidized open-market rice/flour distribution for vulnerable families; check local Union Parishad / Upazila Nirbahi Officer (UNO) office or call **`333`**.

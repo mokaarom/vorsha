@@ -1,0 +1,34 @@
+TITLE: Master Directory of Official Bangladesh Government Portals & UDC Services (সরকারি ওয়েব পোর্টাল ও ইউনিয়ন ডিজিটাল সেন্টার)
+CATEGORY: Tier 5 - Digital Government Directory
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bangladesh.gov.bd | https://mygov.bd
+KEYWORDS: official portal, সরকারি ওয়েবসাইট, bangladesh.gov.bd, mygov, ekSheba, ekPay, UDC, ইউনিয়ন ডিজিটাল সেন্টার, bdlaws, GRS, অভিযোগ প্রতিকার, Bangladesh Post, e-Post, EMS, ডাক বিভাগ
+
+## Core Citizen Service Gateways
+- **Bangladesh National Portal:** `https://bangladesh.gov.bd`
+- **myGov (Unified Citizen Services):** `https://mygov.bd`
+- **Grievance Redress System (GRS — File Official Complaints Against Public Offices):** `https://grs.gov.bd`
+- **Laws of Bangladesh (Full Official Acts & Ordinances):** `https://bdlaws.minlaw.gov.bd`
+- **National Call Center:** `333` | **Emergency:** `999`
+
+## Identity, Travel, Civil Registry & Police
+- **NID Portal:** `https://services.nidw.gov.bd` (Hotline `105`)
+- **e-Passport Portal:** `https://www.epassport.gov.bd` | **Immigration/Visa:** `https://dip.gov.bd`
+- **Birth & Death Registration (BDRIS):** `https://bdris.gov.bd`
+- **Online GD:** `https://gd.police.gov.bd` | **Police Clearance:** `https://pcc.police.gov.bd`
+
+## Land, Tax, Business, Transport & Overseas
+- **Land Portal (Mutation / Khatian / Khajna):** `https://land.gov.bd` (Hotline `16122`)
+- **BRTA Service Portal:** `https://bsp.brta.gov.bd`
+- **NBR / e-TIN / e-Return:** `https://nbr.gov.bd` | `https://etaxnbr.gov.bd`
+- **RJSC Company Registration:** `https://app.roc.gov.bd`
+- **CCI&E (IRC/ERC):** `https://ccie.gov.bd` | **BIDA OSS:** `https://bida.gov.bd`
+- **BMET / Overseas Workers:** `https://bmet.gov.bd` (Hotline `16135`) | **BOESL:** `https://boesl.gov.bd`
+- **DNCRP Consumer Complaints:** `https://dncrp.gov.bd` (Hotline `16121`)
+- **Bangladesh Railway e-Ticket:** `https://eticket.railway.gov.bd` (Hotline `131`)
+- **Legal Aid (NLASO):** `https://www.nlaso.gov.bd` (Hotline `16699`)
+- **ACC (Anti-Corruption):** `https://acc.org.bd` (Hotline `106`)
+
+## Union Digital Centers (UDC) & Bangladesh Post
+- **Union / Pourashava / City Digital Centers (UDC):** One-stop neighborhood kiosks across Bangladesh helping citizens apply online for **Birth/Death certs, NID/e-Passport forms, e-Mutation, Khajna, e-TIN, social safety net allowances, electricity bills, printing, and scanning** for a small prescribed service fee.
+- **Bangladesh Post Office (`https://bdpost.gov.bd`):** Offers domestic/international **Speed Post, EMS, Registered Letters (needed for NI Act §138 legal notices!), Money Orders, Postal Life Insurance, and Post Office Savings accounts**.

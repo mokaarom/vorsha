@@ -1,0 +1,37 @@
+TITLE: NID & e-Passport Advanced Guides — Voter Transfer, Smart Card, NVR, Dual Citizenship & Visa (ভোটার স্থানান্তর, স্মার্ট কার্ড, এনভিআর, দ্বৈত নাগরিকত্ব ও ভিসা)
+CATEGORY: Tier 1 - Identity & Travel Gaps
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://services.nidw.gov.bd | https://www.epassport.gov.bd | https://dip.gov.bd
+KEYWORDS: voter transfer, ভোটার স্থানান্তর, smart card status, স্মার্ট কার্ড, lost NID, এনআইডি হারানো, MRP to e-Passport, NVR, No Visa Required, dual citizenship, দ্বৈত নাগরিকত্ব, Bangladesh visa, ভিসা
+
+## Voter Area Transfer (ভোটার এলাকা পরিবর্তন / স্থানান্তর)
+Purpose: Move your registered voting address from one union/ward/upazila to another.
+Required Documents:
+- Completed **Form-13** (Voter Transfer Form)
+- Copy of NID card
+- Proof of current residence at the new address (utility bill, holding tax receipt, rental agreement, or Councilor/Chairman certificate)
+Where to Apply: Respective Upazila/Thana Election Office (`services.nidw.gov.bd` for status and guidance; hotline `105`).
+
+## Smart NID Card Status & Collection (স্মার্ট এনআইডি কার্ডের অবস্থা ও সংগ্রহ)
+- Check status online at `https://services.nidw.gov.bd` (or via SMS: send `SC <space> NID <space> <NID number>` or `SC <space> F <space> <Form no> <space> D <space> <YYYY-MM-DD>` to **`105`**).
+- Collect your Smart Card from the designated Upazila/Thana Election Office or announced distribution center with your original paper/laminated NID or token slip (biometric iris & fingerprint check required).
+
+## Emergency Lost NID Reissue (হারানো এনআইডি কার্ড জরুরি রি-ইস্যু)
+1. File an **Online GD** (`https://gd.police.gov.bd`) stating your NID number and how it was lost.
+2. Log in to `https://services.nidw.gov.bd` → Reissue section → upload the GD copy.
+3. Pay the prescribed reissue fee via bKash/Nagad/Rocket/Sonali Pay/bank (urgent delivery fee is higher than regular).
+4. Download the online PDF copy once approved or collect the printed card.
+
+## MRP to e-Passport Renewal & Lost Passport Abroad (এমআরপি থেকে ই-পাসপোর্ট ও বিদেশে পাসপোর্ট হারানো)
+- **MRP to e-Passport:** Apply online at `https://www.epassport.gov.bd` as a reissue/renewal, keep your existing MRP and NID/BRC, and attend the Regional Passport Office (RPO) for biometrics.
+- **Minors (Under 18):** Requires 17-digit online Birth Registration Certificate (BRC) and parents' NID copies; applicants under 6 generally need 3R lab-printed photos.
+- **Lost Passport Abroad:** Report immediately to local police to obtain a police report, then contact the nearest **Bangladesh Embassy/High Commission/Consulate** with copies of the lost passport, NID/BRC, and visa to apply for a reissue or Travel Permit.
+
+## No Visa Required (NVR) & Dual Citizenship (এনভিআর ও দ্বৈত নাগরিকত্ব)
+- **NVR Seal:** Foreign citizens of Bangladeshi origin (and their spouse/children) can apply for a **No Visa Required** endorsement through Bangladesh Missions abroad or the Department of Immigration & Passports (`https://dip.gov.bd`). Allows multiple entries without separate visas for the passport's validity.
+- **Dual Citizenship Certificate (DCC):** Bangladeshi citizens holding nationality of approved countries may apply to the Ministry of Home Affairs (Security Services Division) for a Dual Citizenship Certificate (required documentation includes Bangladeshi passport/NID, foreign passport/naturalization certificate, and prescribed fee).
+
+## Foreign Nationals — Bangladesh Visa Basics (বিদেশি নাগরিকদের ভিসা)
+- Main categories include Tourist, Business, Investor, Employment (with BIDA/work permit), Student, Journalist, Research, and Medical visas.
+- Visa-on-Arrival (VoA) is available at major airports/land ports only for eligible nationalities and purposes (typically up to 30 days) with return ticket, hotel booking/invitation, and USD equivalent funds.
+- Visa extensions and registrations are processed via `https://dip.gov.bd` (Special Branch/Immigration compliance applies).

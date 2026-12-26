@@ -67,7 +67,9 @@ _BANGLA_RE = re.compile(r"[\u0980-\u09FF]")
 _STOP_WORDS = {
     "the", "is", "are", "was", "were", "a", "an", "in", "on", "of", "to", "for", "and", "or",
     "how", "what", "do", "does", "can", "i", "my", "me", "please", "with", "about",
+    "apply", "application", "process", "procedure", "guide", "bangladesh", "need", "required",
     "কি", "কী", "করে", "হবে", "লাগবে", "জন্য", "এর", "ও", "এবং", "আমার", "আমি", "দাও", "বলো", "দিন",
+    "আবেদন", "প্রক্রিয়া", "প্রক্রিয়া", "পদ্ধতি", "নিয়ম", "নিয়ম", "কাগজ", "কাগজপত্র",
 }
 
 
@@ -75,8 +77,16 @@ def has_bangla(text: str) -> bool:
     return bool(_BANGLA_RE.search(text))
 
 
+_BN_NUKTA_FOLD = str.maketrans({
+    "\u09df": "\u09af\u09bc",  # য় -> য়
+    "\u09dc": "\u09a1\u09bc",  # ড় -> ড়
+    "\u09dd": "\u09a2\u09bc",  # ঢ় -> ঢ়
+})
+
+
 def normalize_text(text: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text or "")).strip()
+    text = unicodedata.normalize("NFC", text or "").translate(_BN_NUKTA_FOLD)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 _BN_TERM_MAP: list[tuple[re.Pattern[str], str]] = [
@@ -209,6 +219,16 @@ def _get_embed_model(model_name: str):
     return _embed_model
 
 
+def _tok_match(tok: str, text: str) -> bool:
+    if tok in text:
+        return True
+    if len(tok) >= 4:
+        for suf in ("ের", "তে", "কে", "র", "ে", "য়", "য়"):
+            if tok.endswith(suf) and len(tok) - len(suf) >= 3 and tok[: -len(suf)] in text:
+                return True
+    return False
+
+
 def _lexical_scores(query: str, rows: list[dict[str, Any]]) -> np.ndarray:
     scores = np.zeros(len(rows), dtype=np.float32)
     q_norm = normalize_text(query).lower()
@@ -242,16 +262,19 @@ def _lexical_scores(query: str, rows: list[dict[str, Any]]) -> np.ndarray:
 
     max_fts = max(fts_hits.values()) if fts_hits else 1.0
     bigrams = [f"{raw_tokens[i]} {raw_tokens[i + 1]}" for i in range(len(raw_tokens) - 1)]
-    has_new_intent = any(t in q_norm for t in ("নতুন", "আবেদন", "new", "apply"))
+    has_new_intent = any(t in q_norm for t in ("নতুন", "new"))
     has_corr_intent = any(t in q_norm for t in ("সংশোধন", "রি ইস্যু", "রি-ইস্যু", "হারানো", "পরিবর্তন", "correct", "reissue", "lost"))
 
     for idx, row in enumerate(rows):
-        title_lower = row["title"].lower()
-        haystack = f"{title_lower} {row['section'].lower()} {row['content'].lower()}"
-        overlap = sum(1 for tok in raw_tokens if tok in haystack) / max(1, len(raw_tokens))
-        title_hits = sum(1 for tok in raw_tokens if tok in title_lower)
-        title_boost = 0.36 * (title_hits / max(1, len(raw_tokens)))
-        if any(bg in title_lower for bg in bigrams):
+        title_lower = normalize_text(row["title"]).lower()
+        section_lower = normalize_text(row["section"]).lower()
+        haystack = f"{title_lower} {section_lower} {normalize_text(row['content']).lower()}"
+        overlap = sum(1 for tok in raw_tokens if _tok_match(tok, haystack)) / max(1, len(raw_tokens))
+        title_hits = sum(1 for tok in raw_tokens if _tok_match(tok, title_lower))
+        section_hits = sum(1 for tok in raw_tokens if _tok_match(tok, section_lower))
+        title_boost = 0.34 * (title_hits / max(1, len(raw_tokens)))
+        section_boost = 0.22 * (section_hits / max(1, len(raw_tokens)))
+        if any(bg in title_lower for bg in bigrams) or any(bg in section_lower for bg in bigrams):
             title_boost += 0.10
 
         intent_adj = 0.0
@@ -269,7 +292,7 @@ def _lexical_scores(query: str, rows: list[dict[str, Any]]) -> np.ndarray:
                 intent_adj -= 0.14
 
         fts_norm = fts_hits.get(row["id"], 0.0) / max_fts if max_fts > 0 else 0.0
-        raw_score = 0.35 * overlap + 0.30 * fts_norm + title_boost + intent_adj
+        raw_score = 0.35 * overlap + 0.25 * fts_norm + title_boost + section_boost + intent_adj
         scores[idx] = max(0.0, min(1.0, raw_score))
     return scores
 
@@ -410,10 +433,23 @@ def health():
     }
 
 
+_GREETING_RE = re.compile(
+    r"^(?:hi|hello|hey|yo|salam|salaam|assalamu\s*alaikum|assalamualaikum|good\s+(?:morning|afternoon|evening)|thanks|thank\s+you|bye|হ্যালো|হাই|সালাম|আসসালামু\s*আলাইকুম|নমস্কার|কেমন\s*আছেন|ধন্যবাদ|শুভ\s*(?:সকাল|দুপুর|সন্ধ্যা))[\s!?.।,]*$",
+    re.I,
+)
+
+
+def is_pure_greeting(text: str) -> bool:
+    t = normalize_text(text)
+    if not t or len(t.split()) > 5:
+        return False
+    return bool(_GREETING_RE.match(t))
+
+
 @app.post("/rag")
 def rag_search(req: RagRequest):
     query = normalize_text(req.query)
-    if not query:
+    if not query or is_pure_greeting(query):
         return {"sources": []}
 
     rag = _load_rag_index()
@@ -443,7 +479,7 @@ def rag_search(req: RagRequest):
     sources = []
     for idx in top_indices:
         score = float(combined[idx])
-        if score <= 0.05:
+        if score < 0.28:
             continue
         r = rows[int(idx)]
         sources.append(

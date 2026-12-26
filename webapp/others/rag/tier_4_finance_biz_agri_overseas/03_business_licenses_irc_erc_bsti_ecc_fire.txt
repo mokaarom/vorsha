@@ -1,0 +1,29 @@
+TITLE: Business Licenses — IRC/ERC, BSTI, DoE ECC, Fire Service, BFSA, Drug License, DPDT & BIDA (ব্যবসায়িক লাইসেন্স ও অনুমোদন)
+CATEGORY: Tier 4 - Business Compliance
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://ccie.gov.bd | https://bsti.gov.bd | https://doe.gov.bd | https://bida.gov.bd | https://dpdt.gov.bd
+KEYWORDS: IRC, ERC, import export license, আমদানি রপ্তানি লাইসেন্স, CCI&E, BSTI, বিএসটিআই, ECC, Fire license, ফায়ার লাইসেন্স, BFSA, food license, drug license, pharmacy license, DPDT, trademark, patent, BIDA, OSS, NGO Affairs Bureau
+
+## Import & Export Registration Certificate (`IRC` / `ERC`)
+- Issued by the **Office of the Chief Controller of Imports and Exports (CCI&E)** via online portal (`https://ccie.gov.bd`).
+- Required **before** opening commercial Letters of Credit (L/C) for importing or exporting goods.
+- Typical documents: **Trade License**, **e-TIN & PSR**, **Chamber of Commerce / Trade Association membership**, **Bank Solvency Certificate**, NID/photo of proprietor or directors, and RJSC incorporation docs (for limited companies).
+
+## BSTI Product Certification (`bsti.gov.bd`)
+- **Mandatory CM License** before manufacturing, importing, or selling regulated products (bottled water, cement, edible oil, flour, biscuits, cosmetics, electrical cables/bulbs, helmets, etc.).
+- Apply via `https://bsti.gov.bd` with factory details, lab test samples, trade license, and brand details.
+
+## Environmental (`ECC`), Fire & Safe Food Compliance
+- **Environmental Clearance Certificate (`DoE` — `https://doe.gov.bd`):** Required for factories, brick kilns, hospitals, fuel pumps, and industrial projects (classified into Green, Yellow/Amber, Orange, Red).
+- **Fire Service License (`fireservice.gov.bd`):** Mandatory for warehouses, factories, shopping malls, high-rises, restaurants using bulk cylinders, and fuel/chemical storage (site inspection + fire extinguishers/exits compliance).
+- **Food Safety & Restaurant Compliance (`BFSA` — `https://bfsa.gov.bd`):** Food businesses, bakeries, caterers, and cloud kitchens must follow hygiene, ingredient safety, and labeling rules.
+
+## Pharmacy / Drug License (`DGDA`)
+- Administered by the **Directorate General of Drug Administration** (`https://dgda.gov.bd`).
+- Retail pharmacy requires a registered **pharmacist certificate** (A/B/C grade from Pharmacy Council), approved shop lease/floor area, trade license, NID, and fee challan.
+
+## Intellectual Property (`DPDT`) & Investment (`BIDA` / `NGOAB`)
+- **Trademark, Patent & Industrial Design:** Register brand names, logos, and inventions at `https://dpdt.gov.bd`.
+- **Copyright (Software, Media, Books):** Register at `https://copyrightoffice.gov.bd`.
+- **BIDA One-Stop Service (OSS):** Foreign investors, work permits, branch/liaison offices, and industrial registration via `https://bida.gov.bd`.
+- **NGO Registration:** Local/foreign NGOs receiving **foreign donations** must register with the **NGO Affairs Bureau** (`https://ngoab.gov.bd`) under the Foreign Donations (Voluntary Activities) Regulation Act.

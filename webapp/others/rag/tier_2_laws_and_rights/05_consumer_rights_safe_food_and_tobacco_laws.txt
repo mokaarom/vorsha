@@ -1,0 +1,36 @@
+TITLE: Consumer Rights Protection Act 2009, Safe Food Act 2013 & Tobacco Control Law (ভোক্তা অধিকার সংরক্ষণ আইন, নিরাপদ খাদ্য আইন ও তামাক নিয়ন্ত্রণ আইন)
+CATEGORY: Tier 2 - Consumer & Public Health Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dncrp.gov.bd | https://bfsa.gov.bd | https://bdlaws.minlaw.gov.bd
+KEYWORDS: consumer rights, ভোক্তা অধিকার, DNCRP, 16121, 25 percent reward, ২৫ শতাংশ পুরস্কার, expired food, মেয়াদোত্তীর্ণ, overpricing, বেশি দাম, adulteration, ভেজাল, e-commerce scam, Safe Food Act 2013, নিরাপদ খাদ্য আইন, BFSA, smoking public place, ধূমপান
+
+## Consumers' Right Protection Act, 2009 (ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯)
+Enforced by the **Directorate of National Consumer Rights Protection (DNCRP)** (`https://dncrp.gov.bd`, hotline **`16121`**).
+
+## Common Consumer Violations Covered
+- Charging **higher than MRP** (maximum retail price) or failing to display price lists
+- Selling **expired, adulterated, fake, or counterfeit** food, medicine, or goods
+- Short **weights or measurements** (tampered scales, missing fuel quantity)
+- **E-commerce / online shopping fraud** (non-delivery after payment, sending wrong/fake items, fake discount ads)
+- Misleading/false advertising or refusing promised service/warranty
+- Unhygienic restaurant/food preparation or mixing harmful chemicals into food
+
+## How to File a DNCRP Complaint (অভিযোগ করার নিয়ম)
+1. **Deadline:** File within **30 days** of the incident/purchase.
+2. **Evidence:** Keep the **cash memo/invoice, digital payment screenshot, product photo (showing batch/expiry/MRP), packaging, or delivery slip**.
+3. **Submission Channels:**
+   - Call **`16121`** (DNCRP hotline)
+   - Online complaint portal/app via **`https://dncrp.gov.bd`** (or email `dncrp@dncrp.gov.bd` / district DNCRP office)
+   - Include your name, address, phone, shop/seller name & address, date, and brief description.
+4. **25% Fine Reward (Section 76):** When a consumer complaint is proven and an administrative fine is collected from the offender, **25% of the fine realized is awarded to the complainant**!
+
+## Safe Food Act, 2013 (নিরাপদ খাদ্য আইন, ২০১৩)
+Enforced by the **Bangladesh Food Safety Authority (BFSA)** (`https://bfsa.gov.bd`).
+- Prohibits manufacturing, storing, transporting, or selling adulterated, contaminated, misbranded, expired, or chemically harmful food (e.g., formalin, toxic dyes, industrial salts).
+- Restaurants, bakeries, food processors, and online cloud kitchens must maintain hygiene standards and food-safety compliance.
+- Mobile courts and Food Safety Courts can impose heavy fines, product destruction, sealing of premises, and imprisonment.
+
+## Smoking and Tobacco Products Usage (Control) Act
+- Prohibits smoking in **public places and public transport** (hospitals, schools, offices, restaurants/enclosed areas, buses, trains, launches).
+- Requires **50% graphic health warnings** on tobacco packaging.
+- Bans tobacco advertising, sponsorship, and sales to **minors under 18**.

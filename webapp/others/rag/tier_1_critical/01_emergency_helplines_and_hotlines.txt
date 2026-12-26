@@ -1,0 +1,57 @@
+TITLE: National Emergency Helplines & Official Hotlines (জাতীয় জরুরি হেল্পলাইন ও সরকারি কল সেন্টার)
+CATEGORY: Tier 1 - Critical Emergency
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bangladesh.gov.bd | https://land.gov.bd
+KEYWORDS: emergency, helpline, hotline, police, fire, ambulance, 999, 333, 109, 1098, 106, 105, 102, 16121, 16122, 16123, 16263, 16699, 16430, 16135, 16236, 1090, 16999, 16116, 16120, 16162, 16496, জরুরি সেবা, হেল্পলাইন, পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স, অভিযোগ
+
+## National Emergency Service — 999 (জাতীয় জরুরি সেবা ৯৯৯)
+Covers: Immediate emergency response for **Police**, **Fire Service**, and **Ambulance** anywhere in Bangladesh.
+How to use: Dial `999` (toll-free, 24/7 from any mobile or landline).
+When to call: Violent crime in progress, road accident, fire, drowning, medical emergency, active threat, or kidnapping.
+Tips: Speak calmly, state your district, upazila/thana, landmark, and exact type of emergency.
+Official Portal: https://bangladesh.gov.bd
+
+## Government Information & Citizen Service — 333 (সরকারি তথ্য ও সেবা ৩৩৩)
+Covers: Official government service information, social problem reporting, local administration assistance, land/NID/passport guidance, and civic grievances.
+How to use: Dial `333` (24/7).
+When to call: When you need information on government offices, reporting child marriage/food adulteration/social hazards, or reaching Upazila/District administration.
+
+## Women & Children Violence Prevention — 109 (নারী ও শিশু নির্যাতন প্রতিরোধ হেল্পলাইন ১০৯)
+Covers: Domestic violence, sexual harassment, stalking, eve-teasing, acid violence, dowry abuse, and child marriage prevention.
+How to use: Dial `109` (toll-free, 24/7).
+Also provides legal, medical, psychological, and shelter referrals via One-Stop Crisis Centers (OCC).
+
+## Child Helpline — 1098 (শিশু হেল্পলাইন ১০৯৮)
+Covers: Protection, rescue, counseling, and shelter referral for children under 18 facing abuse, neglect, trafficking, child labour, or running away.
+How to use: Dial `1098` (toll-free, 24/7).
+
+## Anti-Corruption Commission (ACC) — 106 (দুদক হেল্পলাইন ১০৬)
+Covers: Reporting bribery, embezzlement, misuse of public power, and corruption in government offices (anonymous reporting supported).
+How to use: Dial `106` (toll-free, office hours).
+
+## National Legal Aid Services (NLASO) — 16699 (সরকারি আইনি সহায়তা ১৬৬৯৯)
+Covers: **Free government legal advice and court lawyer appointment** for financially disadvantaged citizens, women, children, workers, and detainees.
+How to use: Dial `16699` (updated official shortcode listed on bangladesh.gov.bd; older publications may reference `16430`).
+
+## Health, Disaster & Agriculture Hotlines (স্বাস্থ্য, দুর্যোগ ও কৃষি হেল্পলাইন)
+- **Shastho Batayon (Health Advice & Doctor Consultation):** `16263` (24/7)
+- **Disaster Early Warning (Cyclone/Flood Weather Advisory):** `1090`
+- **Fire Service & Civil Defence Control Room:** `102` (or HQ `02-223355555`; also reachable via `999`)
+- **Krishi Call Centre (Agriculture, Crop & Farmer Advice):** `16123`
+
+## Identity, Land, Consumer, Overseas & Banking Hotlines (পরিচয়পত্র, ভূমি, ভোক্তা, প্রবাসী ও ব্যাংকিং)
+- **NID Card Helpline (Election Commission):** `105`
+- **Land Ministry Helpline (Mutation/Khatian/Khajna):** `16122` (https://land.gov.bd)
+- **Consumer Rights Protection (DNCRP):** `16121`
+- **Probashi / Expatriate Welfare Helpline:** `16135` (from abroad: `+8809610102030`)
+- **Bangladesh Bank Customer Interest Protection Centre:** `16236`
+
+## Utility & MFS Helplines (বিদ্যুৎ, গ্যাস, পানি ও এমএফএস)
+- **General Electricity Complaint / Info:** `16999`
+- **DPDC (Dhaka Power):** `16116`
+- **DESCO (Dhaka Electric Supply):** `16120`
+- **Dhaka WASA (Water & Sewerage):** `16162` (Chattogram WASA: `16163`)
+- **Titas Gas Emergency & Support:** `16496`
+- **Nagad MFS Dispute/Support:** `16167`
+- **bKash Support:** `16247`
+- **Rocket (DBBL) Support:** `16216`

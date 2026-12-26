@@ -1,0 +1,44 @@
+TITLE: CrPC 1898, CPC 1908, Evidence Act, Limitation Act, Specific Relief & Legal Aid (ফৌজদারি ও দেওয়ানি কার্যবিধি, সাক্ষ্য আইন, তামাদি আইন ও সরকারি আইনি সহায়তা)
+CATEGORY: Tier 2 - Procedural Laws & Courts
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://www.nlaso.gov.bd
+KEYWORDS: CrPC, CPC, court hierarchy, আদালত, সুপ্রিম কোর্ট, হাইকোর্ট, magistrate, sessions court, Evidence Act, সাক্ষ্য আইন, digital evidence, Specific Relief Act, injunction, নিষেধাজ্ঞা, Limitation Act, তামাদি আইন, Legal Aid, NLASO, 16699, বিনামূল্যে আইনি সহায়তা, ADR, mediation
+
+## Bangladesh Court Hierarchy (বাংলাদেশের আদালত কাঠামো)
+1. **Supreme Court of Bangladesh (বাংলাদেশ সুপ্রিম কোর্ট):**
+   - **Appellate Division (আপিল বিভাগ):** Final court of appeal.
+   - **High Court Division (হাইকোর্ট বিভাগ):** Writ jurisdiction (Article 102 — enforcing fundamental rights), admiralty/company matters, appeals, revisions, and anticipatory bail.
+2. **Subordinate Criminal Courts:** Court of Session (Sessions Judge / Additional / Joint Sessions Judge) and Magistrate Courts (Chief Judicial/Metropolitan Magistrate, Judicial/Metropolitan Magistrates).
+3. **Subordinate Civil Courts:** District Judge → Additional District Judge → Joint District Judge → Senior Assistant Judge → Assistant Judge.
+4. **Special Courts & Tribunals:** Women & Children Repression Prevention Tribunals, Cyber Tribunals, Labour Courts, Administrative Tribunals, Artha Rin Adalat (Money Loan Courts), Family Courts, Land Survey Tribunals, Speed Trial Tribunals.
+
+## Key CrPC 1898 Citizen Provisions (ফৌজদারি কার্যবিধি ১৮৯৮)
+- **Section 154 (FIR):** Mandatory recording of cognizable crime information at Thana.
+- **Section 54 (Arrest Without Warrant):** Police powers bounded by strict identification, memo, family notification, and 24-hour production rule.
+- **Section 164 (Confession / Statement):** Judicial statement recorded only voluntarily by a Magistrate; no police-extracted confession is admissible as evidence.
+- **Section 167 (Remand):** Detention beyond 24 hours requires Magistrate authorization (maximum 15 days total police custody during investigation).
+- **Section 173 (Police Report):** Charge sheet (prosecution) or Final Report (insufficient evidence); complainant may file a **Naraji (না-রাজি)** objection petition if dissatisfied.
+- **Sections 496–498 (Bail):** Regular bail for bailable/non-bailable offences and anticipatory bail before High Court / Sessions Court.
+
+## Civil Procedure (CPC 1908) & Alternative Dispute Resolution (দেওয়ানি কার্যবিধি ও মধ্যস্থতা)
+- Governs civil suits (land ownership, contracts, debt recovery, injunctions, family/partition disputes).
+- **Stages:** Plaint filing → Summons → Written Statement → **Mandatory ADR / Mediation** (encouraged to settle faster and cheaper) → Framing of Issues → Witness Evidence → Arguments → Judgment & Decree → Execution / Appeal.
+- **Temporary Injunction (Order 39):** Court order to preserve property status quo and prevent unlawful eviction/demolition/sale while the suit is pending.
+
+## Evidence Act 1872 & Electronic/Digital Evidence (সাক্ষ্য আইন ১৮৭২)
+- Governs admissibility of oral, documentary, and **electronic/digital evidence** (updated by amendment to recognize screenshots, CCTV footage, emails, audio/video files, call detail records, and device forensic exports subject to authenticity/chain of custody).
+- **Burden of Proof:** Generally lies on the person who asserts a fact (in criminal trials, the prosecution must prove guilt **beyond reasonable doubt**).
+- **Dying Declaration:** Statement by a dying person regarding the cause/circumstances of death is admissible even without cross-examination.
+
+## Specific Relief Act 1877 & Limitation Act 1908 (সুনির্দিষ্ট প্রতিকার ও তামাদি আইন)
+- **Specific Relief Act 1877:** Provides remedies including **recovery of possession** (e.g., wrongful dispossession from land under §9 within **6 months**), specific performance of contracts, cancellation/rectification of forged deeds, **declaration of title** (§42), and permanent/mandatory injunctions.
+- **Limitation Act 1908 (তামাদি আইন):** Sets strict time limits to file suits and appeals (missing the deadline bars the remedy!). Common examples:
+  - Recovery of possession after dispossession (§9 SRA): **6 months**
+  - Money lent / breach of contract: **3 years**
+  - Suit to cancel/set aside a forged deed: **3 years** from knowledge
+  - Possession based on title / adverse possession rules: **12 years** (private) / much longer against government property.
+
+## Free Government Legal Aid (Legal Aid Services Act 2000 — NLASO)
+- **Who Qualifies:** Financially insolvent citizens (annual income threshold set by law), destitute women, acid-attack/trafficking victims, orphans, persons with disabilities, factory workers, indigenous/marginalized groups, and indigent prisoners.
+- **Services Provided:** Free legal consultation, court fees, lawyer appointment for civil/criminal/family cases, and District Legal Aid Office **pre-case mediation**.
+- **Contact:** Helpline **`16699`** (legacy alias `16430`), District Legal Aid Office (inside every District Judge Court compound), or `https://www.nlaso.gov.bd`.

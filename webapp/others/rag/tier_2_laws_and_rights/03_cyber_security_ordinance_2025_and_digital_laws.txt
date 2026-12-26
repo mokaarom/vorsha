@@ -1,0 +1,31 @@
+TITLE: Cyber Security Ordinance 2025 & Digital Crime Laws (সাইবার নিরাপত্তা অধ্যাদেশ ২০২৫ ও ডিজিটাল অপরাধ আইন)
+CATEGORY: Tier 2 - Cyber & Digital Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://gd.police.gov.bd
+KEYWORDS: Cyber Security Ordinance 2025, সাইবার নিরাপত্তা অধ্যাদেশ ২০২৫, Cyber Security Act 2023 repealed, Digital Security Act, DSA, hacking, হ্যাকিং, deepfake, ডিপফেক, blackmail, ব্ল্যাকমেইল, identity theft, online gambling, অনলাইন জুয়া, pornography, পর্নোগ্রাফি নিয়ন্ত্রণ আইন, online fraud, cyber tribunal
+
+## Legal Status Update (২০২৫ সালের হালনাগাদ)
+- Bangladesh enacted the **Cyber Security Ordinance, 2025** (effective May 2025), formally **repealing and replacing** the **Cyber Security Act, 2023 (CSA)** (which had previously replaced the Digital Security Act, 2018).
+- The 2025 reform removes or narrows several overbroad speech provisions criticized under the DSA/CSA and refocuses enforcement on technical cybercrimes, digital fraud, critical infrastructure protection, and emerging AI/deepfake threats.
+
+## Core Offences Covered Under Cyber Security Ordinance 2025
+- **Unauthorized Access / Hacking:** Illegally breaking into computer systems, accounts, databases, or networks, or stealing/altering data.
+- **Critical Information Infrastructure (CII) Attacks:** Targeting banking, telecom, power, government portals, or national registries.
+- **Cyber Terrorism & Disruption:** Sabotaging digital networks or causing severe service outages.
+- **Digital / Electronic Transaction Fraud:** Phishing, OTP scams, unauthorized bank/MFS transfers, card cloning, and fake e-commerce portals.
+- **Identity Theft & Impersonation:** Creating fake accounts using another person's identity, NID, or photos to deceive or extort.
+- **AI / Deepfake Blackmail & Non-Consensual Content:** Manipulating images, audio, or video (including deepfakes) for harassment, extortion, or blackmail.
+- **Online Gambling & Illegal Betting Apps:** Promoting or operating unauthorized online betting/gambling platforms.
+
+## Related Digital Laws
+- **Pornography Control Act, 2012 (পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২):** Criminalizes recording, storing, publishing, distributing, or threatening to share intimate images/videos without consent (blackmail / "revenge porn"), as well as child pornography (severe imprisonment and heavy fines).
+- **Information and Communication Technology (ICT) Act, 2006:** Remaining non-repealed provisions cover digital signatures, electronic records validity, and certifying authorities (Controller of Certifying Authorities — CCA).
+
+## Victim Action Checklist (সাইবার অপরাধের শিকার হলে করণীয়)
+1. **Preserve Evidence:** Take clear screenshots showing full **URLs, profile IDs, phone numbers, dates/times, and chat threads**. Never delete original messages or transaction SMS.
+2. **Secure Accounts:** Immediately change passwords, enable 2FA, revoke unknown logged-in devices, and alert your bank/MFS provider (`16247` bKash, `16167` Nagad, `16216` Rocket).
+3. **Report Promptly:**
+   - File an online **GD** at `https://gd.police.gov.bd` or FIR at your local Police Station.
+   - Report to **CID Cyber Police Centre** or Dhaka **CTTC Cyber Crime Investigation Division**.
+   - Women/children facing online harassment or blackmail can call **`109`** (24/7) or **`999`**.
+4. **Extra-Territorial Scope:** Actions committed outside Bangladesh affecting Bangladeshi systems, citizens, or digital platforms may still attract liability under cyber law frameworks.

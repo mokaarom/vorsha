@@ -1,0 +1,35 @@
+TITLE: Disaster Safety, Cyclone Signals, Flood Alerts & Fire Emergency (দুর্যোগ ব্যবস্থাপনা, ঘূর্ণিঝড় সংকেত, বন্যা ও অগ্নি নিরাপত্তা)
+CATEGORY: Tier 1 - Emergency & Disaster Management
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bmd.gov.bd | https://ffwc.gov.bd | https://fireservice.gov.bd | https://bangladesh.gov.bd
+KEYWORDS: cyclone, ঘূর্ণিঝড়, signal, সংকেত, flood, বন্যা, earthquake, ভূমিকম্প, fire safety, অগ্নি নিরাপত্তা, 1090, 102, 999, shelter, আশ্রয়কেন্দ্র, BMD, FFWC, Disaster Management Act
+
+## Emergency Weather & Disaster Contacts (দুর্যোগ ও আবহাওয়া হেল্পলাইন)
+- **National Emergency (Rescue/Police/Fire/Ambulance):** `999`
+- **Disaster Early Warning Voice Advisory (IVR):** `1090`
+- **Fire Service & Civil Defence Control Room:** `102` (HQ: `02-223355555`)
+- **Bangladesh Meteorological Department (BMD):** `https://bmd.gov.bd`
+- **Flood Forecasting & Warning Centre (FFWC):** `https://ffwc.gov.bd`
+
+## Cyclone Warning Signals for Maritime Ports (সমুদ্রবন্দরের ঘূর্ণিঝড় সংকেত)
+- **Signal 1–3 (Distant/Local Cautionary):** Distant depression/storm forming or squally weather possible; fishing boats should remain close to shore.
+- **Signal 4 (Local Warning):** Storm approaching; vessels should prepare for shelter and avoid deep sea travel.
+- **Signals 5, 6, 7 (Danger Signals):** Moderate-to-severe cyclone likely to cross near/over the port (wind speed roughly 62–88 km/h); move vulnerable families, elderly, children, and livestock to **cyclone shelters**.
+- **Signals 8, 9, 10 (Great Danger Signals):** Severe/super cyclone with very high winds (89+ km/h) and storm surge risk; evacuate immediately following **CPP (Cyclone Preparedness Programme)** volunteers and local administration instructions.
+
+## Flood & Riverbank Safety (বন্যা সতর্কতা ও করণীয়)
+- Track daily river-level forecasts on `https://ffwc.gov.bd` and radio/TV alerts.
+- Keep dry food, safe drinking water, oral saline, water-purification tablets, flashlight, power bank, essential medicines, and copies of **NID/Land/Education documents** sealed in waterproof bags.
+- Turn off main electrical switches before floodwater reaches sockets. Avoid walking or driving through moving floodwater or near fallen power lines.
+
+## Earthquake Safety (ভূমিকম্পে করণীয়)
+- **During shaking:** **Drop, Cover, and Hold On** under a sturdy table or against an interior wall away from glass/heavy shelves. Do **not** use elevators or rush onto narrow staircases.
+- **After shaking:** Check for gas leaks (turn off valve if smelled — Titas emergency `16496`), avoid lighting matches, exit calmly to an open space, and expect aftershocks.
+
+## Fire Emergency & Fire Prevention Act 2003 (অগ্নিকাণ্ডে করণীয় ও আইন)
+- Call `999` or `102` immediately giving street address, floor, landmarks, and whether people are trapped.
+- Use fire extinguishers for small incipient fires only if escape path is behind you. Cut electricity before fighting electrical fires (never throw water on electrical/oil fires).
+- Under the **Fire Prevention and Extinction Act, 2003**, multi-storey commercial/industrial buildings must obtain Fire Service NOC/license, maintain unobstructed exits, fire alarms, hydrants, and extinguishers.
+
+## Disaster Management Act 2012 (দুর্যোগ ব্যবস্থাপনা আইন ২০১২)
+Provides the statutory mandate for national, district, upazila, and union disaster management committees, early-warning dissemination, relief distribution fairness, mandatory evacuation coordination, and penalties for hoarding/misappropriating relief supplies or obstructing rescue operations.

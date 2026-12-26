@@ -1,0 +1,34 @@
+TITLE: Contract, Cheque Bounce (NI Act 138), Companies, Copyright, Trademark, Patent & Arbitration Laws (চুক্তি, চেক ডিজঅনার, কোম্পানি, কপিরাইট, ট্রেডমার্ক, পেটেন্ট ও সালিশ আইন)
+CATEGORY: Tier 2 - Commercial & IP Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://dpdt.gov.bd | https://app.roc.gov.bd
+KEYWORDS: NI Act 138, cheque bounce, cheque dishonour, চেক ডিজঅনার, চেক বাউন্স, 138A, 50% deposit, Contract Act 1872, চুক্তি আইন, Companies Act 1994, কোম্পানি আইন, Copyright Act 2023, কপিরাইট আইন, Trademark Act 2009, ট্রেডমার্ক, Patent Act 2023, পেটেন্ট, Arbitration Act 2001, সালিশ আইন, DPDT
+
+## Negotiable Instruments Act, 1881 — Cheque Dishonour / Bounce (Section 138)
+*(চেক ডিজঅনার মামলা — ধারা ১৩৮ ও ১৩৮ক)*
+One of Bangladesh's most frequently used commercial laws when a cheque bounces for **insufficient funds** or **exceeds bank arrangement**:
+- **Mandatory Legal Procedure (Strict Deadlines!):**
+  1. Present the cheque to the bank within its validity period (**6 months** from cheque date).
+  2. Obtain the bank's official **Cheque Return Memo / Dishonour Slip**.
+  3. Send a written **Legal Demand Notice** (usually by registered post with A/D or newspaper publication if unserved) within **30 days** of receiving the bank return memo.
+  4. Wait **30 days** from the drawer's receipt of notice for payment.
+  5. If unpaid, file a criminal complaint in court within **1 month** after the 30-day payment window expires.
+- **Punishment:** Up to **1 year imprisonment**, or fine up to **3× (three times) the cheque amount**, or both.
+- **Section 138A (Appeal Condition):** To appeal a conviction under §138, the convict must deposit **at least 50% of the dishonoured cheque amount** in the trial court.
+
+## Contract Act, 1872 (চুক্তি আইন, ১৮৭২)
+- A valid contract requires free consent, lawful consideration, lawful object, and competent parties (adults of sound mind, age 18+).
+- Agreements caused by **coercion, fraud, misrepresentation, or undue influence** are voidable.
+- Remedies for breach: compensation/damages for actual foreseeable loss (not remote losses), rescission, or specific performance (under Specific Relief Act 1877).
+
+## Companies Act, 1994 (কোম্পানি আইন, ১৯৯৪)
+- Governs **Private Limited**, **Public Limited**, **One Person Company (OPC)**, Foreign Branch/Liaison Offices, and Societies/Trade Organizations registered with **RJSC** (`https://app.roc.gov.bd`).
+- Requires Memorandum & Articles of Association, directors' NID/TIN, registered office address, annual AGM, audited financial statements, and annual returns filing.
+
+## Intellectual Property Laws (কপিরাইট, ট্রেডমার্ক ও পেটেন্ট)
+- **Copyright Act, 2023 (কপিরাইট আইন, ২০২৩):** Replaces the 2000 Act. Protects **software, digital content, websites, books, music, films, photography, artistic works, and traditional folk culture**. Includes stricter anti-piracy penalties and dispute resolution through the Copyright Board (`https://copyrightoffice.gov.bd`).
+- **Trademarks Act, 2009 (ট্রেডমার্ক আইন, ২০০৯):** Protects business brand names, logos, slogans, and packaging marks via **DPDT** (`https://dpdt.gov.bd`). Registration is initially valid for **7 years** (renewable indefinitely for 10-year terms). Using/counterfeiting a registered mark carries civil & criminal penalties.
+- **Patents Act, 2023 & Industrial Designs Act, 2023:** Modernizes patent protection (inventions, industrial utility, 20-year term) and product design rights administered by DPDT (`https://dpdt.gov.bd`).
+
+## Arbitration Act, 2001 (সালিশ আইন, ২০০১)
+Allows commercial and contractual disputes to be resolved faster outside regular courts through neutral **arbitrators** when parties include an arbitration clause. Arbitral awards are enforceable like civil court decrees.

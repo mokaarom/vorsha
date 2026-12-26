@@ -1,0 +1,20 @@
+TITLE: Agriculture, Krishi Call Center 16123, Subsidies, Fisheries & Livestock (কৃষি, কৃষি কল সেন্টার ১৬১২৩, সার ভর্তুকি, মৎস্য ও প্রাণিসম্পদ)
+CATEGORY: Tier 4 - Agriculture & Rural Services
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dae.gov.bd | https://dls.gov.bd | https://fisheries.gov.bd
+KEYWORDS: agriculture, কৃষি, Krishi Call Center, 16123, DAE, farmer card, কৃষক কার্ড, fertilizer subsidy, সার, crop disease, ফসলের রোগ, livestock, প্রাণিসম্পদ, DLS, cattle vaccination, fisheries, মৎস্য অধিদপ্তর, Krishi Bank, agricultural loan
+
+## Krishi Call Centre (`16123`)
+- Dial **`16123`** to consult government agricultural, fisheries, and livestock specialists on **crop diseases, pest control, seed selection, irrigation, fertilizer dosage, weather planning, pond fish farming, and cattle/poultry health**.
+- In-person advice is free at your Union's **Sub-Assistant Agriculture Officer (SAAO)** and Upazila Agriculture Office (`https://dae.gov.bd`).
+
+## Farmer Card (Krishi Upokoron Sahayata Card) & Subsidies
+- Obtain a **Farmer Card** through your Upazila Agriculture Office using NID and land/cultivation proof (sharecroppers/tenant farmers may also be verified by SAAO/local committee).
+- Enables subsidized **fertilizer, seeds, diesel/irrigation support**, 10-Tk farmer bank accounts, and priority access to **agricultural machinery subsidies** (combine harvesters, reapers, sprayers).
+
+## Fisheries (`DoF`) & Livestock (`DLS`) Services
+- **Department of Fisheries (`https://fisheries.gov.bd`):** Hatchery/nursery advice, water-quality testing, pond culture training, fisher ID card (*Jele Card*), and seasonal hilsa-ban relief support.
+- **Department of Livestock Services (`https://dls.gov.bd`):** Low-cost/free **animal vaccinations** (FMD, Anthrax, PPR, poultry vaccines), artificial insemination, veterinary treatment at Upazila Livestock Hospitals, and dairy/poultry farm training/registration.
+
+## Agricultural Credit & Loans
+- **Bangladesh Krishi Bank (BKB)**, **RAKUB**, and scheduled banks provide seasonal crop loans at concessional government-mandated interest rates with minimal collateral for verified farmers (carry NID, Farmer Card, and cultivation/khatian proof).

@@ -1,0 +1,42 @@
+TITLE: Women, Children, Dowry, Child Marriage & Family Laws (নারী ও শিশু নির্যাতন, পারিবারিক সহিংসতা, যৌতুক, বাল্যবিবাহ ও পারিবারিক আইন)
+CATEGORY: Tier 2 - Family & Protection Laws
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd
+KEYWORDS: Nari o Shishu, নারী ও শিশু নির্যাতন দমন আইন, 2025 amendment, domestic violence, পারিবারিক সহিংসতা, dowry, যৌতুক নিরোধ আইন, 2018, child marriage, বাল্যবিবাহ নিরোধ আইন, 2017, 18, 21, rape, sexual harassment, OCC, One-Stop Crisis Center, Muslim Family Laws, talaq, তালাক, denmohor, দেনমোহর, maintenance, খোরপোষ, Hindu marriage, Christian marriage, guardianship, অভিভাবকত্ব
+
+## Women & Children Repression Prevention Act, 2000 (amended 2020, 2025/2026)
+*(নারী ও শিশু নির্যাতন দমন আইন, ২০০০)*
+- Covers severe offences against women and children: rape & gang rape, acid/corrosive substance attacks, dowry-related death/grievous hurt, sexual assault/harassment, kidnapping, trafficking, and mutilation for begging.
+- **Recent 2025/2026 Amendment Highlights:**
+  - Expands and clarifies definitions of **sexual harassment** and strengthens victim/witness protection and digital evidence handling.
+  - Provides for dedicated **Child Rape Suppression Tribunals** across districts and metropolitan areas.
+  - Compresses key procedural and appeal timelines (e.g., appeal window shortened from 60 to 30 days in specified provisions) to accelerate justice.
+- **Penalties:** Life imprisonment or death penalty for rape/gang rape/rape causing death/dowry death; severe rigorous imprisonment and heavy fines for assault, abduction, and acid crimes.
+- **Emergency Support:** Call **`109`** (24/7 toll-free) or **`999`**; medical, forensic, police, counseling & legal support is provided together at **One-Stop Crisis Centers (OCC)** inside major medical college hospitals.
+
+## Domestic Violence (Prevention and Protection) Act, 2010
+*(পারিবারিক সহিংসতা প্রতিরোধ ও সুরক্ষা আইন, ২০১০)*
+- Protects women and children against **physical, psychological, sexual, and economic abuse** within a family relationship (including denial of food, money, shelter, or education).
+- Courts (Judicial Magistrate) can issue **Protection Orders**, **Residence Orders** (barring abuser from evicting victim), **Custody Orders**, and **Compensation Orders** rapidly.
+
+## Dowry Prohibition Act, 2018 (যৌতুক নিরোধ আইন, ২০১৮)
+- Replaces the 1980 Ordinance.
+- **Demanding, giving, or taking dowry** (or agreeing to do so) at, before, or after marriage is a criminal offence punishable by **1 to 5 years imprisonment**, or fine up to Tk 50,000, or both.
+- Making a false/malicious dowry case to harass someone is also punishable (up to 5 years and/or fine).
+- If dowry demands cause hurt or death, the stricter **Women and Children Repression Prevention Act, 2000** applies.
+
+## Child Marriage Restraint Act, 2017 (বাল্যবিবাহ নিরোধ আইন, ২০১৭)
+- **Legal Minimum Marriage Age:** **21 years for males** and **18 years for females**.
+- Criminalizes adults marrying minors, guardians/parents consenting to/arranging child marriage, and Nikah Registrars (Kazis) / priests solemnizing it (punishments include imprisonment and fines).
+- **Special Provision (§19):** Strictly limited exception permitting marriage in special circumstances for the best interest of the minor **only** with parental consent **and** court approval (requires documented proof).
+- Report child marriage immediately via **`109`**, **`1098`**, **`333`**, or **`999`**.
+
+## Children Act, 2013 (শিশু আইন, ২০১৩)
+- Defines a child as anyone under **18 years** of age.
+- Mandates dedicated **Children's Courts**, child-friendly arrest/bail/probation procedures (children cannot be handcuffed, tortured, or detained alongside adult prisoners), child welfare boards, and privacy protection (media may not publish identities of child victims or juveniles in conflict with law).
+
+## Key Family Laws Overview (পারিবারিক আইন সংক্ষিপ্তসার)
+- **Muslim Family Laws Ordinance, 1961:** Governs Nikah registration, **Denmohor (dower)** right of wife, maintenance (*khorposh* — wife and children), restrictions on polygamy (requires Arbitration Council written permission + existing wife's consent), and **Talaq** procedure (90-day written notice to Union/Pourashava/City Corp Chairman + reconciliation council before divorce takes effect).
+- **Dissolution of Muslim Marriages Act, 1939:** Grounds for a Muslim wife to seek judicial divorce (*khula/faskh*) — e.g., missing husband, non-maintenance, cruelty, imprisonment, impotence, or failure to perform marital obligations.
+- **Family Courts Ordinance / Act:** Handles divorce, dower, maintenance, restitution of conjugal rights, and **child custody/guardianship** (*hizanat* & welfare of child standard under **Guardians and Wards Act, 1890**).
+- **Hindu Marriage Registration Act, 2012** (optional registration), **Christian Marriage Act, 1872**, and **Special Marriage Act, 1872** (interfaith/civil marriages).

@@ -1,0 +1,34 @@
+TITLE: WASA Water & Sewerage and Gas Connections (ওয়াসা পানি ও পয়ঃনিষ্কাশন এবং গ্যাস সংযোগ ও জরুরি সেবা)
+CATEGORY: Tier 3 - Utilities (Water & Gas)
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dwasa.org.bd | https://titasgas.org.bd | https://bangladesh.gov.bd
+KEYWORDS: WASA, ওয়াসা, 16162, 16163, water connection, পানির সংযোগ, sewerage, পয়ঃনিষ্কাশন, gas, গ্যাস, Titas Gas, তিতাস গ্যাস, 16496, gas leak, গ্যাস লিক, prepaid gas meter, প্রিপেইড মিটার, Bakhrabad, Karnaphuli, Jalalabad
+
+## Dhaka & Regional WASA Water / Sewerage Services (ওয়াসা সেবা)
+- **Hotlines:** **Dhaka WASA `16162`**, **Chattogram WASA `16163`**.
+- **New Water / Sewerage Connection:** Apply online through Dhaka WASA (`https://dwasa.org.bd`) or respective regional WASA office (CWASA, RWASA, KWASA) with:
+  - Ownership deed / mutation khatian / holding tax receipt
+  - Approved building plan (`RAJUK`/`CDA`/Pourashava copy)
+  - Applicant's NID, photo, and deposit/demand-note payment receipt
+  - Site inspection by WASA zone engineer.
+- **Billing, Meter & Water Quality Complaints:** Call `16162` (Dhaka) to report contaminated water, burst pipes, missing supply, clogged sewer lines, or incorrect meter bills. Keep your **Account/Bill Number** ready.
+
+## Gas Connection, Prepaid Meter & Leak Emergencies (গ্যাস সেবা ও লিক জরুরি)
+Major Distribution Companies:
+- **Titas Gas** (Dhaka & surrounding districts) — Hotline **`16496`** (`https://titasgas.org.bd`)
+- **Bakhrabad Gas** (Cumilla/Noakhali/Feni/Brahmanbaria)
+- **Karnaphuli Gas** (Chattogram)
+- **Jalalabad Gas** (Sylhet)
+- **Pashchimanchal Gas** (Rajshahi/Rangpur)
+- **Sundarban Gas** (Khulna/Barishal)
+
+## Gas Leak Emergency Checklist (গ্যাস লিক হলে করণীয়)
+1. **Do NOT** turn on/off electrical switches, light matches, or use mobile phones near the smell.
+2. Turn off the **gas stove knob and main riser/regulator valve**.
+3. Open **all doors and windows** for immediate ventilation.
+4. Step outside and call **Titas Emergency `16496`** (or your regional emergency line) / **`999`** / Fire Service **`102`**.
+
+## Prepaid Gas Meter & Billing Notes
+- Prepaid gas cards are recharged at designated bank booths, PoS agents, or authorized MFS apps (bKash/Nagad/Rocket/Upay where enabled).
+- Keep your **Customer Code / Meter Card Number** for bill clearance, reconnection, or ownership/name-change requests (requires latest paid bill, NID, and ownership proof).
+- Note: Government policy heavily restricts new **residential piped gas connections**; industrial/commercial applications follow Petrobangla/distribution-company guidelines.

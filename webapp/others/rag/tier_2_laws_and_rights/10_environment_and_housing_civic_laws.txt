@@ -1,0 +1,25 @@
+TITLE: Environment Conservation, Noise Pollution & Local Government Laws (পরিবেশ সংরক্ষণ, শব্দদূষণ ও স্থানীয় সরকার আইন)
+CATEGORY: Tier 2 - Environment & Civic Laws
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://doe.gov.bd
+KEYWORDS: Environment Conservation Act 1995, পরিবেশ সংরক্ষণ আইন, ECC, পরিবেশ ছাড়পত্র, noise pollution, শব্দদূষণ, polythene ban, পলিথিন নিষিদ্ধ, Air Pollution, water pollution, river encroachment, নদী দখল, DoE, Local Government, সিটি কর্পোরেশন, পৌরসভা, ইউনিয়ন পরিষদ
+
+## Environment Conservation Act, 1995 (বাংলাদেশ পরিবেশ সংরক্ষণ আইন, ১৯৯৫)
+Enforced by the **Department of Environment (DoE)** (`https://doe.gov.bd`).
+- **Environmental Clearance Certificate (ECC / পরিবেশ ছাড়পত্র):** Factories, industries, brick kilns, hospitals, fuel stations, and large construction projects must obtain location/environmental clearance before operation based on category (Green, Yellow/Amber, Orange, Red).
+- **Polythene Shopping Bag Ban:** Production, import, sale, and commercial use of prohibited thin polythene bags is illegal and punishable by fines/seizure via mobile courts.
+- **Pollution & Hill Cutting:** Strictly prohibits dumping untreated industrial effluent into rivers/canals, unauthorized hill cutting, filling wetlands/ponds (also protected under **Water Body Conservation Act, 2000**), and toxic emissions.
+
+## Noise Pollution (Control) Rules, 2006 (শব্দদূষণ নিয়ন্ত্রণ বিধিমালা)
+- **Silent Zones** (hospitals, schools, mosques, courts — within 100m): Max **50 dB** day / **40 dB** night; hydraulic horns and loud loudspeakers prohibited.
+- **Residential Zones:** Max **55 dB** day / **45 dB** night.
+- Report severe night-time loudspeakers or banned hydraulic horns via **`999`** or **`333`** or local DoE office.
+
+## Water Body & River Protection (জলাধার সংরক্ষণ ও নদী রক্ষা)
+- Filling registered ponds, lakes, canals, or playfields inside city/municipal areas is prohibited without statutory permission.
+- Riverbank encroachment and illegal sand extraction carry mobile-court fines, eviction, and imprisonment under the **Balumahal and Soil Management Act, 2010** and **National River Conservation Commission Act, 2013**.
+
+## Citizen Rights Under Local Government Laws
+*(সিটি কর্পোরেশন, পৌরসভা ও ইউনিয়ন পরিষদ আইন)*
+- Citizens are entitled to birth/death registration, trade licenses, holding tax assessment, waste collection, street lighting, mosquito control, drainage maintenance, character/citizenship/warish certificates, and **Citizen Charters** displaying official service fees and processing times.
+- Grievances can be filed via **`333`**, the municipal/city corporation mayor/administrator complaint desk, or the Cabinet Division's **Grievance Redress System (`https://grs.gov.bd`)**.

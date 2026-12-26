@@ -1,0 +1,23 @@
+TITLE: Building Plan Approval & City Planning — RAJUK, CDA, KDA & RDA (ভবন নির্মাণ অনুমোদন, রাজউক ও নগর উন্নয়ন)
+CATEGORY: Tier 5 - Housing & Urban Planning
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://rajuk.gov.bd | https://ecps.rajuk.gov.bd
+KEYWORDS: RAJUK, রাজউক, building plan approval, ভবন নির্মাণ অনুমোদন, occupancy certificate, অকুপেন্সি সার্টিফিকেট, land use clearance, ভূমি ব্যবহার ছাড়পত্র, CDA, KDA, RDA, setback, DAP, illegal construction, নকশা অনুমোদন
+
+## Building Plan Approval Overview (ভবন নির্মাণের অনুমোদন)
+Before constructing any permanent residential or commercial building in major cities, obtain approval from the local development authority:
+- **Dhaka Metro:** **RAJUK** (`https://rajuk.gov.bd` / online **ECPS** `https://ecps.rajuk.gov.bd`)
+- **Chattogram:** **CDA**
+- **Khulna:** **KDA**
+- **Rajshahi:** **RDA**
+- **Other Towns / Rural Areas:** Concerned **Pourashava** or **Upazila/Union Parishad** building committee.
+
+## Key Stages for RAJUK / Urban Building Approval
+1. **Land-Use / Clearance Certificate (ভূমি ব্যবহার ছাড়পত্র):** Confirms plot zoning (residential/commercial/mixed) complies with the **Detailed Area Plan (DAP)**.
+2. **Architectural & Structural Plan Submission:** Prepared and signed by a licensed Architect/Engineer (IAB/IEB registered) showing **FAR (Floor Area Ratio)**, setbacks, parking, fire escapes, and rainwater harvesting/drainage.
+3. **Soil Test & Fire/Traffic/DoE NOCs:** Required for multi-storey, high-rise, or commercial buildings (Fire Service NOC, DoE ECC, Civil Aviation height clearance if near airport).
+4. **Occupancy Certificate (বসবাসযোগ্যতা সনদ):** Issued after construction is inspected and matches the approved plan — **required** for lawful utility connections and flat buyer protection.
+
+## Buyer Caution & Complaints
+- Always verify the **approved RAJUK/CDA/KDA/RDA plan number** and land deed before booking a flat (protected under the **Real Estate Development & Management Act, 2010**).
+- Report illegal construction encroaching roads/wetlands or ignoring setback rules via the authority's enforcement desk or **`333`**.

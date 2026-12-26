@@ -1,0 +1,33 @@
+TITLE: Land Khatian Types (CS/SA/RS/BS), Deed Registration, Inheritance (Faraiz) & Land Survey Tribunal (খতিয়ানের প্রকারভেদ, দলিল রেজিস্ট্রেশন ও উত্তরাধিকার আইন)
+CATEGORY: Tier 5 - Deeper Land & Inheritance Guide
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://land.gov.bd | https://bdlaws.minlaw.gov.bd
+KEYWORDS: CS, SA, RS, BS, City Jarip, কতিয়ান, খতিয়ান পার্থক্য, সিএস, এসএ, আরএস, বিএস, Sub-Registry, দলিল রেজিস্ট্রেশন, সাব-কবলা, হেবা, heba, বণ্টননামা, partition deed, Land Survey Tribunal, ল্যান্ড সার্ভে ট্রাইব্যুনাল, Faraiz, ফারায়েজ, inheritance, উত্তরাধিকার, Hindu inheritance, Christian inheritance
+
+## Differences Between CS, SA, RS & BS / City Jarip Khatians
+- **CS (Cadastral Survey, ~1888–1940):** First scientific land survey conducted under British rule — serves as the foundational historical record.
+- **SA (State Acquisition Survey, ~1956–1963):** Prepared hastily after abolition of zamindari under the SAT Act 1950 (often hand-written; used to verify chain from CS).
+- **RS (Revisional Survey, ~1965–ongoing by area):** Updated field survey correcting SA errors; widely relied upon as a strong record of possession/title.
+- **BS / City Jarip / BRS (Bangladesh Survey / Dhaka City Survey):** Most recent modern survey (in Dhaka/urban zones known as **City Jarip**; in other districts **BS/BRS**).
+- **Tip:** When buying land, verify an **unbroken chain**: `CS → SA → RS → BS/City Jarip` plus registered title deeds, seller's **Mutation Khatian (নামজারি)**, DCR, and latest paid **Khajna** (`https://land.gov.bd`, helpline **`16122`**).
+
+## Common Deed Types at the Sub-Registrar's Office
+- **Saf-Kabala (সাব-কবলা):** Standard sale deed transferring full ownership permanently for monetary consideration.
+- **Heba / Heba-bil-Ewaz (হেবা / দানপত্র):** Gift deed between close blood relatives (lower fixed/concessional registration fee compared to sale deeds under eligible family relationships such as parents/children/spouse/siblings!).
+- **Bontonnama (বণ্টননামা):** Partition deed dividing joint/inherited property formally among co-sharers.
+- **Power of Attorney (আমমোক্তারনামা):** Legal authority to act/manage/sell on behalf of owner (strictly regulated under Power of Attorney Act, 2012).
+- **Baina-nama (বায়নাপত্র):** Registered agreement to sell (does **not** transfer ownership by itself; valid to execute sale within agreed period).
+
+## Land Survey Tribunal & Record Correction
+- Minor clerical/printing mistakes inside khatians may be corrected via AC Land / Revenue Officer.
+- Disputes over **BS/RS final-published khatian** ownership/dag errors go to the **Land Survey Tribunal** (or Civil Court depending on jurisdiction and current amended statutes — check statutory filing limitation with an Advocate or NLASO `16699`).
+
+## Inheritance / Succession Law Basics (উত্তরাধিকার আইন সংক্ষিপ্তসার)
+- **Muslim Inheritance (*Faraiz* / ফারায়েজ):** After paying funeral expenses, debts, and valid *wasiyat* (bequest max 1/3 to non-heirs), fixed Quranic shares (*zavil-furuz*) go first, then residuaries (*asaba*). Key examples:
+  - **Wife:** `1/8` if children exist; `1/4` if no children.
+  - **Husband:** `1/4` if children exist; `1/2` if no children.
+  - **Parents:** `1/6` each if children exist.
+  - **Son vs. Daughter:** Generally a son receives double the share of a daughter (`2:1` ratio) among surviving children.
+- **Hindu Law (Dayabhaga School in Bangladesh):** Historically governs inheritance by sapinda/heir hierarchy (widow, sons, unmarried/married daughters depending on circumstances — verify specific family tree with an Advocate).
+- **Christian Law (Succession Act, 1925):** Widow generally takes `1/3` and lineal descendants share `2/3` equally (no distinction between sons and daughters).
+- *After inheritance, obtain a **Warish Certificate (ওয়ারিশ সনদ)** from Union/Pourashava/City Corp, then complete **Mutation (ই-নামজারি)** into heirs' names.*

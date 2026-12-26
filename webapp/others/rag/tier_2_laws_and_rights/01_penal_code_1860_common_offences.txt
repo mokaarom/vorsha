@@ -1,0 +1,50 @@
+TITLE: The Penal Code, 1860 — Crimes & Punishments in Bangladesh (দণ্ডবিধি ১৮৬০ — অপরাধ ও শাস্তি)
+CATEGORY: Tier 2 - Criminal Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd
+KEYWORDS: Penal Code 1860, দণ্ডবিধি, murder, খুন, kill someone, killing, punishment for murder, Section 302, ধারা ৩০২, culpable homicide, 304, hurt, 323, grievous hurt, 326, acid, rape, ধর্ষণ, 376, theft, চুরি, 379, extortion, চাঁদাবাজি, 384, robbery, ডাকাতি, 392, 395, breach of trust, 406, cheating, প্রতারণা, fraud, 420, defamation, মানহানি, 499, 500, threat, হুমকি, 506, self defense, আত্মরক্ষা, 96, 106, forgery, জালিয়াতি
+
+## Overview (দণ্ডবিধি ১৮৬০ পরিচিতি)
+The **Penal Code, 1860** (Act No. XLV of 1860) is the primary criminal law of Bangladesh defining offences and prescribing punishments.
+Full official text: `https://bdlaws.minlaw.gov.bd`
+
+## Homicide & Murder (খুন ও নরহত্যা — ধারা ২৯৯–৩০৭)
+- **Section 302 — Punishment for Murder (খুনের শাস্তি):** Intentionally killing a human being (killing someone with premeditation or intent to cause death) is punishable by the **death penalty (মৃত্যুদণ্ড)** or **imprisonment for life (যাবজ্জীবন কারাদণ্ড)**, and also a **fine**. Murder is a cognizable, non-bailable, and non-compoundable offence tried by the Court of Session.
+- **Section 304 — Culpable Homicide Not Amounting to Murder:** Killing under recognized exceptions (e.g., grave and sudden provocation, exceeding the right of private defense, sudden fight without premeditation):
+  - With intent to cause death/fatal injury: **Imprisonment for life**, or up to **10 years**, plus fine.
+  - With knowledge it is likely to cause death (no direct intent): Up to **10 years**, or fine, or both.
+- **Section 304A — Causing Death by Negligence:** Up to **5 years** imprisonment, or fine, or both (separate provision under Road Transport Act 2018 §105 applies to negligent driving).
+- **Section 307 — Attempt to Murder:** Up to **10 years** imprisonment and fine (may extend to life imprisonment if hurt is caused).
+- **Section 306 — Abetment of Suicide:** Up to **10 years** imprisonment and fine.
+
+## Right of Private / Self-Defense (আত্মরক্ষার অধিকার — ধারা ৯৬–১০৬)
+- **Sections 96–97:** Nothing is an offence done in lawful exercise of the right of **private defense** of one's own (or another person's) body or property against unlawful attack.
+- **Section 99:** No more harm may be inflicted than is necessary for defense, and there is no right if time exists to seek public authority protection.
+- **Section 100:** Extends to causing death **only** in extreme threats such as reasonable apprehension of death, grievous hurt, rape, unnatural lust, kidnapping/abduction, wrongful confinement with no recourse, or acid attack.
+
+## Assault, Hurt & Kidnapping (মারধর, জখম ও অপহরণ)
+- **Section 323 — Simple Hurt (সাধারণ আঘাত):** Voluntarily causing bodily pain/simple injury — up to **1 year** imprisonment, or fine up to Tk 1,000, or both.
+- **Section 325 — Grievous Hurt:** Causing severe injury (fracture, loss of sight/hearing/limb, permanent disfigurement, 20-day incapacity) — up to **7 years** imprisonment and fine.
+- **Section 326 — Grievous Hurt by Dangerous Weapons/Fire/Acid/Poison:** Imprisonment for **life**, or rigorous imprisonment up to **10 years**, plus fine.
+- **Sections 359–369 — Kidnapping & Abduction:** Punishable with rigorous imprisonment ranging from **7 years** up to **10 years / life** (and harsher terms if for ransom/harm under Women & Children Act).
+- **Sections 375–376 — Rape (ধর্ষণ):** Severe felony punishable with rigorous imprisonment for **life** or death penalty in aggravated circumstances (also prosecuted under the stricter **Women and Children Repression Prevention Act, 2000**).
+
+## Property Offences — Theft, Extortion, Robbery & Dacoity (চুরি, চাঁদাবাজি, ছিনতাই ও ডাকাতি)
+- **Section 379 — Theft (চুরি):** Dishonestly taking movable property without consent — up to **3 years**, or fine, or both.
+- **Section 384 — Extortion (চাঁদাবাজি):** Putting someone in fear of injury to force delivery of money/property — up to **3 years**, or fine, or both.
+- **Section 392 — Robbery (ছিনতাই/লুট):** Theft/extortion with force, hurt, or threat of death — rigorous imprisonment up to **10 years** and fine (up to **14 years** if committed on a highway between sunset and sunrise).
+- **Section 395 — Dacoity (ডাকাতি):** Robbery committed jointly by **5 or more persons** — imprisonment for **life**, or rigorous imprisonment up to **10 years**, and fine.
+- **Sections 425–427 — Mischief (ক্ষতিসাধন):** Causing wrongful loss/damage to property (higher penalties where damage ≥ Tk 50).
+
+## Fraud, Trust Breach & Forgery (প্রতারণা, বিশ্বাসভঙ্গ ও জালিয়াতি)
+- **Section 406 — Criminal Breach of Trust (বিশ্বাসভঙ্গ):** Dishonestly misappropriating entrusted money/property — up to **3 years**, or fine, or both.
+- **Section 420 — Cheating & Fraud (প্রতারণা):** Dishonestly deceiving a person to deliver money/property or sign/destroy a valuable security — up to **7 years** imprisonment and fine.
+- **Sections 463–468 — Forgery (জালিয়াতি):** Making false documents/signatures to defraud or harm (e.g., forged land deed or certificate) — up to **7 years** and fine (higher for valuable securities/wills under §467, up to life/10 years).
+
+## Defamation, Threat & Harassment (মানহানি ও হুমকি)
+- **Sections 499–500 — Defamation (মানহানি):** Publishing/speaking false imputations intended to harm reputation — simple imprisonment up to **2 years**, or fine, or both.
+- **Section 506 — Criminal Intimidation (হুমকি):** Threatening injury to person, reputation, or property — up to **2 years**, or fine, or both; extends up to **7 years** if threat is to cause death, grievous hurt, or destroy property by fire.
+- **Section 509 — Insulting Modesty of a Woman:** Up to **1 year** simple imprisonment, or fine, or both.
+
+## Important Disclaimer
+Legal punishments depend on evidence, intent, charge framing, amendments, and judicial findings. For an actual case, consult a licensed Bangladesh Advocate or call the **National Legal Aid Services helpline (`16699`)** for free legal assistance.

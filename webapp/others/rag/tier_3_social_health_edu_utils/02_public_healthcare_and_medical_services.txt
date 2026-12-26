@@ -1,0 +1,29 @@
+TITLE: Public Healthcare, Shastho Batayon 16263, EPI Vaccination & Drug Safety (সরকারি স্বাস্থ্যসেবা, স্বাস্থ্য বাতায়ন ১৬২৬৩, ইপিআই টিকা ও ওষুধ নিরাপত্তা)
+CATEGORY: Tier 3 - Health Services
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dghs.gov.bd | https://dgda.gov.bd | https://bangladesh.gov.bd
+KEYWORDS: hospital, হাসপাতাল, health, স্বাস্থ্য, Shastho Batayon, 16263, doctor, ডাক্তার, ambulance, অ্যাম্বুলেন্স, Community Clinic, কমিউনিটি ক্লিনিক, Upazila Health Complex, EPI, টিকা, vaccination, DGHS, DGDA, medicine complaint, fake medicine, নকল ওষুধ, mental health, মানসিক স্বাস্থ্য, blood bank
+
+## 24/7 Government Health Helpline — Shastho Batayon (`16263`)
+- Dial **`16263`** anytime (24/7) to speak directly with a registered doctor for medical advice, hospital/bed location info, government ambulance contact, maternal/child care guidance, or complaints about public hospital services.
+- For immediate life-threatening emergencies, call **`999`**.
+
+## Public Healthcare Tiers in Bangladesh (সরকারি চিকিৎসা কাঠামো)
+1. **Community Clinics (কমিউনিটি ক্লিনিক):** Rural primary care, basic medicines, maternal/child checkups, and health counseling free of cost.
+2. **Union Health & Family Welfare Centres (UH&FWC):** Maternal delivery, family planning, immunization, and basic outpatient care.
+3. **Upazila Health Complex (UHC):** Inpatient beds, emergency room, doctors, pathology, and maternity care at upazila level.
+4. **District / General Hospitals (সদর হাসপাতাল):** Multi-specialty care, surgery, diagnostics, and referral desks.
+5. **Medical College Hospitals & Specialized Institutes:** Tertiary care (e.g., DMCH, CMCH, RMCH, SOMCH, KMCH, BSMMU, NICVD heart, NINS neuro, NICRH cancer, NIPORT, NIDCH chest).
+
+## Child Immunization — EPI Programme (ইপিআই শিশু টিকাদান কর্মসূচি)
+- Free government vaccines against **10+ preventable diseases** (including Tuberculosis/BCG, Polio, Pentavalent, Pneumococcal/PCV, Measles-Rubella/MR, Tetanus/Td) provided at Community Clinics, UHCs, City Corp vaccination centers, and outreach sites.
+- Keep your child's **EPI Vaccination Card** safely — often requested for school admission and birth-related records.
+
+## Medicine Safety & Fake Drug Reporting (`DGDA`)
+- Regulated by the **Directorate General of Drug Administration (DGDA)** (`https://dgda.gov.bd`).
+- Always check **manufacturer name, batch number, DAR/registration number, expiry date, and seal** before buying medicine.
+- Report fake, expired, unauthorized, or overpriced medicines to DGDA or **DNCRP (`16121`)** with receipt and packaging photo.
+
+## Blood Donation, Mental Health & OCC Support
+- **Safe Blood:** Verify blood is screened for HIV, Hepatitis B & C, Syphilis, and Malaria at licensed hospital blood banks (Red Crescent, Sandhani, Quantum, Badhan, DMCH).
+- **One-Stop Crisis Centers (OCC):** Integrated medical, forensic, police, counseling & legal care for violence/assault survivors inside major medical college hospitals (call **`109`**).

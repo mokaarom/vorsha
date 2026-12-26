@@ -38,7 +38,9 @@ def normalize_text(text: str) -> str:
 
 def clean_title(filename: str) -> str:
     stem = Path(filename).stem
-    return re.sub(r"_+", " ", stem).strip()
+    stem = re.sub(r"^\d+_", "", stem)
+    cleaned = re.sub(r"_+", " ", stem).strip()
+    return cleaned or stem
 
 
 def split_into_chunks(text: str, max_chars: int = MAX_CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[str]:
@@ -142,9 +144,29 @@ def extract_pdf(path: Path) -> Iterator[tuple[str, int | None, str]]:
 
 
 def extract_plain(path: Path) -> Iterator[tuple[str, int | None, str]]:
-    text = path.read_text(encoding="utf-8", errors="replace")
-    for chunk in split_into_chunks(text):
-        yield "", None, chunk
+    text = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+    current_section = ""
+    buffer: list[str] = []
+
+    def flush() -> Iterator[tuple[str, int | None, str]]:
+        nonlocal buffer
+        joined = "\n\n".join(buffer).strip()
+        buffer = []
+        for chunk in split_into_chunks(joined):
+            yield current_section, None, chunk
+
+    for raw_line in text.split("\n"):
+        line = normalize_text(raw_line)
+        if not line:
+            continue
+        heading_match = re.match(r"^#{1,3}\s+(.+)$", line)
+        if heading_match:
+            yield from flush()
+            current_section = heading_match.group(1)[:160]
+        else:
+            buffer.append(line)
+
+    yield from flush()
 
 
 def init_db(db_path: Path) -> sqlite3.Connection:

@@ -1,0 +1,35 @@
+TITLE: Bangladesh Labour Act, 2006 — Employee & Worker Rights (বাংলাদেশ শ্রম আইন ২০০৬ — শ্রমিক ও কর্মচারীর অধিকার)
+CATEGORY: Tier 2 - Labour & Employment Law
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bdlaws.minlaw.gov.bd | https://dife.gov.bd
+KEYWORDS: Labour Act 2006, শ্রম আইন, appointment letter, নিয়োগপত্র, salary, বেতন, overtime, ওভারটাইম, maternity leave, মাতৃত্বকালীন ছুটি, 16 weeks, 120 days, notice period, termination, চাকরিচ্যুতি, severance, gratuity, provident fund, DIFE, Labour Court, শ্রম আদালত
+
+## Scope & Appointment Rights (নিয়োগপত্র ও পরিচয়পত্র)
+- Applies to factories, shops, commercial establishments, transport, tea estates, and industrial workers across Bangladesh (special rules under **Bangladesh EPZ Labour Act, 2019** apply inside EPZs).
+- Every employer **must** issue a written **Appointment Letter (নিয়োগপত্র)** and **Photo ID Card** to each worker at the time of hiring, and maintain a Service Book for permanent workers.
+
+## Working Hours & Overtime (কর্মঘণ্টা ও ওভারটাইম)
+- **Normal Hours:** Maximum **8 hours per day** (excluding rest break) and **48 hours per week**.
+- **Overtime:** Allowed up to 2 hours/day (total max **10 hours/day**, **60 hours/week** average). Overtime pay must be **twice (2×)** the basic hourly wage plus dearness/ad-hoc allowance if applicable.
+- **Weekly Holiday:** 1 day/week (1.5 days/week for shops and commercial establishments) without wage deduction.
+
+## Leave Entitlements (ছুটির অধিকার)
+- **Casual Leave (নৈমিত্তিক ছুটি):** **10 days** per year with full pay.
+- **Sick Leave (অসুস্থতাজনিত ছুটি):** **14 days** per year with full pay (medical certificate required).
+- **Festival Holidays (উৎসব ছুটি):** **11 days** per year with full pay.
+- **Annual / Earned Leave (অর্জিত ছুটি):** Accrued at **1 day per 18 days worked** (1 day per 22 days for tea workers; 1 day per 18 days for shops/factories/commercial). Unused days can carry forward up to statutory caps or be encashed.
+- **Maternity Leave & Benefit (মাতৃত্বকালীন ছুটি — ধারা ৪৬):** **16 weeks** (8 weeks before + 8 weeks after delivery; recent statutory updates also reference up to 120 days). Eligibility requires **minimum 6 months** of service before delivery and generally applies for fewer than 2 surviving children.
+- **Pregnancy Protection (Section 50):** Employer cannot terminate a female worker **6 months before and 8 weeks after delivery** without sufficient cause to deprive her of maternity benefit.
+
+## Termination, Retrenchment & Notice Period (চাকরি অবসান ও নোটিশ সময়)
+- **Section 26 — Termination (বিনা দোষে অবসান):**
+  - Permanent monthly-rated worker: **120 days** written notice (or 120 days' wages in lieu of notice).
+  - Other permanent worker: **60 days** written notice (or wages in lieu).
+  - Plus statutory compensation: **30 days' wages** per completed year of service (or **gratuity**, whichever is higher).
+- **Misconduct Dismissal (Section 23):** Requires a formal **show-cause notice**, fair domestic **inquiry committee**, and opportunity to defend; summary dismissal without procedure is unlawful.
+- **Resignation (Section 27):** Permanent monthly-rated worker normally gives **60 days** notice (or forfeits equivalent wages).
+- **Final Dues:** Employer must pay all unpaid wages, overtime, leave encashment, and severance within **30 working days** of cessation of employment.
+
+## Complaints & Labour Court (অভিযোগ ও শ্রম আদালত)
+- **Wage Deductions & Unpaid Salary:** File a complaint with the **Department of Inspection for Factories and Establishments (DIFE)** (`https://dife.gov.bd`) or dial **`333`**.
+- **Disputes & Unfair Dismissal:** Submit a written grievance to the employer within 30 days first; if unresolved within 30 days, file a case in the **Labour Court (শ্রম আদালত)** (free assistance for eligible workers via **NLASO `16699`**).

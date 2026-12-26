@@ -1,0 +1,30 @@
+TITLE: Banking, Mobile Financial Services (MFS) & Bangladesh Bank Disputes (ব্যাংকিং, এমএফএস ও বাংলাদেশ ব্যাংক অভিযোগ)
+CATEGORY: Tier 4 - Finance & Banking
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://www.bb.org.bd | https://bangladesh.gov.bd
+KEYWORDS: Bangladesh Bank, বাংলাদেশ ব্যাংক, 16236, bank complaint, MFS, bKash, 16247, Nagad, 16167, Rocket, 16216, wrong transfer, fraud, OTP scam, NPSB, BEFTN, RTGS, CIB report, DPS, FDR, no frills account, student account
+
+## Bangladesh Bank Customer Interest Protection Centre (`16236`)
+- Dial **`16236`** (or submit via `https://www.bb.org.bd` → Complaint Cell / CMS) for unresolved disputes with any scheduled bank, financial institution (NBFI), or MFS provider:
+  - Failed ATM cash withdrawal where money was deducted
+  - Unauthorized card/internet banking transaction
+  - Excess charges, delayed LC/remittance, or refusal to close an account
+  - Unresolved MFS dispute after contacting the provider first.
+- Keep your **Account/Wallet number, Transaction ID (TrxID), date/time, amount, and previous complaint ticket number**.
+
+## MFS Support & Fraud Escalation (bKash, Nagad, Rocket)
+- **bKash:** `16247`
+- **Nagad:** `16167`
+- **Rocket (DBBL):** `16216`
+- **Safety Rules:** Never share your **PIN, OTP, or CVV** — no bank, MFS, or Bangladesh Bank official will ever ask for them.
+- **Scam / Wrong Send:** Contact the provider immediately to request temporary lock/escalation, preserve call/SMS screenshots, and file an online **GD** (`https://gd.police.gov.bd`) if funds were stolen fraudulently.
+
+## Interbank Transfer Channels (ব্যাংক ট্রান্সফার মাধ্যম)
+- **NPSB (National Payment Switch):** Instant 24/7 transfer between connected banks (subject to per-transaction/daily limits and small fee).
+- **BEFTN:** Low-cost/free batch clearing for salaries, invoices, and routine bank transfers (working days).
+- **RTGS:** Real-time high-value interbank settlement (typically Tk 1,00,000+ during banking hours; smaller limits for selected FX/tax payments).
+
+## Low-Cost Accounts, Savings & CIB Report
+- **No-Frills / 10-Tk Accounts:** Farmers, students, freedom fighters, garment workers, and social-safety-net beneficiaries can open low/zero-minimum-balance bank accounts with NID/student ID.
+- **DPS & FDR:** Fixed-term savings/deposits earn interest subject to **AIT (source tax)** — submitting **proof of income tax return (PSR)** normally lowers source tax rate (check current Finance Act/NBR rates).
+- **CIB Report (Credit Information Bureau):** Banks pull CIB history before approving loans/credit cards; borrowers who clear overdue loans should collect a **No Objection / Clearance Certificate** and confirm status update.

@@ -1,0 +1,25 @@
+TITLE: Bangladesh State Structure, Constitutional Bodies & Local Government Tiers (রাষ্ট্র কাঠামো, সাংবিধানিক প্রতিষ্ঠান ও স্থানীয় সরকার)
+CATEGORY: Tier 5 - Civic Reference
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://bangladesh.gov.bd | https://bdlaws.minlaw.gov.bd
+KEYWORDS: state structure, রাষ্ট্র কাঠামো, parliament, সংসদ, president, রাষ্ট্রপতি, prime minister, প্রধানমন্ত্রী, Election Commission, নির্বাচন কমিশন, PSC, CAG, NHRC, division, বিভাগ, district, জেলা, upazila, উপজেলা, union, ইউনিয়ন, city corporation
+
+## Three Branches of Government (রাষ্ট্রের তিনটি অঙ্গ)
+1. **Executive (নির্বাহী বিভাগ):** Led constitutionally by the President (Head of State) and Prime Minister & Cabinet (Head of Government), running ministries, divisions, and field administration.
+2. **Legislature (আইনসভা — জাতীয় সংসদ):** Unicameral **Jatiya Sangsad** (Parliament), passing national Acts, approving the annual budget, and exercising oversight over the executive.
+3. **Judiciary (বিচার বিভাগ):** Independent **Supreme Court of Bangladesh** (Appellate & High Court Divisions) and subordinate civil/criminal courts and tribunals.
+
+## Key Constitutional & Independent Statutory Bodies
+- **Bangladesh Election Commission (EC):** Conducts national & local elections and maintains the NID/Voter Roll (`https://ecs.gov.bd`).
+- **Bangladesh Public Service Commission (BPSC):** Conducts BCS and non-cadre public recruitment exams (`https://bpsc.gov.bd`).
+- **Comptroller and Auditor General (CAG):** Audits government accounts and public expenditure.
+- **Anti-Corruption Commission (ACC):** Independent anti-graft body (`https://acc.org.bd`, hotline `106`).
+- **National Human Rights Commission (NHRC):** Investigates human-rights complaints (`https://nhrc.org.bd`).
+- **Information Commission:** Enforces the Right to Information Act, 2009 (`https://infocom.gov.bd`).
+
+## Administrative & Local Government Tiers (প্রশাসনিক ও স্থানীয় সরকার স্তর)
+- **8 Administrative Divisions:** Dhaka, Chattogram, Rajshahi, Khulna, Barishal, Sylhet, Rangpur, Mymensingh (Divisional Commissioners).
+- **64 Districts (জেলা):** Headed administratively by the **Deputy Commissioner (DC)** and District Magistrate; police headed by SP (or Metropolitan Police Commissioner).
+- **Upazilas (উপজেলা):** Headed administratively by the **Upazila Nirbahi Officer (UNO)** alongside elected Upazila Parishad.
+- **Rural Grassroots:** **Union Parishads (ইউনিয়ন পরিষদ)** divided into 9 wards (issuing citizen/warish/character certs, village courts, trade licenses, rural holding tax).
+- **Urban Areas:** **City Corporations** (major metropolitan cities) and **Pourashavas (পৌরসভা)** providing municipal services, birth/death registration, trade licenses, drainage, and holding tax.

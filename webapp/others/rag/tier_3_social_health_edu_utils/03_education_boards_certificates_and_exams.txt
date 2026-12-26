@@ -1,0 +1,32 @@
+TITLE: Education Boards, SSC/HSC Certificate Correction, University Verification, Stipends & BCS/NTRCA (শিক্ষা বোর্ড, সনদ সংশোধন, ডুপ্লিকেট সনদ, বৃত্তি ও বিসিএস)
+CATEGORY: Tier 3 - Education Services
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://dhakaeducationboard.gov.bd | https://nu.ac.bd | https://ugc.gov.bd | https://bpsc.gov.bd
+KEYWORDS: SSC, HSC, certificate correction, সনদ সংশোধন, duplicate certificate, ডুপ্লিকেট সনদ, name correction, DOB correction, education board, শিক্ষা বোর্ড, National University, NU, UGC, foreign degree equivalence, stipend, উপবৃত্তি, BCS, BPSC, NTRCA, BTEB
+
+## SSC / HSC Name, Parents' Name or DOB Correction (এসএসসি/এইচএসসি সনদ সংশোধন)
+Where to Apply: Online portal of your respective **Education Board** (e.g., Dhaka `https://dhakaeducationboard.gov.bd`, Rajshahi, Chattogram, Cumilla, Jashore, Barishal, Sylhet, Dinajpur, Mymensingh, Madrasah, Technical/BTEB).
+Standard Steps & Documents:
+1. Submit online **Name/Age Correction Application** (e-Seba / Sonali Sheba portal) and pay the board fee.
+2. Upload required proof: **17-digit Birth Registration Certificate / NID**, **First-Class Magistrate Affidavit**, **National Daily Newspaper Notice** (where required), **School/College Head's forwarding letter**, and previous certificates/admit cards/registration cards.
+3. Track approval status online; attend the Board's Name & Age Correction Committee hearing if scheduled.
+4. Once approved, apply separately to withdraw the **corrected fresh certificate/marksheet**.
+
+## Duplicate Certificate, Marksheet or Admit Card (ডুপ্লিকেট সনদ উত্তোলন)
+1. File a police **GD** (`https://gd.police.gov.bd`) detailing the lost exam, board, roll, registration, and passing year.
+2. Publish a **Lost Notice** in a recognized national daily newspaper (required by most boards).
+3. Apply online via your Education Board portal with the GD copy, newspaper clipping, photo, and Sonali Sheba fee receipt.
+
+## University Degrees, Verification & Foreign Equivalence
+- **National University (NU):** Duplicate certificates, transcripts, provisional/original certificates, and verification are applied online through `https://nu.ac.bd` (Services / Sonali Sheba).
+- **UGC Bangladesh (`https://ugc.gov.bd`):** Verify whether a private/public university and its degree program are **UGC-approved** before enrolling, and check procedures for **equivalence of foreign academic degrees**.
+- **Technical Education (`BTEB`):** Diploma, HSC-BM, and SSC-Vocational certificates managed via `https://bteb.gov.bd`.
+
+## Stipends & Scholarships (সরকারি উপবৃত্তি)
+- **Primary & Secondary Stipends:** Distributed through school/madrasah headmasters directly to guardians' NID-linked MFS/bank accounts (e.g., **Nagad/bKash/bank G2P** under PMEAT — Prime Minister's Education Assistance Trust).
+- **Board Merit & General Scholarships:** Automatically determined from JSC/SSC/HSC/Honours results and disbursed via bank/MFS details registered through the institution.
+
+## Government Job Exam Portals (বিসিএস ও শিক্ষক নিবন্ধন)
+- **Bangladesh Public Service Commission (BPSC / BCS):** `https://bpsc.gov.bd` and Teletalk application portal (`http://bpsc.teletalk.com.bd`).
+- **NTRCA (Non-Govt Teachers' Registration):** `https://ntrca.gov.bd` / `http://ntrca.teletalk.com.bd`.
+- **All Jobs / Teletalk Portal:** Check official circulars on `https://alljobs.teletalk.com.bd` and verify deadlines and age rules directly in the published circular.

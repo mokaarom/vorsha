@@ -1,0 +1,26 @@
+TITLE: Railways, Dhaka Metro Rail (MRT), Aviation (CAAB) & Waterways (BIWTA) (রেলওয়ে ই-টিকিট, মেট্রোরেল, বিমান ও নৌপথ)
+CATEGORY: Tier 5 - Public Transport
+LAST_VERIFIED: 2026-12-26
+OFFICIAL_SOURCES: https://eticket.railway.gov.bd | https://caab.gov.bd | https://biwta.gov.bd | https://dmtcl.gov.bd
+KEYWORDS: Bangladesh Railway, রেলওয়ে, e-ticket, ই-টিকিট, 131, train refund, NID rail ticket, Dhaka Metro Rail, MRT Pass, Rapid Pass, DMTCL, BIWTA, launch safety, লঞ্চ, CAAB, airport
+
+## Bangladesh Railway e-Ticketing (`eticket.railway.gov.bd`)
+- Official booking portal: `https://eticket.railway.gov.bd` (also **Rail Sheba** app).
+- **Mandatory NID Registration:** Passengers must register using their **17-digit NID / Birth Registration** (SMS OTP verification required). Carry original or photocopy of NID matching the ticket name during travel.
+- **Refund Policy (Online):** Cancel tickets directly on the portal/app prior to departure (sliding cancellation deduction applies depending on how many hours before train departure you cancel; refunds credit back to the original payment method).
+- **Railway Information / Complaint Hotline:** **`131`** (or Rail Sheba desk at major stations). Avoid buying tickets from unauthorized black-market brokers.
+
+## Dhaka Metro Rail (`DMTCL` — `MRT Line-6`)
+- Operated by **Dhaka Mass Transit Company Limited** (`https://dmtcl.gov.bd`).
+- **Tickets:** Single Journey Tickets (from station TVM/counters) or reloadable **MRT Pass / Rapid Pass** (offers **10% fare discount** and skips ticket queues).
+- **Rules:** Keep card clear of bending, stand behind yellow line, no eating/drinking/smoking/littering inside trains or stations, priority seating for elderly/pregnant/disabled passengers, and designated **Women's Coach**.
+
+## Inland Waterways & Launch Safety (`BIWTA`)
+- Regulated by **Bangladesh Inland Water Transport Authority** (`https://biwta.gov.bd`).
+- Never board overloaded launches or sail during Cyclone/Storm Warning Signals (**Signal 2+ / Danger Signals** for inland river ports — check **`1090`** or BIWTA advisories).
+- Verify life jackets/buoys are accessible; report overloaded/unsafe vessels to **`999`**, **Coast Guard (`16111` where active)**, or River Police.
+
+## Civil Aviation & Airport Passenger Basics (`CAAB`)
+- Managed by **Civil Aviation Authority of Bangladesh** (`https://caab.gov.bd`).
+- Keep **passport, boarding pass, valid visa, BMET clearance card (for migrant workers), and customs baggage receipts** accessible.
+- Prohibited in cabin baggage: sharp items, liquids over 100 ml on international flights, flammable sprays, and loose high-capacity lithium power banks in checked bags.
